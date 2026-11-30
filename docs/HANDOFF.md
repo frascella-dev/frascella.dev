@@ -11,7 +11,7 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 - The full suite passed before this commit: `npm test` in the plugin, seven suites (widgets,
   editor preview, languages, seo, contact, states, a11y), run by `tests/e2e/run.mjs` around
   the demo articles (the blog ships empty; see docs/guidelines/09-testing.md).
-- **3.0.0 is deployed** (2026-11-30, release v3.0.0) on CloudGround, **behind CloudGround's
+- **3.0.1 is deployed** (2026-11-30, releases v3.0.0 and v3.0.1) on CloudGround, **behind CloudGround's
   maintenance** (visitors get a 503; the owner's bypass link sets a `cg_maint` cookie for
   8 hours — the link is never written here). The domain and www already point at the
   server. GitHub Pages is off; the old Astro site is in the history (last at 8544d25, tag
@@ -110,11 +110,10 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 ## Next
 
 - **Launch (the owner):**
-  1. Postino: SMTP `smtp.mail.ovh.net`, port 465 with SSL (or 587 with TLS), user and
-     sender info@frascella.dev, newsletter off. (On 2026-11-30 the host read
-     `smtp.mail.ovh.com`, which does not exist, with 465 and TLS: no mail would leave.)
-  2. New requests go to the inbox typed in Agenda → Settings (the owner's own, set there
-     only); the people who write see info@frascella.dev (inc/agenda.php, from 3.0.1).
+  1. Mail is set (2026-11-30): Postino sends through `smtp.mail.ovh.net`, 465, SSL, as
+     info@frascella.dev (login checked without sending); the newsletter is off in code; new
+     requests go to the inbox typed in Agenda → Settings, and the people who write see
+     info@frascella.dev. A first real request after the launch confirms the delivery.
   4. Elementor Pro's licence, in wp-admin.
   5. www.frascella.dev answers nothing over HTTPS: a certificate and a redirect to
      frascella.dev, in CloudGround.
