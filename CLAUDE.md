@@ -19,11 +19,14 @@ A WordPress site built from [Bottega](https://github.com/frascella-dev/bottega):
   by `99-english-menus.php`;
   the form speaks both in tools/agenda/contatti.json; the notice is tools/privacy-en.html.
   The header's «IT · EN» selector leads to the same page in the other language
-- **Domain:** frascella.dev (www). This site is on `main` since 2026-11-30 (merged from
-  `wordpress`); the old static site (Astro) is in the history, last at 8544d25. GitHub Pages
-  is off. Pointing DNS here is a launch step, confirmed with the owner
-- **Production:** CloudGround server (host · SSH user · site path to be given by the owner;
-  never passwords here)
+- **Domain:** frascella.dev, live since 2026-11-30 (www and http redirect to it). The code is
+  on `main`; the old static site (Astro) is in the history, last at 8544d25
+- **Production:** a CloudGround VPS at OVHcloud, deployed with the `release-deploy` skill.
+  The site is `~/current` for the SSH user (WP-CLI runs there); `wp-config.php` and
+  `uploads` are in `~/shared`. Upload with `scp` (`-r` for a folder) to `~/tmp/deploy`,
+  chmod 700, deleted afterwards: the shell is sandboxed and `tar` cannot write. The content
+  is laid out by `tools/site.php` (`wp eval-file`). Touch nothing else on CloudGround; never
+  passwords here
 - **Plugins it runs with:** Elementor, Elementor Pro (Theme Builder optional), Polylang,
   Agenda (the contact form), Chiaro (the questions); Postino in production only, for the
   site's outgoing mail through the owner's SMTP (no newsletter)
