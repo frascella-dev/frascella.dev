@@ -9,6 +9,8 @@
     box-shadow: none;
     transform: rotate(-2deg);
 }
+/* Its count in full: the design's 0.7 on Ultramarine is 3.8:1, under AA for 11px. */
+.fd-filters a.fd-chip[aria-current="page"] .fd-chip-n { opacity: 1; }
 
 /* A card's excerpt under its title (the design's inline margins, as rules). */
 .fd-post-t + p { margin-top: 12px; }
@@ -43,6 +45,28 @@
 .fd-author-name { margin-top: 6px; }
 .fd-author-bio { margin-top: 10px; }
 .fd-author-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px; }
+
+/*
+ * The cards' grid without holes. The design's (`auto-fill`, 360px tracks) makes as many
+ * columns as fit: four on a wide screen, where the Home's three articles leave a slot
+ * empty, and a last row that is not full leaves the rest of it bare. Here the grid has six
+ * tracks and is measured on its own width: a card takes two of them (three columns), three
+ * (two) or all six (one), and the cards of a last row that is not full share the whole row.
+ * The featured card keeps its full row and does not count.
+ */
+.fd-posts { container-type: inline-size; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.fd-posts > .fd-post:not(.fd-post--feature) { grid-column: span 6; }
+.fd-posts > .fd-post p { max-width: 60ch; }
+@container (744px <= width < 1128px) {
+    .fd-posts > .fd-post:not(.fd-post--feature) { grid-column: span 3; }
+    .fd-posts > .fd-post:nth-child(odd of .fd-post:not(.fd-post--feature)):last-child { grid-column: span 6; }
+}
+@container (width >= 1128px) {
+    .fd-posts > .fd-post:not(.fd-post--feature) { grid-column: span 2; }
+    .fd-posts > .fd-post:nth-child(3n + 1 of .fd-post:not(.fd-post--feature)):last-child { grid-column: span 6; }
+    .fd-posts > .fd-post:nth-child(3n + 1 of .fd-post:not(.fd-post--feature)):nth-last-child(2),
+    .fd-posts > .fd-post:nth-child(3n + 2 of .fd-post:not(.fd-post--feature)):last-child { grid-column: span 3; }
+}
 
 /* What the block editor's blocks bring into the prose (inc/area-blog.php dresses the rest). */
 .fd-callout :where(p, ul, ol) + :where(p, ul, ol) { margin-top: 0.75em; }

@@ -12,6 +12,7 @@
         "test:seo": "node tests/e2e/run.mjs seo",
         "test:contact": "node tests/e2e/run.mjs contact",
         "test:states": "node tests/e2e/run.mjs states",
+        "test:grid": "node tests/e2e/run.mjs grid",
         "test:a11y": "node tests/e2e/run.mjs a11y",
         "shots": "node tests/e2e/shots.mjs"
     },

@@ -16,7 +16,7 @@ import path from 'node:path';
 import { php, check, finish, text, BASE } from './_harness.mjs';
 
 const here = path.dirname( fileURLToPath( import.meta.url ) );
-const ALL = [ 'widgets', 'editor-preview', 'languages', 'seo', 'contact', 'states', 'a11y' ];
+const ALL = [ 'widgets', 'editor-preview', 'languages', 'seo', 'contact', 'states', 'grid', 'a11y' ];
 const suites = process.argv.slice( 2 ).length ? process.argv.slice( 2 ) : ALL;
 
 const demoPosts = () => Number( php( "echo count(get_posts(['post_type' => 'post', 'post_status' => 'any', 'numberposts' => -1, 'lang' => '', 'fields' => 'ids', 'meta_key' => '_frascella_demo']));" ) );
