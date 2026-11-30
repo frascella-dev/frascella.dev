@@ -3,6 +3,13 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.0.4] — 2026-11-30
+
+- **The SVG icon is valid again.** Its source (`design/icon.svg`, `design/icon-square.svg`) had
+  «» in Latin-1 inside a comment, so `favicon.svg` was not valid UTF-8 and no browser could
+  draw it: a browser that prefers the SVG icon, or a panel that lists the site's icon,
+  showed a broken image. The SEO tests now read every icon the head names.
+
 ## [3.0.3] — 2026-11-30
 
 - **A page that is not there has no canonical** (nor `og:url`): the 404 says only noindex.

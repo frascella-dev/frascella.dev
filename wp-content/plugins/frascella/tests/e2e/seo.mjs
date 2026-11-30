@@ -118,6 +118,20 @@ check( 'a 404 has no canonical', ! /rel="canonical"|property="og:url"/.test( mis
 // The manifest, with a media type every server knows.
 const manifest = ( await text( '/' ) ).match( /<link rel="manifest" href="([^"]+)"/ )?.[ 1 ] ?? '';
 const manifestRes = manifest ? await fetch( manifest ) : null;
+// Every icon the head names is an image a browser (or a panel listing sites) can draw: an
+// SVG in valid UTF-8 (a Latin-1 «» in a comment made it an image nobody could read).
+for ( const [ , href ] of ( await text( '/' ) ).matchAll( /<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g ) ) {
+	const bytes = new Uint8Array( await ( await fetch( href ) ).arrayBuffer() );
+	let ok = bytes.length > 0;
+	if ( /\.svg$/.test( href ) ) {
+		try {
+			ok = /^\s*(<\?xml[^>]*>\s*)?<svg[\s>]/.test( new TextDecoder( 'utf-8', { fatal: true } ).decode( bytes ) );
+		} catch {
+			ok = false;
+		}
+	}
+	check( `icon ${ href.split( '/' ).pop() } is readable`, ok );
+}
 check( 'the manifest answers as JSON', manifestRes?.ok && /json/.test( manifestRes.headers.get( 'content-type' ) ?? '' ) && ( await manifestRes.json() ).icons?.length > 0, `${ manifest } ${ manifestRes?.headers.get( 'content-type' ) }` );
 check( 'robots.txt names the sitemap', ( await text( '/robots.txt' ) ).includes( `Sitemap: ${ BASE }/wp-sitemap.xml` ) );
 
