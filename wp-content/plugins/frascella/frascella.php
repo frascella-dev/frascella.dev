@@ -48,6 +48,7 @@ require FRASCELLA_DIR . 'inc/polylang.php';   // the languages: what is translat
 require FRASCELLA_DIR . 'inc/progetti.php';  // the projects: a post type, its fields, its kinds
 require FRASCELLA_DIR . 'inc/agenda.php';    // Agenda: the contact form, where its email goes
 require FRASCELLA_DIR . 'inc/chiaro.php';    // Chiaro: the questions of each page
+require FRASCELLA_DIR . 'inc/postino.php';   // Postino: the site's mail server, no newsletter
 require FRASCELLA_DIR . 'inc/articles.php';  // an article's questions, and whether it is written yet
 require FRASCELLA_DIR . 'inc/seo.php';       // what each page says to search engines
 require FRASCELLA_DIR . 'inc/elementor.php';  // the widgets, the dynamic tags, the Kit

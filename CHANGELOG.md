@@ -3,6 +3,12 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [Unreleased]
+
+- **Postino's newsletter is off in code.** Postino is only the site's mail server; with its
+  newsletter on (its default) it opened a public subscribe route that collects email
+  addresses, which the site does not have and the privacy notice does not name.
+
 ## [3.0.0] — 2026-11-30
 
 The site, rebuilt on WordPress from the design «Emanuele Frascella • Brand Identity» and its
