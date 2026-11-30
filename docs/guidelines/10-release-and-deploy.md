@@ -53,7 +53,8 @@ ssh -i ~/.ssh/<key> <user>@<host> "cd ~/htdocs/<site> && wp $*"
 **Steps:**
 
 1. Upload the zips to a private folder on the server (`chmod 700`), never inside the web
-   root.
+   root. On a sandboxed shell (CloudGround) `tar` cannot write files: send a folder with
+   `scp -r`.
 2. Install them, replacing the current version:
    ```sh
    wp plugin install /path/frascella-plugin-<v>.zip --force

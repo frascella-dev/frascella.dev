@@ -11,8 +11,11 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 - The full suite passed before this commit: `npm test` in the plugin, seven suites (widgets,
   editor preview, languages, seo, contact, states, a11y), run by `tests/e2e/run.mjs` around
   the demo articles (the blog ships empty; see docs/guidelines/09-testing.md).
-- **Not deployed.** GitHub Pages is off; the old Astro site is in the history (last at
-  8544d25, tag v2.0.0 before it).
+- **3.0.0 is deployed** (2026-11-30, release v3.0.0) on CloudGround, **behind CloudGround's
+  maintenance** (visitors get a 503; the owner's bypass link sets a `cg_maint` cookie for
+  8 hours — the link is never written here). The domain and www already point at the
+  server. GitHub Pages is off; the old Astro site is in the history (last at 8544d25, tag
+  v2.0.0 before it).
 
 ## Set up on the Mac
 
@@ -106,20 +109,32 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 
 ## Next
 
-- **Deploy to CloudGround** (`ssh cg-shell-3@vps-ada932be.vps.ovh.net`), following the
-  `release-deploy` skill.
-  1. Verify the server first: its SSH host key changed. The new key is ED25519
-     `SHA256:KWiVez5nE/rzyaX80JYMrdut5UcftEk5R7tqhnh4CKI`. The Mac's `known_hosts` already
-     holds it (do not run `ssh-keygen -R` there); on another machine, confirm it, then run
-     `ssh-keygen -R vps-ada932be.vps.ovh.net`. Touch nothing else on CloudGround.
-  2. Copy the drop-ins `wp-content/maintenance.php` and `wp-content/db-error.php` once by scp.
-  3. Check, read-only, that the web server keeps its access logs 14 days (its log rotation):
-     the privacy notice says so. If not, the owner sets it.
-  4. The address on production: info@frascella.dev must receive mail (a Zimbra mailbox or
-     alias). Postino's sender (`from_email`) and the admin user's email are production
-     settings: a reply sent from Agenda carries the user's email as Reply-To, so neither is
-     the owner's own address.
-  5. Postino handles SMTP in production. No real email is ever sent from a development machine,
-     and checks on production are read-only.
+- **Launch (the owner):**
+  1. Postino: the SMTP settings (the Zimbra account at OVHcloud), sender info@frascella.dev.
+     Until then the site's mail goes out through PHP's own mail.
+  2. info@frascella.dev must receive mail (a Zimbra mailbox or alias): Agenda's new requests
+     go there.
+  3. The admin user's email: a reply sent from Agenda carries it as Reply-To, so it is not the
+     owner's own address.
+  4. Elementor Pro's licence, in wp-admin.
+  5. www.frascella.dev answers nothing over HTTPS: a certificate and a redirect to
+     frascella.dev, in CloudGround.
+  6. Lift the maintenance; then Search Console (the sitemap is /wp-sitemap.xml).
+  7. A draft page «Elementor #7» predates the deploy: keep or delete it.
+- **Deploying on CloudGround** (`release-deploy`; `ssh cg-shell-3@vps-ada932be.vps.ovh.net`):
+  - The host key is ED25519 `SHA256:KWiVez5nE/rzyaX80JYMrdut5UcftEk5R7tqhnh4CKI` (in the
+    Mac's `known_hosts`). Touch nothing else on CloudGround.
+  - The site is `~/current` (→ `releases/initial`); `wp-config.php`, `uploads` and the object
+    cache are in `~/shared`. WP-CLI runs from `~/current`.
+  - Upload to `~/tmp/deploy` (chmod 700) with `scp` (`scp -r` for a folder): the shell is
+    sandboxed and `tar` cannot write there. Delete the folder afterwards.
+  - The content is laid out by `tools/site.php`: upload `tools/` and
+    `wp eval-file ~/tmp/deploy/tools/site.php` (idempotent; `rebuild` lays the pages out
+    again). Then `wp rewrite flush` and `wp cache flush`; the connector purges the page cache
+    on its own.
+  - The drop-ins are in place. Checks are read-only, through the bypass cookie while the
+    maintenance is on: never submit a form or send an email.
+  - The access logs (nginx and CloudGround's per-site logs) rotate daily, 14 kept: as the
+    privacy notice says.
 - Publish the Sevenink case study later: move `case_draft` back to `content`. The tests pick
   up case studies on their own.
