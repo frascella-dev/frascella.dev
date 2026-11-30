@@ -28,14 +28,16 @@ if [ -n "${ELEMENTOR_PRO_ZIP:-}" ]; then
     rm -f wp-content/plugins/frascella/.elementor-pro.zip
 fi
 
-# The build the theme reads its stylesheets from.
+# The build the theme reads its stylesheets from, and the plugin's panel.
 (cd wp-content/themes/frascella && npm install --silent && npm run build --silent)
+(cd wp-content/plugins/frascella && npm install --silent && npm run build --silent)
 
 bin/wp theme activate frascella >/dev/null
 bin/wp plugin activate frascella >/dev/null
 bin/wp eval-file /var/www/html/tools/setup-languages.php
 bin/wp plugin activate chiaro >/dev/null    # the questions of Servizi, the landing pages and the articles
 bin/wp plugin activate agenda >/dev/null    # the contact form (tools/agenda/contatti.json)
+bin/wp plugin activate concierge >/dev/null # the MCP server: assistants write projects (inc/concierge.php)
 bin/wp eval-file /var/www/html/tools/site.php
 
 echo

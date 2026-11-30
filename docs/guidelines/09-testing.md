@@ -15,6 +15,7 @@ npm run test:widgets     # typed fields, fallbacks, languages, markup filtering,
 npm run test:editor      # reveal for a visitor, everything visible in the editor, preview follows the panel
 npm run test:languages   # Theme Builder per language (skipped without Elementor Pro)
 npm run test:grid        # the article cards fill every row: no hole on a tablet, desktop or wide screen
+npm run test:panel       # the panel (Lavori, Dati): order, languages, a new project, the facts; Concierge's MCP writes
 npm run test:a11y        # axe on every kind of page, desktop and phone, every language
 ```
 

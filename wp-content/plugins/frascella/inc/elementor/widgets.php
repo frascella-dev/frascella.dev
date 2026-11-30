@@ -92,7 +92,7 @@ abstract class Frascella_Section extends \Elementor\Widget_Base
             $this->start_controls_section('frascella_texts', ['label' => __('Texts', 'frascella')]);
             $this->add_control('frascella_texts_note', [
                 'type' => \Elementor\Controls_Manager::RAW_HTML,
-                'raw' => '<p class="elementor-descriptor">' . esc_html((string) ($spec['note'] ?? __('Each field starts from the site’s words in this language; empty, it says them. Mark a word with <mark> to circle it and <u> to underline it; ■ closes a headline with the square stop. {name} and the other facts in Settings → frascella.dev become their values.', 'frascella'))) . '</p>',
+                'raw' => '<p class="elementor-descriptor">' . esc_html((string) ($spec['note'] ?? __('Each field starts from the site’s words in this language; empty, it says them. Mark a word with <mark> to circle it and <u> to underline it; ■ closes a headline with the square stop. {name} and the other facts in frascella.dev → Dati become their values.', 'frascella'))) . '</p>',
             ]);
             foreach ($texts as $path => [$label, $type]) {
                 frascella_elementor_text_control($this, (string) $path, (string) $label, (string) $type);

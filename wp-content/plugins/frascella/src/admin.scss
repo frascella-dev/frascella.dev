@@ -1,0 +1,1655 @@
+// The panel. It sits on @wordpress/components and adds only what is missing: the header,
+// the cards, the lists, the fields. The same look as Agenda, Chiaro, Postino and Sevenink
+// (this is their stylesheet, the parts this panel uses), in frascella.dev's Ink and Bone.
+
+.frs-screen {
+	--frs-ink: #1e1e1e;
+	--frs-muted: #5f6368;
+	--frs-faint: #646970;
+	--frs-line: #e2e4e7;
+	--frs-soft: #f6f7f9;
+	--frs-card: #fff;
+	--frs-brand: #12150f;
+	--frs-brand-soft: #efeae0;
+	--frs-accent: #2b36e8;
+	--frs-green: #107a3d;
+	--frs-green-soft: #e6f4ea;
+	--frs-amber: #8a5a00;
+	--frs-amber-soft: #fff4d6;
+	--frs-radius: 12px;
+
+	background: #f3f4f6;
+
+	#wpcontent {
+		padding-left: 0;
+	}
+
+	#wpbody-content {
+		padding-bottom: 48px;
+	}
+
+	// Notices from WordPress and other plugins stay, but within the right margin.
+	#wpbody-content > .notice,
+	#wpbody-content > .update-nag {
+		margin: 16px 32px 0;
+	}
+}
+
+.frs-wrap {
+	margin: 0;
+}
+
+.frs-app {
+	color: var(--frs-ink);
+	font-size: 14px;
+	line-height: 1.5;
+
+	> .components-notice,
+	.frs-notice {
+		margin: 0 32px 20px;
+	}
+
+	> :not(.frs-header):not(.components-notice):not(.frs-notice) {
+		margin-left: 32px;
+		margin-right: 32px;
+	}
+
+	@media (max-width: 782px) {
+		> :not(.frs-header):not(.components-notice):not(.frs-notice) {
+			margin-left: 12px;
+			margin-right: 12px;
+		}
+	}
+}
+
+/* Header ------------------------------------------------------------------- */
+
+.frs-header {
+	background: #fff;
+	border-bottom: 1px solid var(--frs-line);
+	margin-bottom: 28px;
+	padding: 20px 32px 0;
+
+	@media (max-width: 782px) {
+		padding: 16px 12px 0;
+	}
+
+	&__top {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		justify-content: space-between;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+}
+
+.frs-brand {
+	align-items: center;
+	display: flex;
+	gap: 14px;
+	min-width: 0;
+
+	img {
+		border-radius: 10px;
+		box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+		display: block;
+		flex: none;
+		height: 44px;
+		width: 44px;
+	}
+
+	> div {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 44px;
+		min-width: 0;
+	}
+
+	&__kicker {
+		color: var(--frs-muted);
+		display: block;
+		font-size: 12px;
+		letter-spacing: 0.02em;
+		line-height: 16px;
+	}
+
+	// WordPress's `.wrap h1` is more specific than a single class and adds 13px of
+	// padding: win it with specificity here, not with !important.
+	.frs-wrap &__title {
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 28px;
+		margin: 0;
+		overflow: hidden;
+		padding: 0;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.frs-tabs {
+	display: flex;
+	gap: 4px;
+	// The first tab's text on the icon's axis, not its border.
+	margin: 16px 0 0 -12px;
+	overflow-x: auto;
+}
+
+.frs-tab {
+	border-bottom: 2px solid transparent;
+	color: var(--frs-muted);
+	font-weight: 500;
+	padding: 10px 12px 12px;
+	text-decoration: none;
+	white-space: nowrap;
+
+	&:hover {
+		color: var(--frs-ink);
+	}
+
+	&:focus {
+		box-shadow: none;
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: -2px;
+	}
+
+	&.is-active {
+		border-bottom-color: var(--frs-brand);
+		color: var(--frs-ink);
+	}
+}
+
+/* Cards -------------------------------------------------------------------- */
+
+.frs-card {
+	background: var(--frs-card);
+	border: 1px solid var(--frs-line);
+	border-radius: var(--frs-radius);
+	margin-bottom: 20px;
+	transition: opacity 0.15s;
+
+	&.is-loading {
+		opacity: 0.55;
+	}
+
+	&__head {
+		align-items: flex-start;
+		display: flex;
+		gap: 16px;
+		justify-content: space-between;
+		padding: 18px 22px 0;
+	}
+
+	&__title {
+		font-size: 15px;
+		font-weight: 600;
+		margin: 0;
+	}
+
+	&__subtitle {
+		color: var(--frs-muted);
+		margin: 4px 0 0;
+		text-wrap: pretty;
+	}
+
+	&__body {
+		padding: 18px 22px 22px;
+
+		&.is-flush {
+			padding: 12px 0 0;
+		}
+	}
+
+	> .frs-card__body.is-flush:first-child {
+		padding-top: 0;
+	}
+}
+
+.frs-loading {
+	align-items: center;
+	color: var(--frs-muted);
+	display: flex;
+	gap: 8px;
+	padding: 40px 0;
+
+	.components-spinner {
+		margin: 0;
+	}
+}
+
+.frs-empty {
+	padding: 48px 24px;
+	text-align: center;
+
+	&__title {
+		font-size: 15px;
+		font-weight: 600;
+		margin: 0 0 6px;
+	}
+
+	&__text {
+		color: var(--frs-muted);
+		margin: 0 auto 16px;
+		max-width: 46ch;
+	}
+}
+
+/* Lists -------------------------------------------------------------------- */
+
+.frs-mini-list {
+	list-style: none;
+	margin: 0;
+
+	li {
+		border-top: 1px solid var(--frs-line);
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		display: block;
+		padding: 12px 22px;
+		text-decoration: none;
+
+		&:hover {
+			background: var(--frs-soft);
+		}
+	}
+
+	&__title {
+		display: block;
+		font-weight: 500;
+		margin-bottom: 4px;
+	}
+
+	&__meta {
+		align-items: center;
+		color: var(--frs-muted);
+		display: flex;
+		font-size: 13px;
+		gap: 8px;
+	}
+
+	.frs-progress {
+		margin-top: 8px;
+	}
+}
+
+.frs-badge {
+	border-radius: 999px;
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+	padding: 0 9px;
+	vertical-align: middle;
+	white-space: nowrap;
+
+	&.is-draft {
+		background: #eef0f2;
+		color: #50575e;
+	}
+
+	&.is-sending {
+		background: var(--frs-amber-soft);
+		color: var(--frs-amber);
+	}
+
+	&.is-sent {
+		background: var(--frs-green-soft);
+		color: var(--frs-green);
+	}
+
+	&.is-cancelled {
+		background: #fcebea;
+		color: #b32d2e;
+	}
+}
+
+.frs-progress {
+	background: #eef0f2;
+	border-radius: 999px;
+	height: 6px;
+	margin-top: 6px;
+	max-width: 220px;
+	overflow: hidden;
+
+	&__bar {
+		background: var(--frs-brand);
+		border-radius: inherit;
+		height: 100%;
+		transition: width 0.6s ease;
+	}
+}
+
+.frs-table {
+	border-collapse: collapse;
+	width: 100%;
+
+	th {
+		border-bottom: 1px solid var(--frs-line);
+		color: var(--frs-muted);
+		font-size: 12px;
+		font-weight: 500;
+		padding: 12px 22px;
+		text-align: left;
+	}
+
+	td {
+		border-bottom: 1px solid var(--frs-line);
+		height: 24px;
+		padding: 14px 22px;
+		vertical-align: middle;
+	}
+
+	th,
+	td {
+		line-height: 20px;
+		white-space: nowrap;
+
+		&:first-child {
+			white-space: normal;
+			width: 100%;
+		}
+	}
+
+	.frs-badge,
+	.components-button {
+		vertical-align: middle;
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	tbody tr:hover td {
+		background: var(--frs-soft);
+	}
+
+	.is-num {
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+	}
+
+	.is-actions {
+		text-align: right;
+		width: 1%;
+	}
+
+	&__primary {
+		color: var(--frs-ink);
+		display: block;
+		overflow-wrap: anywhere;
+		font-weight: 500;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--frs-brand);
+		}
+	}
+
+	&__secondary {
+		color: var(--frs-faint);
+		display: block;
+		font-size: 13px;
+		margin-top: 2px;
+	}
+
+	@media (max-width: 782px) {
+		th:nth-child(n + 3),
+		td:nth-child(n + 3):not(.is-actions) {
+			display: none;
+		}
+
+		th,
+		td {
+			padding-left: 14px;
+			padding-right: 14px;
+		}
+	}
+}
+
+.frs-app .is-mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 13px;
+}
+
+.frs-toolbar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.frs-filters {
+	background: #e9ebee;
+	border-radius: 10px;
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+}
+
+.frs-filter {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 8px;
+	color: var(--frs-muted);
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	font-weight: 500;
+	gap: 6px;
+	height: 32px;
+	line-height: 1;
+	padding: 0 12px;
+
+	&:hover {
+		color: var(--frs-ink);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	}
+
+	&.is-active {
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+		color: var(--frs-ink);
+	}
+
+	&__count {
+		background: rgba(0, 0, 0, 0.06);
+		border-radius: 999px;
+		color: var(--frs-muted);
+		display: inline-block;
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+		line-height: 18px;
+		min-width: 18px;
+		padding: 0 6px;
+		text-align: center;
+	}
+
+	&.is-active .frs-filter__count {
+		background: var(--frs-brand-soft);
+		color: var(--frs-brand);
+	}
+}
+
+.frs-search {
+	max-width: 320px;
+	width: 100%;
+}
+
+.frs-pager {
+	align-items: center;
+	border-top: 1px solid var(--frs-line);
+	color: var(--frs-muted);
+	display: flex;
+	justify-content: space-between;
+	padding: 12px 22px;
+
+	> div {
+		display: flex;
+		gap: 8px;
+	}
+}
+
+/* Modals ------------------------------------------------------------------- */
+
+.frs-modal-lead {
+	font-size: 15px;
+}
+
+.frs-modal-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 24px;
+}
+
+.frs-hint {
+	color: var(--frs-muted);
+	font-size: 13px;
+}
+
+/* Settings ----------------------------------------------------------------- */
+
+.frs-settings {
+	align-items: start;
+	display: grid;
+	gap: 24px;
+	grid-template-columns: 200px minmax(0, 1fr);
+
+	@media (max-width: 960px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.frs-side {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	position: sticky;
+	top: 52px;
+
+	@media (max-width: 960px) {
+		flex-direction: row;
+		overflow-x: auto;
+		position: static;
+	}
+
+	&__item {
+		background: transparent;
+		border: 0;
+		border-radius: 8px;
+		color: var(--frs-muted);
+		cursor: pointer;
+		font: inherit;
+		font-weight: 500;
+		padding: 9px 12px;
+		text-align: left;
+		white-space: nowrap;
+
+		&:hover {
+			background: #e9ebee;
+			color: var(--frs-ink);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		}
+
+		&.is-active {
+			background: #fff;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+			color: var(--frs-brand);
+		}
+	}
+}
+
+.frs-settings__main {
+	max-width: 880px;
+	min-width: 0;
+}
+
+.frs-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+
+	&--grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		@media (max-width: 782px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&.is-disabled {
+		opacity: 0.55;
+	}
+}
+
+.frs-split {
+	align-items: start;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+	@media (max-width: 1280px) {
+		grid-template-columns: 1fr;
+	}
+
+	&__preview {
+		position: sticky;
+		top: 52px;
+
+		iframe {
+			height: 640px;
+		}
+	}
+}
+
+.frs-settings__main:has(.frs-split) {
+	max-width: none;
+}
+
+.frs-source {
+	align-items: center;
+	background: var(--frs-soft);
+	border-radius: 8px;
+	color: var(--frs-muted);
+	display: flex;
+	gap: 10px;
+	margin-bottom: 20px;
+	padding: 10px 12px;
+}
+
+.frs-swatches {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	margin-bottom: 20px;
+}
+
+.frs-swatch {
+	align-items: center;
+	border: 1px solid var(--frs-line);
+	border-radius: 10px;
+	display: grid;
+	gap: 0 10px;
+	grid-template-columns: 32px 1fr;
+	padding: 8px;
+
+	&__chip {
+		border-radius: 6px;
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+		grid-row: span 2;
+		height: 32px;
+		width: 32px;
+	}
+
+	&__name {
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	code {
+		background: none;
+		color: var(--frs-faint);
+		font-size: 12px;
+		padding: 0;
+	}
+}
+
+.frs-tokens {
+	display: grid;
+	gap: 10px 20px;
+	grid-template-columns: max-content 1fr;
+	margin: 0;
+
+	dt {
+		color: var(--frs-muted);
+	}
+
+	dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+.frs-code {
+	background: #1e1b3a;
+	border-radius: 10px;
+	color: #e6e3ff;
+	font-size: 12.5px;
+	line-height: 1.6;
+	margin: 0;
+	overflow-x: auto;
+	padding: 16px 18px;
+}
+
+/* Fields ------------------------------------------------------------------- */
+
+// One look for every field. Native ones (TextControl, TextareaControl) carry the border
+// on the input; InputControl-based ones (numbers, selects, search) draw it on a separate
+// element, the "backdrop". Each is styled where its border lives, with the same values:
+// 40px, thin border, 8px corners, a focus ring.
+.frs-app {
+	--frs-field-border: #d0d4d9;
+	--frs-field-ring: 0 0 0 3px rgba(21, 128, 61, 0.15);
+
+	.components-text-control__input,
+	.components-textarea-control__input {
+		background: #fff;
+		border: 1px solid var(--frs-field-border);
+		border-radius: 8px;
+		box-shadow: none;
+		color: var(--frs-ink);
+		font-size: 14px;
+		line-height: 20px;
+		min-height: 40px;
+		padding: 9px 12px;
+		transition: border-color 0.12s, box-shadow 0.12s;
+
+		&:hover {
+			border-color: #a7aaad;
+		}
+
+		&:focus {
+			border-color: var(--frs-brand);
+			box-shadow: var(--frs-field-ring);
+			outline: none;
+		}
+
+		&::placeholder {
+			color: var(--frs-faint);
+		}
+
+		&:disabled {
+			background: var(--frs-soft);
+		}
+	}
+
+	.components-textarea-control__input {
+		resize: vertical;
+	}
+
+	.components-input-control__container {
+		background: #fff !important;
+		border-radius: 8px;
+
+		.components-input-control__backdrop {
+			border: 1px solid var(--frs-field-border) !important;
+			border-radius: 8px !important;
+			box-shadow: none !important;
+			transition: border-color 0.12s, box-shadow 0.12s;
+		}
+
+		&:hover .components-input-control__backdrop {
+			border-color: #a7aaad !important;
+		}
+
+		&:focus-within .components-input-control__backdrop {
+			border-color: var(--frs-brand) !important;
+			box-shadow: var(--frs-field-ring) !important;
+		}
+
+		input.components-input-control__input,
+		select.components-select-control__input {
+			color: var(--frs-ink);
+			font-size: 14px !important;
+			min-height: 40px !important;
+			padding-left: 12px !important;
+		}
+	}
+
+	.is-disabled .components-input-control__container,
+	.components-input-control__container:has(:disabled) {
+		background: var(--frs-soft) !important;
+	}
+
+	// InputControl adds its own gap between label and field, on top of the margin:
+	// without it, side-by-side fields start at the same height.
+	.components-input-base {
+		gap: 0 !important;
+	}
+
+	// Labels: one style, including the ones InputControl writes in uppercase.
+	.components-base-control__label,
+	.components-input-control__label,
+	.components-input-control__label label,
+	.frs-field__label {
+		color: var(--frs-ink) !important;
+		display: block;
+		font-size: 12px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		line-height: 16px !important;
+		margin: 0 0 6px !important;
+		padding: 0 !important;
+		text-transform: none !important;
+	}
+
+	.components-base-control__help {
+		color: var(--frs-muted);
+		font-size: 12px;
+		line-height: 1.45;
+		margin-top: 6px;
+	}
+
+	.frs-title-field input {
+		font-size: 18px;
+		font-weight: 500;
+		min-height: 48px;
+	}
+}
+
+/* frascella.dev ----------------------------------------------------------------------- */
+
+.frs-table__text {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	max-width: 52ch;
+	overflow: hidden;
+}
+
+.frs-bulk {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--frs-line);
+	border-radius: var(--frs-radius);
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+	padding: 8px 12px;
+}
+
+.frs-admin-stars {
+	color: #e0a800;
+	letter-spacing: 0.06em;
+
+	.is-off {
+		color: #d6d9dd;
+	}
+}
+
+.frs-mini-list__text {
+	color: var(--frs-muted);
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.frs-original {
+	blockquote {
+		border-left: 3px solid var(--frs-line);
+		color: var(--frs-muted);
+		margin: 8px 0 0;
+		padding: 4px 12px;
+		white-space: pre-line;
+	}
+}
+
+.frs-consent-text {
+	font-size: 13px;
+	margin-top: 0;
+}
+
+.frs-card--flush .frs-mini-timeline,
+.frs-card .frs-mini-timeline {
+	border-top: 0;
+	margin: 0;
+	padding: 12px 24px 20px;
+}
+
+/* frascella.dev ------------------------------------------------------------------------------ */
+
+.frs-toolbar__side {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+
+	.components-base-control {
+		min-width: 180px;
+	}
+}
+
+.frs-link {
+	background: none;
+	border: 0;
+	color: var(--wp-admin-theme-color, #2271b1);
+	cursor: pointer;
+	font: inherit;
+	padding: 0;
+	text-align: left;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
+.frs-table--questions {
+	td.is-order,
+	th.is-order {
+		width: 64px;
+	}
+
+	tr[draggable="true"] {
+		cursor: grab;
+	}
+
+	tr.is-dragging {
+		opacity: 0.4;
+	}
+
+	.frs-table__primary.frs-link {
+		color: inherit;
+		font-weight: 600;
+	}
+}
+
+.frs-table__num {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.frs-order {
+	display: inline-flex;
+	gap: 2px;
+
+	.components-button.has-icon {
+		min-width: 28px;
+		padding: 2px;
+	}
+}
+
+.frs-langs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.frs-lang {
+	border: 1px solid var(--frs-line);
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 18px;
+	padding: 0 5px;
+
+	&.is-published {
+		background: var(--frs-brand-soft);
+		border-color: transparent;
+		color: var(--frs-brand);
+	}
+
+	&.is-draft {
+		background: #f0f0f1;
+		border-color: transparent;
+		color: #50575e;
+	}
+
+	&.is-missing {
+		border-style: dashed;
+		color: #646970;
+	}
+}
+
+button.frs-lang {
+	cursor: pointer;
+}
+
+.frs-group-list {
+	list-style: none;
+	margin: 12px 0;
+	padding: 0;
+
+	li {
+		align-items: center;
+		border-bottom: 1px solid var(--frs-line);
+		display: flex;
+		gap: 10px;
+		padding: 8px 0;
+	}
+
+	&__name {
+		align-items: center;
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+}
+
+.frs-group-edit {
+	border-top: 1px solid var(--frs-line);
+	margin-top: 12px;
+	padding-top: 16px;
+}
+
+.frs-lang-tabs {
+	margin-bottom: 16px;
+
+	.frs-filter__count {
+		font-weight: 400;
+	}
+}
+
+.frs-answer-editor {
+	&__label {
+		display: block;
+		font-size: 11px;
+		font-weight: 500;
+		margin-bottom: 8px;
+		text-transform: uppercase;
+	}
+
+	.wp-editor-container {
+		border-color: #949494;
+	}
+}
+
+.frs-translate-from {
+	background: #f6f7f7;
+	border-radius: 4px;
+	margin-bottom: 20px;
+	max-height: 220px;
+	overflow: auto;
+	padding: 12px 16px;
+
+	p {
+		margin: 0 0 6px;
+	}
+}
+
+.frs-editor-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.frs-danger {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.frs-asked-text {
+	border-left: 3px solid var(--frs-brand);
+	font-size: 16px;
+	margin: 0 0 12px;
+	padding: 4px 0 4px 16px;
+	white-space: pre-line;
+}
+
+.frs-pre {
+	margin: 0;
+	white-space: pre-line;
+}
+
+.frs-history {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		border-bottom: 1px solid var(--frs-line);
+		display: flex;
+		font-size: 13px;
+		gap: 12px;
+		justify-content: space-between;
+		padding: 8px 0;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+}
+
+/* frascella.dev ---------------------------------------------------------------------------- */
+
+/* The frame of a work with no photograph yet (Opere). */
+.frs-portrait__empty {
+	align-items: center;
+	border: 1px dashed var(--frs-line);
+	color: var(--frs-muted);
+	display: flex;
+	font-size: 12px;
+	justify-content: center;
+}
+
+.frs-week {
+	border-collapse: collapse;
+	width: 100%;
+
+	th,
+	td {
+		border-bottom: 1px solid var(--frs-line);
+		padding: 10px 8px 10px 0;
+		text-align: left;
+		vertical-align: middle;
+	}
+
+	th {
+		font-weight: 600;
+		width: 110px;
+	}
+
+	&__actions {
+		text-align: right;
+		white-space: nowrap;
+	}
+}
+
+.frs-range {
+	align-items: center;
+	display: inline-flex;
+	gap: 6px;
+	margin: 2px 16px 2px 0;
+
+	input[type="time"] {
+		border: 1px solid #949494;
+		border-radius: 2px;
+		height: 32px;
+		padding: 0 6px;
+	}
+}
+
+.frs-hours-preview {
+	font-family: ui-monospace, Menlo, monospace;
+	font-size: 12px;
+	list-style: none;
+	margin: 0 0 12px;
+	padding: 0;
+	white-space: pre;
+
+	li + li {
+		margin-top: 6px;
+	}
+}
+
+.frs-table--works {
+	td.is-order,
+	th.is-order {
+		width: 72px;
+	}
+
+	td.is-thumb,
+	th.is-thumb {
+		width: 56px;
+	}
+
+	td.is-thumb img {
+		aspect-ratio: 3 / 4;
+		border-radius: 3px;
+		display: block;
+		object-fit: cover;
+		width: 44px;
+	}
+
+	tr[draggable="true"] {
+		cursor: grab;
+	}
+
+	tr.is-dragging {
+		opacity: 0.4;
+	}
+}
+
+.frs-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.frs-work-modal {
+	max-width: 980px;
+	width: 100%;
+}
+
+.frs-work {
+	display: grid;
+	gap: 28px;
+	grid-template-columns: 280px minmax(0, 1fr);
+
+	@media (max-width: 782px) {
+		grid-template-columns: 1fr;
+	}
+
+	&__photo {
+		display: grid;
+		gap: 10px;
+		align-content: start;
+
+		img,
+		.frs-portrait__empty {
+			aspect-ratio: 3 / 4;
+			border-radius: 4px;
+			object-fit: cover;
+			width: 100%;
+		}
+	}
+
+	&__fields {
+		display: grid;
+		gap: 20px;
+		align-content: start;
+	}
+
+	&__terms {
+		display: grid;
+		gap: 16px;
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.frs-checklist {
+	border: 1px solid var(--frs-line);
+	border-radius: 4px;
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 10px 14px 14px;
+
+	legend {
+		font-size: 11px;
+		font-weight: 500;
+		padding: 0 4px;
+		text-transform: uppercase;
+	}
+}
+
+.frs-showcase {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		align-items: center;
+		border-bottom: 1px solid var(--frs-line);
+		display: flex;
+		gap: 12px;
+		padding: 8px 16px;
+	}
+
+	img {
+		aspect-ratio: 3 / 4;
+		border-radius: 3px;
+		object-fit: cover;
+		width: 36px;
+	}
+
+	&__n {
+		color: var(--frs-muted);
+		font-variant-numeric: tabular-nums;
+		width: 18px;
+	}
+
+	&__title {
+		flex: 1;
+	}
+}
+
+.frs-create-thumb {
+	aspect-ratio: 3 / 4;
+	border-radius: 3px;
+	object-fit: cover;
+	width: 60px;
+}
+
+.frs-thumb-empty {
+	color: var(--frs-muted);
+}
+
+.frs-geo {
+	border: 0;
+	grid-column: 1 / -1;
+	margin: 0;
+	padding: 0;
+
+	legend {
+		font-size: 11px;
+		font-weight: 500;
+		margin-bottom: 8px;
+		padding: 0;
+		text-transform: uppercase;
+	}
+}
+
+.frs-mark {
+	display: block;
+	height: 20px;
+	width: 20px;
+}
+
+.frs-profiles {
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+}
+
+.frs-profile {
+	align-items: flex-end;
+	border-bottom: 1px solid var(--frs-line);
+	display: flex;
+	gap: 12px;
+	padding: 12px 0;
+
+	&__icon {
+		align-items: center;
+		background: var(--frs-brand-soft);
+		border-radius: 50%;
+		color: var(--frs-brand);
+		display: flex;
+		flex: none;
+		height: 40px;
+		justify-content: center;
+		width: 40px;
+	}
+
+	&__fields {
+		display: grid;
+		flex: 1;
+		gap: 10px;
+	}
+}
+
+.frs-network-head {
+	font-size: 11px;
+	font-weight: 500;
+	margin: 20px 0 10px;
+	text-transform: uppercase;
+}
+
+.frs-networks {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.frs-network {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--frs-line);
+	border-radius: 6px;
+	color: #1e1e1e;
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 10px 12px;
+	text-align: left;
+
+	&:hover:not(:disabled),
+	&:focus-visible {
+		border-color: var(--frs-brand);
+	}
+
+	&:disabled {
+		cursor: default;
+		opacity: 0.5;
+	}
+
+	&__taken {
+		color: var(--frs-muted);
+		flex-basis: 100%;
+		font-size: 11px;
+	}
+}
+
+.frs-listfield {
+	border: 0;
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+	margin: 0;
+	padding: 0;
+
+	legend {
+		font-size: 11px;
+		font-weight: 500;
+		margin-bottom: 8px;
+		padding: 0;
+		text-transform: uppercase;
+	}
+
+	&__row {
+		align-items: center;
+		display: flex;
+		gap: 6px;
+		width: 100%;
+
+		.components-base-control {
+			flex: 1;
+		}
+	}
+}
+
+
+
+.frs-segmented {
+	display: flex;
+	gap: 4px;
+}
+
+.frs-listbar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 16px;
+
+	.components-search-control {
+		flex: 1 1 280px;
+	}
+
+	.components-base-control {
+		margin: 0;
+	}
+
+	&__count {
+		margin-left: auto;
+	}
+}
+
+.frs-table.is-loading tbody,
+.frs-showcase[aria-busy="true"] {
+	opacity: 0.6;
+}
+
+.frs-sets {
+	align-items: start;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr);
+
+	@media (max-width: 1100px) {
+		grid-template-columns: 1fr;
+	}
+
+	&.is-busy {
+		cursor: progress;
+	}
+
+	&__hint {
+		grid-column: 1 / -1;
+	}
+
+	.frs-showcase__title {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		min-width: 0;
+	}
+}
+
+.frs-showcase {
+	&.is-pool li[draggable="true"],
+	&.is-sortable li[draggable="true"] {
+		cursor: grab;
+	}
+
+	li.is-dragging {
+		opacity: 0.4;
+	}
+
+	li.is-over {
+		box-shadow: inset 0 2px 0 var(--frs-brand);
+	}
+
+	&__noimg {
+		aspect-ratio: 3 / 4;
+		background: var(--frs-soft);
+		border-radius: 3px;
+		width: 36px;
+	}
+}
+
+.frs-handle {
+	color: var(--frs-muted);
+	letter-spacing: -2px;
+	user-select: none;
+}
+
+
+.frs-dropzone {
+	border: 1px dashed var(--frs-line);
+	border-radius: 6px;
+	color: var(--frs-muted);
+	justify-content: center;
+	margin: 8px 16px;
+
+	&.is-end {
+		font-size: 12px;
+		padding: 10px 16px;
+	}
+
+	&.is-over {
+		border-color: var(--frs-brand);
+		color: inherit;
+	}
+}
+
+
+/* Shared utilities (from the same stylesheet) ------------------------------------------ */
+
+.frs-muted {
+	color: var(--frs-muted);
+}
+
+.frs-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	&.is-row {
+		align-items: center;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.components-button {
+		justify-content: center;
+	}
+}
+
+.frs-pad {
+	padding: 16px 24px;
+}
+
+.frs-modal-actions--wrap {
+	flex-wrap: wrap;
+	justify-content: flex-start;
+}
+
+.frs-card__actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* frascella.dev: Lavori ----------------------------------------------------------------- */
+
+.frs-back {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+	margin-top: -12px;
+}
+
+.frs-project-row__kind {
+	color: var(--frs-muted);
+	display: block;
+	font-size: 13px;
+}
+
+.frs-showcase .frs-showcase__title {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.frs-case {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+}
+
+.frs-result {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: minmax(90px, 1fr) minmax(0, 3fr) auto;
+}
+
+.frs-gallery__row {
+	align-items: center;
+	align-self: stretch;
+	width: 100%;
+	border-bottom: 1px solid var(--frs-line);
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 96px minmax(0, 1fr) auto;
+	padding: 12px 0;
+
+	> img,
+	> .frs-showcase__noimg {
+		aspect-ratio: 4 / 3;
+		border-radius: 8px;
+		height: auto;
+		object-fit: cover;
+		width: 96px;
+	}
+}
+
+.frs-gallery__fields {
+	display: grid;
+	gap: 8px;
+}
+
+.frs-media-grid {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	margin-bottom: 24px;
+}
+
+.frs-media-slot {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+
+	img,
+	&__empty {
+		aspect-ratio: 16 / 9;
+		background: var(--frs-soft);
+		border: 1px solid var(--frs-line);
+		border-radius: 8px;
+		height: auto;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	&__empty {
+		align-items: center;
+		color: var(--frs-muted);
+		display: flex;
+		justify-content: center;
+	}
+
+	&__label {
+		font-weight: 600;
+	}
+
+	.frs-hint {
+		margin: 0;
+	}
+}
+
+.frs-video {
+	flex: 1;
+	overflow-wrap: anywhere;
+}

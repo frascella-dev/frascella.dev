@@ -12,8 +12,9 @@
  * - **A project is a case study only when it has a text.** With none it is a card that
  *   links out to the site, or says it is on its way: the theme keeps such a single out of
  *   the index (inc/area-works.php).
- * - **Fields in a plain meta box**, one input each, sanitised by kind: nothing here needs
- *   a script, and a text that is a list is one item per line.
+ * - **Fields in post meta**, sanitised by kind, a text that is a list one item per line;
+ *   edited in the panel (frascella.dev → Lavori) and, registered in the REST API, by an
+ *   assistant through Concierge (inc/concierge.php).
  * - **Kinds (`tipologia`)** are the filters of the Lavori page: Siti web, Prodotti, App.
  *   They have no page of their own (`public => false`): a list of three projects is not a
  *   document anybody searches for.
@@ -100,8 +101,8 @@ add_action('init', static function (): void {
         // /lavori/ is a page (its words and layout are the editor's), so no archive here.
         'has_archive' => false,
         'rewrite' => ['slug' => 'lavori', 'with_front' => false],
-        'menu_icon' => 'dashicons-portfolio',
-        'menu_position' => 21,
+        // In the panel's menu (frascella.dev → Lavori), not one of its own.
+        'show_in_menu' => false,
         'show_in_rest' => true,
         // The order of the cards and of the grid: Page Attributes → Order.
         'supports' => ['title', 'editor', 'excerpt', 'thumbnail', 'page-attributes'],
@@ -121,16 +122,89 @@ add_action('init', static function (): void {
         'rewrite' => false,
     ]);
 
-    foreach (array_keys(frascella_project_fields()) as $name) {
+    foreach (frascella_project_fields() as $name => $field) {
+        $schema = ['type' => 'string', 'description' => frascella_project_field_help($name)];
+        if ($field['type'] === 'choice') {
+            $schema['enum'] = $field['options'] ?? [''];
+        }
         register_post_meta('progetto', '_frascella_' . $name, [
             'type' => 'string',
             'single' => true,
-            // Every write is cleaned, the meta box's and a seed's alike.
+            // In the REST API, so the panel, Concierge's MCP tools (which accept a plugin's
+            // private field only when it is registered this way) and the block editor can
+            // read and write it, for whoever may edit that project.
+            'show_in_rest' => ['schema' => $schema],
+            // Every write is cleaned: the panel's, an MCP tool's and a seed's alike.
             'sanitize_callback' => static fn (mixed $value): string => frascella_project_sanitize($name, $value),
-            'auth_callback' => static fn (): bool => current_user_can('edit_posts'),
+            'auth_callback' => static fn (bool $allowed, string $key, int $id): bool => current_user_can('edit_post', $id),
         ]);
     }
 });
+
+/** A field explained in one sentence: its label, its format and what it is for. */
+function frascella_project_field_help(string $name): string
+{
+    $field = frascella_project_fields()[$name] ?? null;
+    if ($field === null) {
+        return '';
+    }
+    $help = $field['label'] . (empty($field['help']) ? '' : ' ' . $field['help']);
+    if ($field['type'] === 'choice') {
+        $help .= ' ' . sprintf(__('One of: %s.', 'frascella'), implode(', ', array_map(static fn (string $o): string => $o === '' ? '(empty)' : $o, $field['options'] ?? [''])));
+    }
+    if (!empty($field['sync'])) {
+        $help .= ' ' . __('The same in every language: a change is copied to the translations.', 'frascella');
+    }
+
+    return $help;
+}
+
+/** @return list<string> the meta keys whose value is the same in every language */
+function frascella_project_sync_keys(): array
+{
+    $keys = [];
+    foreach (frascella_project_fields() as $name => $field) {
+        if (!empty($field['sync'])) {
+            $keys[] = '_frascella_' . $name;
+        }
+    }
+
+    return $keys;
+}
+
+/**
+ * A field that is the same in every language (an address, a year, the cover), changed on
+ * one project, changes on its translations too — however it was written: the panel, an
+ * MCP tool, WP-CLI. Polylang's own synchronisation of custom fields stays off: it would
+ * reach every post type, and this is the projects' rule only.
+ */
+function frascella_project_sync_meta(int $id, string $key): void
+{
+    static $running = false;
+    if ($running || get_post_type($id) !== 'progetto' || !in_array($key, frascella_project_sync_keys(), true) || !function_exists('pll_get_post_translations')) {
+        return;
+    }
+    $running = true;
+    $exists = metadata_exists('post', $id, $key);
+    $value = (string) get_post_meta($id, $key, true);
+    foreach (array_map('intval', (array) pll_get_post_translations($id)) as $other) {
+        if ($other === $id || $other <= 0) {
+            continue;
+        }
+        if (!$exists) {
+            delete_post_meta($other, $key);
+        } elseif ((string) get_post_meta($other, $key, true) !== $value || !metadata_exists('post', $other, $key)) {
+            update_post_meta($other, $key, wp_slash($value));
+        }
+    }
+    $running = false;
+}
+foreach (['added_post_meta', 'updated_post_meta', 'deleted_post_meta'] as $frascella_hook) {
+    add_action($frascella_hook, static function (mixed $metaId, int $id, string $key): void {
+        frascella_project_sync_meta($id, $key);
+    }, 10, 3);
+}
+unset($frascella_hook);
 
 add_filter('frascella_translatable_post_types', static fn (array $types): array => [...$types, 'progetto']);
 add_filter('frascella_translatable_taxonomies', static fn (array $taxonomies): array => [...$taxonomies, 'tipologia']);
@@ -152,53 +226,21 @@ add_filter('pll_copy_post_metas', static function (array $keys, bool $sync, int 
     return array_values(array_unique($keys));
 }, 10, 3);
 
+/*
+ * The project's fields are edited in the panel (frascella.dev → Lavori, inc/admin-app.php)
+ * or by an assistant through Concierge: the block editor keeps the case study's text, the
+ * excerpt, the picture and the kinds, and a box that leads to the rest.
+ */
 add_action('add_meta_boxes_progetto', static function (): void {
     add_meta_box('frascella-project', __('Project', 'frascella'), static function (WP_Post $post): void {
-        wp_nonce_field('frascella_project', 'frascella_project_nonce');
-        echo '<p class="description">' . esc_html__('The excerpt is the sentence under the title (<u>word</u> underlines it); the text is the case study’s context. A project without a text is a card only.', 'frascella') . '</p>';
-        foreach (frascella_project_fields() as $name => $field) {
-            $key = '_frascella_' . $name;
-            $value = (string) get_post_meta($post->ID, $key, true);
-            printf('<p><label for="%1$s"><strong>%2$s</strong></label><br />', esc_attr($key), esc_html($field['label']));
-            switch ($field['type']) {
-                case 'choice':
-                    printf('<select id="%1$s" name="%1$s">', esc_attr($key));
-                    foreach ($field['options'] ?? [] as $option) {
-                        printf('<option value="%1$s"%2$s>%3$s</option>', esc_attr($option), selected($value, $option, false), esc_html($option === '' ? '—' : $option));
-                    }
-                    echo '</select>';
-                    break;
-                case 'area':
-                case 'lines':
-                    printf('<textarea class="widefat" rows="%3$d" id="%1$s" name="%1$s">%2$s</textarea>', esc_attr($key), esc_textarea($value), $field['type'] === 'lines' ? 5 : 2);
-                    break;
-                default:
-                    printf('<input class="widefat" type="%3$s" id="%1$s" name="%1$s" value="%2$s" />', esc_attr($key), esc_attr($value), $field['type'] === 'url' ? 'url' : 'text');
-            }
-            if (!empty($field['help'])) {
-                echo '<br /><span class="description">' . esc_html($field['help']) . '</span>';
-            }
-            echo '</p>';
-        }
-    }, 'progetto', 'normal', 'high');
-});
-
-add_action('save_post_progetto', static function (int $id): void {
-    if (!isset($_POST['frascella_project_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash((string) $_POST['frascella_project_nonce'])), 'frascella_project')) {
-        return;
-    }
-    if (wp_is_post_autosave($id) || wp_is_post_revision($id) || !current_user_can('edit_post', $id)) {
-        return;
-    }
-    foreach (array_keys(frascella_project_fields()) as $name) {
-        $key = '_frascella_' . $name;
-        if (!isset($_POST[$key])) {
-            continue;
-        }
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned by frascella_project_sanitize() (register_post_meta).
-        $value = frascella_project_sanitize($name, wp_unslash($_POST[$key]));
-        $value === '' ? delete_post_meta($id, $key) : update_post_meta($id, $key, $value);
-    }
+        $main = function_exists('frascella_project_main') ? frascella_project_main((int) $post->ID) : (int) $post->ID;
+        printf(
+            '<p>%1$s</p><p><a class="button" href="%2$s">%3$s</a></p>',
+            esc_html__('The text here is the case study: with none, the project is a card only. Its other facts (client, year, results, gallery, cover, video…) and its place in the lists are in the panel.', 'frascella'),
+            esc_url(admin_url('admin.php?page=frascella#progetto-' . $main)),
+            esc_html__('Open in frascella.dev → Lavori', 'frascella')
+        );
+    }, 'progetto', 'side', 'high');
 });
 
 /**

@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       frascella.dev
  * Description:       The frascella.dev site's content and composition: the business's facts, the Elementor widgets for the parts of the site that have data or behaviour, the dynamic tags and the Kit. The theme draws; this plugin remembers and composes.
- * Version:           3.0.6
+ * Version:           3.1.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Requires Plugins:  elementor
@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 defined('ABSPATH') || exit;
 
-define('FRASCELLA_VERSION', '3.0.6');
+define('FRASCELLA_VERSION', '3.1.0');
 define('FRASCELLA_FILE', __FILE__);
 define('FRASCELLA_DIR', plugin_dir_path(__FILE__));
 define('FRASCELLA_URL', plugin_dir_url(__FILE__));
@@ -51,6 +51,9 @@ require FRASCELLA_DIR . 'inc/chiaro.php';    // Chiaro: the questions of each pa
 require FRASCELLA_DIR . 'inc/postino.php';   // Postino: the site's mail server, no newsletter
 require FRASCELLA_DIR . 'inc/articles.php';  // an article's questions, and whether it is written yet
 require FRASCELLA_DIR . 'inc/seo.php';       // what each page says to search engines
+require FRASCELLA_DIR . 'inc/concierge.php'; // Concierge (MCP): how an assistant writes a project here
+require FRASCELLA_DIR . 'inc/admin-rest.php'; // the panel's API, frascella/v1/admin
+require FRASCELLA_DIR . 'inc/admin-app.php';  // the panel: frascella.dev → Lavori, Dati
 require FRASCELLA_DIR . 'inc/elementor.php';  // the widgets, the dynamic tags, the Kit
 require FRASCELLA_DIR . 'inc/cli.php';        // wp frascella …
 

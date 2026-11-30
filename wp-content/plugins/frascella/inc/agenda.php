@@ -5,7 +5,7 @@
  *
  * The form is Agenda's `contatti` (tools/agenda/contatti.json), hosted by the Contatti page;
  * the theme draws it (agenda/forms/contatti/). Two addresses:
- * - the business's public one, typed once in Settings → frascella.dev (the facts' email):
+ * - the business's public one, typed once in frascella.dev → Dati (the facts' email):
  *   the privacy notice names it, and every email to someone who wrote answers to it;
  * - the inbox a new request goes to, which may be a private one: Agenda's own setting
  *   (Agenda → Settings, the notifications' address), typed on the site and never written in

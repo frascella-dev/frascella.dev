@@ -14,7 +14,7 @@ WordPress with Elementor and Polylang (Italian and English), built from
 | | |
 |---|---|
 | `wp-content/themes/frascella` | **The look.** Templates, CSS and motion (built with Vite), the words per language in `inc/content/`. |
-| `wp-content/plugins/frascella` | **The rest.** The facts (Settings → frascella.dev), the Elementor widgets, the dynamic tags, the Kit, the e2e tests. |
+| `wp-content/plugins/frascella` | **The rest.** The facts (frascella.dev → Dati), the Elementor widgets, the dynamic tags, the Kit, the e2e tests. |
 | `wp-content/mu-plugins/local-mail.php` | Locally, no email leaves: everything goes to Mailpit. |
 | `tools/site.php`, `tools/site/` | The site's content on a fresh install: facts, pages and their layouts, projects, articles, questions, the contact form. |
 | `design/` | The sources of the icons, the sharing cards (one per page and language) and this README's banner. |

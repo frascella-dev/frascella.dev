@@ -26,6 +26,7 @@ x-mounts: &mounts
     - ../wordpress/plugins/agenda:/var/www/html/wp-content/plugins/agenda
     - ../wordpress/plugins/postino:/var/www/html/wp-content/plugins/postino
     - ../wordpress/plugins/chiaro:/var/www/html/wp-content/plugins/chiaro
+    - ../wordpress/plugins/concierge:/var/www/html/wp-content/plugins/concierge
     - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
     # WordPress's maintenance and database-error drop-ins (the theme's standalone page).
     - ./wp-content/maintenance.php:/var/www/html/wp-content/maintenance.php:ro

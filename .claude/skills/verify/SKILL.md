@@ -20,6 +20,7 @@ Answer in the user's language. The rules are in `docs/guidelines/09-testing.md`.
    | `test:editor` | reveal for a visitor, everything visible in the editor, the preview follows the panel |
    | `test:languages` | Theme Builder copies per language (needs Elementor Pro) |
    | `test:grid` | the article cards fill every row, tablet to wide screen |
+   | `test:panel` | the admin panel (Lavori, Dati) and a project written through Concierge |
    | `test:a11y` | axe on every kind of page, desktop and phone |
 
 4. **Screenshots**, with Playwright, of every page you changed:

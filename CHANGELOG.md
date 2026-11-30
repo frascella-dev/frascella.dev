@@ -3,6 +3,29 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.1.0] — 2026-11-30
+
+- **A panel of its own: frascella.dev → Lavori and Dati.** In the admin menu, with the same
+  look as Agenda, Chiaro, Postino and Sevenink. Lavori lists the projects in the site's
+  order (drag a row, or use the arrows) and opens each one on its own page: what every
+  language shares (status, address, year, stack, kinds, the card's ground), each language's
+  words, the case study's facts (client, role, «In una riga», what was done, the results,
+  the gallery), the pictures and the loop, the search engine lines. An English name makes
+  the English translation. Dati is the business's facts, once Settings → frascella.dev
+  (that address now leads here). The project's editor keeps the case study's text, with a
+  box that leads to the panel instead of the old list of fields.
+- **An assistant can write the projects through Concierge (MCP).** The project's fields are
+  registered in the REST API, so Concierge's tools (content_create, content_update,
+  translation_create, media_upload) create and edit a project and its case study; the
+  instructions every MCP client receives, and a project read with content_get, explain each
+  field and its format.
+- **A field that is the same in every language follows by itself.** Status, address, year,
+  stack, cover, loop and ground, changed on one language, change on the other — from the
+  panel, from Concierge or from WP-CLI.
+- **The plugin's zip carries the built panel** (`build/`, from `src/` with
+  `@wordpress/scripts`); `bin/setup` and `bin/build-zips` build it. A new suite,
+  `npm run test:panel`, checks the panel and the MCP writes.
+
 ## [3.0.6] — 2026-11-30
 
 - **The article cards leave no empty slot.** The design's grid made as many 360px columns

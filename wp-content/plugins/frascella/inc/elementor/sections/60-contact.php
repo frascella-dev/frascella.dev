@@ -20,7 +20,7 @@ return [
         'part' => 'contact',
         'entry' => 'site',
         'keywords' => ['contact', 'form', 'agenda', 'linkedin', 'github', 'contatti'],
-        'note' => __('The form is Agenda’s «contatti»: its fields, messages and confirmation are changed in Agenda → Forms. LinkedIn and GitHub come from Settings → frascella.dev. Each field below starts from the site’s words; empty, it says them.', 'frascella'),
+        'note' => __('The form is Agenda’s «contatti»: its fields, messages and confirmation are changed in Agenda → Forms. LinkedIn and GitHub come from frascella.dev → Dati. Each field below starts from the site’s words; empty, it says them.', 'frascella'),
         'texts' => [
             'contact.label' => [__('Section’s name for screen readers', 'frascella'), 't'],
             'contact.next' => [__('Steps: label («Cosa succede dopo»)', 'frascella'), 't'],

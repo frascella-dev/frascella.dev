@@ -2,9 +2,10 @@
     "name": "@frascella/plugin",
     "private": true,
     "version": "0.1.0",
-    "type": "module",
-    "description": "frascella.dev — the plugin's end-to-end tests (Playwright, axe) against the local site.",
+    "description": "frascella.dev — the panel (`npm run build` writes build/, which WordPress loads) and the plugin's end-to-end tests (Playwright, axe) against the local site.",
     "scripts": {
+        "build": "wp-scripts build src/admin.js --output-path=build",
+        "start": "wp-scripts start src/admin.js --output-path=build",
         "test": "node tests/e2e/run.mjs",
         "test:widgets": "node tests/e2e/run.mjs widgets",
         "test:editor": "node tests/e2e/run.mjs editor-preview",
@@ -13,10 +14,12 @@
         "test:contact": "node tests/e2e/run.mjs contact",
         "test:states": "node tests/e2e/run.mjs states",
         "test:grid": "node tests/e2e/run.mjs grid",
+        "test:panel": "node tests/e2e/run.mjs panel",
         "test:a11y": "node tests/e2e/run.mjs a11y",
         "shots": "node tests/e2e/shots.mjs"
     },
     "devDependencies": {
+        "@wordpress/scripts": "^30.27.0",
         "axe-core": "^4.10.0",
         "playwright": "^1.55.0"
     }

@@ -1,6 +1,7 @@
 # Dependencies and builds: reproducible, not source.
 node_modules/
 wp-content/themes/*/assets/dist/
+wp-content/plugins/*/build/
 wp-content/themes/*/assets/src/css/tokens.generated.css
 dist/
 

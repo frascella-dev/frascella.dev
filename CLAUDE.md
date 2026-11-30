@@ -28,8 +28,12 @@ A WordPress site built from [Bottega](https://github.com/frascella-dev/bottega):
   is laid out by `tools/site.php` (`wp eval-file`). Touch nothing else on CloudGround; never
   passwords here
 - **Plugins it runs with:** Elementor, Elementor Pro (Theme Builder optional), Polylang,
-  Agenda (the contact form), Chiaro (the questions); Postino in production only, for the
+  Agenda (the contact form), Chiaro (the questions), Concierge (the MCP server: an assistant
+  writes projects and case studies, `inc/concierge.php`); Postino in production only, for the
   site's outgoing mail through the owner's SMTP (no newsletter)
+- **The admin panel:** frascella.dev → Lavori (the projects: order, words per language, case
+  study facts, pictures, loop) and Dati (the business's facts). A React app in the plugin
+  (`src/` → `build/`), with the same UI as the workspace's plugins; any new admin screen too
 - **The site's email address:** info@frascella.dev, the only public one: the privacy notice
   and the Reply-To of every email to the people who write. Never printed on the pages (the
   design: contact only through the form). New requests go to the inbox typed in Agenda's own
