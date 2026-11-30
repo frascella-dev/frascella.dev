@@ -110,12 +110,11 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 ## Next
 
 - **Launch (the owner):**
-  1. Postino: the SMTP settings (the Zimbra account at OVHcloud), sender info@frascella.dev.
-     Until then the site's mail goes out through PHP's own mail.
-  2. info@frascella.dev must receive mail (a Zimbra mailbox or alias): Agenda's new requests
-     go there.
-  3. The admin user's email: a reply sent from Agenda carries it as Reply-To, so it is not the
-     owner's own address.
+  1. Postino: SMTP `smtp.mail.ovh.net`, port 465 with SSL (or 587 with TLS), user and
+     sender info@frascella.dev, newsletter off. (On 2026-11-30 the host read
+     `smtp.mail.ovh.com`, which does not exist, with 465 and TLS: no mail would leave.)
+  2. New requests go to the inbox typed in Agenda → Settings (the owner's own, set there
+     only); the people who write see info@frascella.dev (inc/agenda.php, from 3.0.1).
   4. Elementor Pro's licence, in wp-admin.
   5. www.frascella.dev answers nothing over HTTPS: a certificate and a redirect to
      frascella.dev, in CloudGround.

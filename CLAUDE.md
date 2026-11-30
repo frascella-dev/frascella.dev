@@ -27,10 +27,12 @@ A WordPress site built from [Bottega](https://github.com/frascella-dev/bottega):
 - **Plugins it runs with:** Elementor, Elementor Pro (Theme Builder optional), Polylang,
   Agenda (the contact form), Chiaro (the questions); Postino in production only, for the
   site's outgoing mail through the owner's SMTP (no newsletter)
-- **The site's email address:** info@frascella.dev, the only public one: Agenda's new
-  requests, the Reply-To of the emails to the people who write, the privacy notice. Never
-  printed on the pages (the design: contact only through the form). The owner's personal
-  address is never published, in the site or in this repository
+- **The site's email address:** info@frascella.dev, the only public one: the privacy notice
+  and the Reply-To of every email to the people who write. Never printed on the pages (the
+  design: contact only through the form). New requests go to the inbox typed in Agenda's own
+  settings on the site (the owner's personal address, set only there); `inc/agenda.php`
+  keeps it out of every Reply-To. The owner's personal address is never published, in the
+  site or in this repository
 - **Laws that apply:** GDPR + Italian Codice Privacy, Garante cookie guidelines 2021 (no
   analytics, no third-party fonts or scripts)
 - **Register of the words:** the design's: first person, warm, concrete, a touch of

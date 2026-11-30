@@ -5,6 +5,9 @@ theme and plugin released together; from 2.0.0 it is a static Astro site on GitH
 
 ## [Unreleased]
 
+- **New requests go to the inbox typed in Agenda's settings**, which may be a private one;
+  the people who write only ever see the public address (info@frascella.dev) as the
+  Reply-To of an email to them.
 - **Postino's newsletter is off in code.** Postino is only the site's mail server; with its
   newsletter on (its default) it opened a public subscribe route that collects email
   addresses, which the site does not have and the privacy notice does not name.
