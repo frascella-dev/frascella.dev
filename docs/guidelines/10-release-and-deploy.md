@@ -71,6 +71,10 @@ ssh -i ~/.ssh/<key> <user>@<host> "cd ~/htdocs/<site> && wp $*"
    They are a few lines that point at the theme's own page (`standalone/state.php`, «Torno
    subito», 503 with Retry-After), which ships and changes with the theme zip; WordPress
    shows them with nothing else loaded, so they cannot live in the theme or the plugin.
+7. **`/favicon.ico` at the web root**, on the first deploy and whenever the icon changes:
+   the server answers static files itself, without WordPress, so browsers and crawlers that
+   ask for the root icon get a 404 unless the theme's
+   `assets/img/icons/favicon.ico` is copied to the site's root (next to `wp-config.php`).
 
 ## Checking production (read-only)
 
