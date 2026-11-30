@@ -1,15 +1,11 @@
 # Dependencies and builds: reproducible, not source.
 node_modules/
+wp-content/themes/*/assets/dist/
+wp-content/themes/*/assets/src/css/tokens.generated.css
 dist/
-.astro/
-src/styles/tokens.generated.css
 
-# The browser checks' screenshots (npm test): looked at, not kept.
-tests/shots/
-
+# Packages: releases are built by bin/build-zips, and a commercial plugin's zip carries a licence.
 *.zip
+
 .DS_Store
 *.log
-
-# Impeccable design-tool scratch state
-/.impeccable/

@@ -1,55 +1,99 @@
 # frascella.dev
 
-A static site built with **Astro**, published on **GitHub Pages**: the pages, a 3D desk drawn
-with three.js (`src/desk/`), and an email address to write to. No server, no forms, no
-cookies, no statistics.
+A WordPress site built from [Bottega](https://github.com/frascella-dev/bottega):
+- a **theme that draws** (`wp-content/themes/frascella`);
+- a **plugin that remembers and composes** (`wp-content/plugins/frascella`);
+- **Elementor** for the pages, **Polylang** for the languages (Italian, English);
+- the look is the design system «frascella.dev · Design System» (v5 «Mosso»).
 
 ## Project
 
-- **Business:** the portfolio of Emanuele Frascella, software engineer, freelance, Taranto (Italy). VAT 03462650734.
-- **Languages:** it (default, `/`), en (`/en/`)
-- **Hosting:** GitHub Pages, from `main` (`.github/workflows/pages.yml`); custom domain www.frascella.dev
-- **Email:** emanuele@frascella.dev (OVHcloud mail)
-- **Laws that apply:** GDPR + Italian Codice Privacy
-- **Register of the words:** first person, plain, precise; English and Italian written separately, not translated word for word (`src/i18n.ts`)
-- **Design:** palette and mark in the Sketch file `frascella.dev` (Ink #0E0E11, Graphite #1C1C21, Paper #F3EFE7, Stone #8A857C, Vermilion #FF4A1C); fonts Gloock + Schibsted Grotesk
+- **Business:** Emanuele Frascella, software engineer, freelance, Taranto (Puglia). P.IVA
+  03462650734. Siti web e app su misura for local businesses and professionals; products of his
+  own (CloudGround, Skeda as co-founder). He builds client sites with WordPress **and Elementor**
+  (Bottega): the site never claims «senza page builder».
+- **Languages:** it (default, on the root) and en (British English, under /en/, English slugs:
+  /en/work/, /en/services/websites-taranto/…). The words are `inc/content/it/` and `en/`, key for
+  key; the English pages, projects, article and questions are copied from the Italian ones by
+  `tools/site/70-english.php` (a word it does not know is a warning, never a guess), the menus
+  by `99-english-menus.php`;
+  the form speaks both in tools/agenda/contatti.json; the notice is tools/privacy-en.html.
+  The header's «IT · EN» selector leads to the same page in the other language
+- **Domain:** frascella.dev (www). The old static site (Astro) is on branch `main`; GitHub
+  Pages is already off. Merging `wordpress` and pointing DNS here are launch steps, confirmed
+  with the owner
+- **Production:** CloudGround server (host · SSH user · site path to be given by the owner;
+  never passwords here)
+- **Plugins it runs with:** Elementor, Elementor Pro (Theme Builder optional), Polylang,
+  Agenda (the contact form), Chiaro (the questions); Postino in production only, for the
+  site's outgoing mail through the owner's SMTP (no newsletter)
+- **Who receives the site's email:** emanuele@frascella.dev (Agenda's new requests). Never
+  printed on the pages (the design: contact only through the form); named in the privacy notice
+- **Laws that apply:** GDPR + Italian Codice Privacy, Garante cookie guidelines 2021 (no
+  analytics, no third-party fonts or scripts)
+- **Register of the words:** the design's: first person, warm, concrete, a touch of
+  self-irony; Italian, «tu»; no superlatives, no exclamation marks in headings, no emoji;
+  missing material is a visible `[placeholder]`, never an invented number, client or result
+- **Design:** canvas «Emanuele Frascella • Brand Identity» (claude.ai artifact
+  MFqS15DnyHNuqgyQ7q82ur, page «Sito web») and «frascella.dev · Design System» (artifact
+  GtbVQtwii9fx3UUFsymiNZ). The system's CSS is `assets/src/css/ds/bundle.css`, verbatim:
+  WordPress adjustments go in `wp*.css`, never in it
+- **SEO goal:** software and web development in Taranto and in Puglia: one H1 with the page's
+  phrase, «Phrase | frascella.dev» titles (`_frascella_seo_title`), landing pages per service
+  and place (`_frascella_service`, `_frascella_area` → `Service` structured data)
 
 ## How to work here
 
 - **Answer in the user's language.** Code, comments and docs are in English. The site's
-  words are in its languages, in `src/i18n.ts`.
-- **The desk's hooks** are listed in `src/desk/CONTRACT.md`: rename one there and in
-  `scene/main.js` in the same commit.
-- **Check before saying it works:** `npm run build && npm test` (every page, both languages,
-  desktop and phone, axe, the desk in WebGL, the owl's flight), then look at the
-  screenshots in `tests/shots/`.
-
-```sh
-npm run dev      # http://localhost:4321
-npm run build    # dist/
-npm test         # browser checks against dist/
-```
-
-## The words' register
-
-The site's words are the owner's, in `src/i18n.ts`. When writing or changing one:
-- the readers are companies, agencies and startups; the tone is senior and technical;
-- "tu", without familiarity: no "ciao", no exclamation marks;
-- say it as you would to a CTO on a call: no catchphrases, puns, or a colon followed by a list;
-- facts instead of adjectives: never "soluzioni", "scalabile", "su misura", "innovativo";
-- technical terms yes, exact and unexplained; every fact once, where it is needed;
-- never: the year 2013 and the beginnings, the word "backend", "l'ho scritto io" and the like,
-  the technologies of proprietary projects;
-- "software engineer", never "ingegnere"; no claims about maintaining things after release.
+  words are in its languages.
+- **Read the guidelines before changing something of their kind:**
+  - [principles](docs/guidelines/01-principles.md)
+  - [plugin](docs/guidelines/02-plugin.md)
+  - [theme](docs/guidelines/03-theme.md)
+  - [Elementor](docs/guidelines/04-elementor.md)
+  - [words and languages](docs/guidelines/05-words-and-languages.md)
+  - [SEO](docs/guidelines/06-seo.md)
+  - [accessibility](docs/guidelines/07-accessibility.md)
+  - [privacy](docs/guidelines/08-privacy.md)
+  - [testing](docs/guidelines/09-testing.md)
+  - [release and deploy](docs/guidelines/10-release-and-deploy.md)
+  - [code style](docs/guidelines/11-code-style.md)
+- **Use the skills in `.claude/skills/`** for the usual jobs:
+  - `bottega-new-project`
+  - `elementor-section`
+  - `elementor-widget`
+  - `site-words`
+  - `theme-builder-languages`
+  - `plugin-in-theme`
+  - `seo-head`
+  - `privacy-notice`
+  - `verify`
+  - `release-deploy`
 
 ## The rules that are never bent
 
-1. **No invented facts** about the business, and no invented reviews, numbers or claims.
-2. **`/privacy` says what the code does**, and changes in the same commit as the code: a
-   cookie, browser storage, a form, a statistic or anything loaded from another host.
-3. **Nothing loaded from another host.** Fonts, scripts and pictures are the site's own.
-4. **Never print, upload or commit personal data or credentials.**
-5. **Verify before saying it works.** Run the checks, look at the screenshots, and report
-   failures with their output.
-6. **Outward-facing or hard-to-undo actions** (push, DNS, deleting data, sending) are
+1. **Native first.** Words and pictures are Elementor's own widgets with the theme's
+   classes. A plugin widget exists only where there is data or behaviour.
+2. **No invented facts** about the business, and no invented reviews, numbers or claims.
+3. **`/privacy` says what the code does**, and changes in the same release as the code.
+4. **No real email from a development machine.** Everything goes to Mailpit, and tests use
+   `@example.com` only. **On production nothing is ever submitted to test it**: checks
+   there are read-only.
+5. **Never print, upload or commit personal data or credentials.** Extract only what a task
+   needs, delete it afterwards, and report a leaked password instead of using it.
+6. **Verify before saying it works.** Run the tests, take screenshots and look at them,
+   and report failures with their output.
+7. **Outward-facing or hard-to-undo actions** (deploy, push, deleting data, sending) are
    confirmed with the user, unless they already said to go ahead for that action.
+
+## Local site
+
+```sh
+bin/setup                                   # first run → http://localhost:8120 (admin / admin), mail → :8145
+bin/wp <command>                            # WP-CLI
+cd wp-content/themes/frascella && npm run build  # after CSS / TS changes
+cd wp-content/plugins/frascella && npm test      # e2e: widgets, editor, languages, a11y
+MSYS_NO_PATHCONV=1 node tests/e2e/shots.mjs      # (in the plugin) screenshots to compare with the artboards
+node bin/export-assets.mjs                  # icons, banners and sharing cards, from design/ (--cards: the cards only)
+node design/illustrations/build.mjs         # the illustrations (CTA, empty blog, states), drawn by code
+```

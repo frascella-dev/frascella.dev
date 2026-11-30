@@ -1,0 +1,80 @@
+<!--
+  The privacy notice of frascella.dev, written from what the code does
+  (.claude/skills/privacy-notice, docs/guidelines/08-privacy.md). tools/site/60-contact.php
+  writes it into the Privacy page.
+
+  Filled in by the seed from the published form and the running plugins, so the notice and
+  the code cannot disagree:
+    {{updated}}      the day the text was written
+    {{retention}}    the form's retention (Agenda: retention.days)
+    {{cooldown}}     minutes before the same address can send again (spam.contact_cooldown_minutes)
+    {{per_hour}}     sends per connection per hour (spam.rate.per_hour)
+    {{draft_hours}}  hours a refused send's answers wait on the server (draft.ttl_hours)
+    {{pll_cookie}}   Polylang's cookie name
+  Blocks kept only when their flag is true, marked «if:flag» … «/if» as HTML comments:
+    pll      Polylang sets its language cookie
+    copy     Agenda emails the sender a copy (request_created → customer)
+    !copy    it does not
+
+  Inventory (checked on 29 Nov 2026, local site):
+  - the form `contatti` (tools/agenda/contatti.json): nome, email, messaggio required;
+    bisogno (with «altro_cosa» when «Altro» is ticked), budget optional; privacy box recorded in Agenda's consent log (text, language,
+    time; no IP). Agenda stores the request (answers, name, email, language, the page it
+    was sent from), a customer card (name, email, language), the activity, the email it
+    sent (outbox). The daily sweep deletes requests after retention.days with their
+    consents, activity and outbox; customer cards with no requests left and no activity
+    for the retention period go too.
+  - new requests are emailed to the facts' address (plugin inc/agenda.php); no webhook.
+  - anti-spam: honeypot, signed time trap, rate limit on a daily-salted IP hash kept in a
+    transient (≤ 1 hour), cooldown on a hash of the email address.
+  - cookies for visitors: agenda_draft (set on sending, removed by the confirmation page),
+    pll_language (Polylang, 1 year). No local storage. No analytics.
+  - fonts, scripts and images from this domain only (assets/src/css/fonts.css); LinkedIn
+    and GitHub are plain links.
+  - hosting: not chosen yet → «[provider di hosting]», and its log retention.
+-->
+<p class="fd-note">Aggiornata il {{updated}}.</p>
+<p>Questa informativa descrive cosa fa questo sito con i dati di chi lo visita e di chi scrive attraverso il modulo di contatto. È scritta a partire dal codice del sito e cambia insieme a esso.</p>
+
+<h2>Titolare del trattamento</h2>
+<p>Il titolare del trattamento è Emanuele Frascella, software engineer, Taranto (Italia), P. IVA 03462650734. Per qualsiasi domanda su questa informativa o sui tuoi dati puoi scrivere a <a href="mailto:emanuele@frascella.dev">emanuele@frascella.dev</a> oppure usare il <a href="/contatti/">modulo di contatto</a>.</p>
+
+<h2>Il modulo di contatto</h2>
+<p>Il modulo della pagina Contatti raccoglie il <strong>nome</strong>, l’<strong>indirizzo email</strong> e il <strong>messaggio</strong>, necessari per risponderti, e, se li indichi, <strong>di cosa hai bisogno</strong> (e, se scegli «Altro», <strong>di cosa si tratta</strong>) e il <strong>budget indicativo</strong>. Insieme a essi il sito registra la data e l’ora dell’invio, la lingua della pagina e l’indirizzo della pagina da cui il modulo è stato inviato.</p>
+<p>Per inviare il modulo va spuntata la casella «Ho letto l’informativa privacy». Il sito registra la frase accettata, la lingua e il momento, come prova di averla mostrata; non registra l’indirizzo IP.</p>
+<ul>
+<li><strong>Finalità e base giuridica:</strong> rispondere al messaggio ed eventualmente preparare una proposta o un preventivo; si tratta di misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b) GDPR). Non serve un consenso: la casella conferma soltanto che hai letto questa informativa.</li>
+<li><strong>Dove:</strong> nel database del sito, sul server che lo ospita (vedi «Il server»). Una copia del messaggio arriva per email all’indirizzo del titolare, attraverso il server di posta usato dal sito ([provider di posta]). Il sito conserva anche la copia dell’email inviata, nel registro degli invii.</li>
+<li><strong>Chi li legge:</strong> soltanto il titolare. I dati non sono usati per newsletter, pubblicità o profilazione e non sono ceduti a nessuno. Il modulo non li invia ad altri servizi.</li>
+<li><strong>Per quanto tempo:</strong> il messaggio, le risposte, la registrazione della casella e la copia dell’email sono cancellati automaticamente dopo <strong>{{retention}}</strong> dall’arrivo. Nome e indirizzo email restano nella scheda contatto finché c’è almeno un messaggio collegato, e sono cancellati quando non ne resta nessuno e sono passati {{retention}} dall’ultima attività. Su richiesta sono cancellati prima.</li>
+<!--if:!copy--><li>Il sito non invia email automatiche a chi scrive: la risposta la scrive il titolare.</li><!--/if--><!--if:copy--><li>Dopo l’invio il sito ti manda per email una conferma, attraverso lo stesso server di posta.</li><!--/if-->
+</ul>
+<p>Per proteggere il modulo dagli invii automatici il sito usa un campo nascosto, un controllo sul tempo di compilazione e un limite di {{per_hour}} invii all’ora per connessione. Il limite si basa sull’indirizzo IP, che non viene mai salvato: è trasformato in un codice (un hash con una chiave che cambia ogni giorno), conservato al massimo per un’ora. Per evitare i doppi invii, un secondo messaggio dallo stesso indirizzo email nei {{cooldown}} minuti successivi non viene accettato; per saperlo il sito conserva, per quei minuti, solo un’impronta (hash) dell’indirizzo.</p>
+
+<h2 id="cookie">Cookie</h2>
+<p>Il sito usa soltanto cookie tecnici, propri (di <code>frascella.dev</code>), nessuno di terze parti; per questo non chiede consensi e non mostra un banner (art. 122 Codice Privacy; Garante, linee guida cookie del 10 giugno 2021).</p>
+<div class="fd-table-wrap">
+<table class="fd-table">
+<thead><tr><th scope="col">Nome</th><th scope="col">A cosa serve</th><th scope="col">Durata</th></tr></thead>
+<tbody>
+<tr><td><code>agenda_draft</code></td><td>Solo per chi invia il modulo: collega l’invio alla conferma che segue. Contiene un codice casuale; il server ne conserva soltanto un’impronta (hash). Se l’invio viene respinto (per esempio per troppi invii), quanto scritto resta sul server, legato a quel codice, al massimo per {{draft_hours}} ore, per non doverlo riscrivere.</td><td>Fino alla pagina di conferma, o alla chiusura del browser</td></tr>
+<!--if:pll--><tr><td><code>{{pll_cookie}}</code></td><td>Ricorda la lingua in cui leggi il sito.</td><td>1 anno</td></tr><!--/if-->
+</tbody>
+</table>
+</div>
+<p>Il sito non salva altro nel browser (nessuna memoria locale). Chi accede al pannello di amministrazione riceve inoltre i cookie di accesso di WordPress; i visitatori no.</p>
+
+<h2>Quello che il sito non fa</h2>
+<ul>
+<li>Non misura le visite: nessuna statistica, nessun servizio di analisi o di tracciamento.</li>
+<li>Non carica nulla da siti di terzi: caratteri tipografici, script e immagini sono serviti da questo dominio. Nessuna pubblicità, nessun pulsante social, nessun video o mappa di terze parti. I link a LinkedIn e GitHub portano a quei siti, che hanno le loro informative; finché non li apri, questo sito non scambia nulla con loro.</li>
+<li>Non usa cookie di profilazione o di terze parti.</li>
+<li>Non cede né vende i dati a nessuno.</li>
+</ul>
+
+<h2>Il server</h2>
+<p>Il sito è ospitato da [provider di hosting], che fornisce il server; i dati sul server li gestisce il titolare.</p>
+<p>Come ogni server web, registra le richieste che riceve nei propri log di accesso: indirizzo IP, pagina richiesta, data e ora, browser. Servono alla sicurezza del sito (legittimo interesse del titolare, art. 6, par. 1, lett. f) GDPR), non sono usati per altro e sono cancellati dopo [durata dei log].</p>
+
+<h2>I tuoi diritti</h2>
+<p>In base agli articoli da 15 a 22 del GDPR puoi chiedere l’accesso ai dati che ti riguardano, la loro rettifica o cancellazione, la limitazione del trattamento o una copia in un formato portabile, e puoi opporti al trattamento. Basta scrivere a <a href="mailto:emanuele@frascella.dev">emanuele@frascella.dev</a> o usare il <a href="/contatti/">modulo di contatto</a>. Puoi anche proporre reclamo al Garante per la protezione dei dati personali (art. 77 GDPR), <a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>.</p>

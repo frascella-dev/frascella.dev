@@ -1,0 +1,148 @@
+/* The contact area: what WordPress adds on top of the design system for it (design:
+ * SiteContatti, component Field). The form is Agenda's `contatti`, drawn by the theme's
+ * overrides (agenda/forms/contatti/) with the system's own classes; what is here is what
+ * those overrides need that the artboard, a static picture, never did: real inputs under
+ * the chips, the refusals, Agenda's wrappers. Every value is a token or the artboard's. */
+
+/* The aside beside the form: the artboard's inline spacing, as classes. */
+.fd-contact-aside {
+    display: grid;
+    gap: clamp(40px, 5vw, 72px);
+}
+.fd-contact-k {
+    margin-bottom: 24px;
+}
+.fd-contact-k--tight {
+    margin-bottom: 8px;
+}
+.fd-aside-steps p {
+    margin-top: 6px;
+}
+
+/* The step's wrapper keeps Agenda's hook (`data-agenda-step`) and takes no box: each field
+   is a row of `.fd-form`'s grid, as in the artboard. */
+.fd-form-step {
+    display: contents;
+}
+
+/* Two fields in a row are as tall as the taller one: when only one has a refusal under it
+   (or a longer one), the other keeps its label and line at the top instead of spreading
+   them over the extra height. */
+.fd-form-row > .fd-field {
+    align-content: start;
+}
+
+/* Chips. The design's chip is a `button[aria-pressed]` toggled by a script; here it is the
+   face of a real checkbox or radio, which stays focusable and is submitted without one.
+   The input is taken out of sight, not out of the page (never `display: none`), and the
+   chip beside it shows its state with the design's own values for «pressed». */
+.fd-chips-group > legend {
+    margin-bottom: var(--space-2);
+}
+.fd-chip-opt {
+    position: relative;
+    display: inline-flex;
+}
+.fd-chip-input {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+.fd-chip-input:checked + .fd-chip {
+    background: var(--ultramarine);
+    color: var(--on-ultramarine);
+    box-shadow: none;
+    transform: rotate(-2deg);
+}
+.fd-chip-input:focus-visible + .fd-chip {
+    outline: 2px solid var(--ultramarine);
+    outline-offset: 4px;
+}
+.fd-chip small {
+    margin-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Refusals, in the design's terms: the line under a field is a mono annotation led by the
+   square stop (Ultramarine, 15°, the mark that closes a headline), and the refused
+   control's rule turns from `rule-strong` to Ink. The words say what is wrong; the marks
+   only point at where. */
+.fd-form-status {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--sand);
+    color: var(--ink);
+    font-size: var(--fs-t-1);
+    line-height: 1.45;
+}
+.fd-form-status::before,
+.fd-field-error::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--ultramarine);
+    transform: rotate(15deg);
+}
+.fd-field-error,
+.fd-field-help {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+}
+.fd-field-error {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+    color: var(--ink);
+}
+.fd-field-help {
+    color: var(--ink-soft);
+}
+.fd-input[aria-invalid="true"] {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 11.5px;
+}
+.fd-input[aria-invalid="true"]:focus {
+    border-bottom-color: var(--ultramarine);
+}
+.fd-check input[aria-invalid="true"]:not(:checked) {
+    border: 2px solid var(--ink);
+}
+
+/* The privacy box and the buttons share the form's last row; the box's refusal sits right
+   under its 44 px line. */
+.fd-form-foot > .fd-field {
+    gap: 0;
+}
+.fd-form-foot > .fd-btn {
+    margin-left: auto;
+}
+
+/* The sent card's ghost button is a link inside Elementor's content, and Elementor's own
+   `.elementor a { box-shadow: none }` outranks `.fd-btn--ghost`, taking its outline away.
+   The design's outline, back. */
+.fd-sent .fd-btn--ghost {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* «Altro: di cosa si tratta?» asks only once «Altro» is ticked. Agenda prints a same-step
+   conditional field visible (its own script is off here) and drops it on the server when the
+   condition is not met; where `:has()` works it simply waits hidden until the chip is on.
+   Not while it holds a refusal: then it must be seen. */
+@supports selector(:has(*)) {
+    .fd-form:not(:has(input[name="bisogno[]"][value="altro"]:checked)) [data-agenda-field="altro_cosa"]:not(.has-error) {
+        display: none;
+    }
+}

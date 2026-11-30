@@ -3,6 +3,31 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [Unreleased] — 3.0.0
+
+The site, rebuilt on WordPress from the design «Emanuele Frascella • Brand Identity» and its
+design system «frascella.dev · Design System» (v5 «Mosso»): multi-page and SEO-first.
+
+- **Pages:** Home, Lavori (+ a case study per project), Servizi (+ the landing page «Siti web su
+  misura a Taranto», the model for one per service and place), Blog (+ articles, written in the
+  block editor), Chi sono, Contatti. Each has one H1 with the phrase people search for, a title
+  «Phrase | frascella.dev», a description, and structured data: the person, a
+  ProfessionalService serving Taranto, Puglia and Italy, the breadcrumb, and what the page is
+  (a Service, a BlogPosting, a CreativeWork, a profile, a contact page, the questions).
+- **The look:** Bone and Sand, Ink, one Ultramarine accent; Archivo (variable, width axis) and
+  Geist Mono, served by the site; the EF monogram alone; marker doodles that draw themselves;
+  the portrait in WebGL, the kinetic surname, the stack as a box of balls to throw; a custom
+  cursor and magnetic buttons. Everything at rest under reduced motion.
+- **Contact through the form** (Agenda), no email address or phone number on the pages;
+  questions from Chiaro.
+- **Built from Bottega:** the `frascella` theme (draws) and plugin (projects, widgets, SEO
+  fields, the facts), Elementor and Polylang (Italian only).
+- **Design v5, from the owner's review:** highlight lines draw once as they come into view
+  (never undrawn on the way back up), circles larger and under the words; the hero without
+  caption or «Muovimi»; service titles no longer widen on hover; a taller footer with the mark
+  above the claim, no watermark.
+- **GitHub Pages is off:** the old static site is no longer published from this repository.
+
 ## [2.0.0] — 2026-10-11
 
 The site, rebuilt as a static Astro site and published on GitHub Pages.

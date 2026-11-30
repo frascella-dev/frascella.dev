@@ -1,0 +1,62 @@
+/* The works area: what WordPress adds on top of the design system for it. */
+
+/* A case study's facts under its intro: the artboard (SiteProgetto) sets this gap inline. */
+.fd-page-head .fd-meta {
+    margin-top: clamp(32px, 4vw, 56px);
+}
+
+/* A real screenshot is wider (16:10) than its frame: crop the right edge, never the left,
+   where a page's logo and headline are. */
+.fd-work .fd-shot > img.fd-shot-img,
+.fd-card .fd-shot > img.fd-shot-img {
+    object-position: left top;
+}
+
+/* On a phone the tags and the link share a row only when both fit: the link drops under the
+   tags whole instead of breaking into two lines (as the service cards do, bundle.css). */
+.fd-work .fd-work-row:last-child {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: var(--space-2);
+}
+.fd-work .fd-work-row:last-child > :last-child {
+    white-space: nowrap;
+}
+
+/* A case study's cover (frascella_work_cover()): the wide picture, swapped for the featured
+   image on a phone inside a <picture>, which takes the place of the bare <img> in the frame. */
+.fd-shot > picture {
+    position: absolute;
+    inset: 34px 0 0 0;
+}
+.fd-shot > picture > img.fd-shot-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: left top;
+}
+
+/* Its loop: over the picture, shown only once it plays (lib/loops.ts), so a slow start is the
+   picture, never a black frame. Not on a phone (the frame is 4:3 there, the loop 16:7) and
+   not with reduced motion: there the picture alone. */
+.fd-shot-loop {
+    position: absolute;
+    inset: 34px 0 0 0;
+    width: 100%;
+    height: calc(100% - 34px);
+    object-fit: cover;
+    object-position: left top;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    pointer-events: none;
+}
+.fd-shot-loop[data-playing] {
+    opacity: 1;
+}
+@media (max-width: 640px), (prefers-reduced-motion: reduce) {
+    .fd-shot-loop {
+        display: none;
+    }
+}

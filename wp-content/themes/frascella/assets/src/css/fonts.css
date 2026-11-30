@@ -1,0 +1,27 @@
+/* The two voices of the design system, served by the site (never Google's: fetching them
+ * from another host hands every visitor's address to a third party). Archivo is one
+ * variable file with two axes, weight 100–900 and width 62–125: the system uses its corners
+ * on purpose, through `font-variation-settings: "wdth" N`. */
+@font-face {
+    font-family: "Archivo";
+    src: url("../fonts/Archivo-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Archivo";
+    src: url("../fonts/Archivo-Variable-Italic.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Geist Mono";
+    src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}

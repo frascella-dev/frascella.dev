@@ -1,0 +1,102 @@
+# The site, as WordPress, on this machine.
+#
+#   docker compose up -d            → http://localhost:8120   (mail: http://localhost:8145)
+#                                     and from a phone on the same Wi-Fi: http://<this Mac's IP>:8120
+#   bin/setup                       → first run: WordPress, Elementor, Polylang, the demo
+#   bin/wp <command>                → WP-CLI on the same filesystem
+#   docker compose down -v          → and forget the database
+#
+# WordPress core lives in a named volume: it is a dependency, not source. What is
+# bind-mounted is what this project writes — the theme, the plugin, the mu-plugins, the drop-ins —
+# so an edit on the host is live in the container without a rebuild.
+
+name: frascella
+
+x-db-env: &db-env
+    WORDPRESS_DB_HOST: db:3306
+    WORDPRESS_DB_NAME: frascella
+    WORDPRESS_DB_USER: frascella
+    WORDPRESS_DB_PASSWORD: frascella
+
+x-mounts: &mounts
+    - wp-core:/var/www/html
+    - ./wp-content/themes/frascella:/var/www/html/wp-content/themes/frascella
+    - ./wp-content/plugins/frascella:/var/www/html/wp-content/plugins/frascella
+    # Shared plugins, from the WordPress workspace during development (release zip in production).
+    - ../wordpress/plugins/agenda:/var/www/html/wp-content/plugins/agenda
+    - ../wordpress/plugins/postino:/var/www/html/wp-content/plugins/postino
+    - ../wordpress/plugins/chiaro:/var/www/html/wp-content/plugins/chiaro
+    - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins
+    # WordPress's maintenance and database-error drop-ins (the theme's standalone page).
+    - ./wp-content/maintenance.php:/var/www/html/wp-content/maintenance.php:ro
+    - ./wp-content/db-error.php:/var/www/html/wp-content/db-error.php:ro
+    - ./tools:/var/www/html/tools:ro
+
+services:
+    db:
+        image: mariadb:11
+        command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+        environment:
+            MARIADB_DATABASE: frascella
+            MARIADB_USER: frascella
+            MARIADB_PASSWORD: frascella
+            MARIADB_ROOT_PASSWORD: root
+        healthcheck:
+            test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+            start_period: 30s
+        volumes:
+            - db-data:/var/lib/mysql
+
+    wp:
+        image: wordpress:php8.3-apache
+        depends_on:
+            db:
+                condition: service_healthy
+        ports:
+            - "8120:80"
+        environment:
+            <<: *db-env
+            WORDPRESS_DEBUG: "1"
+            WORDPRESS_CONFIG_EXTRA: |
+                define('WP_DEBUG_LOG', true);
+                define('WP_DEBUG_DISPLAY', false);
+                define('DISALLOW_FILE_EDIT', true);
+                define('WP_ENVIRONMENT_TYPE', 'local');
+                // Reachable from a phone on the same network (http://<this Mac's IP>:8120):
+                // the site answers with whatever host it was asked for, instead of sending
+                // every link and image to localhost. Local only: production has its own wp-config.
+                if (!empty($$_SERVER['HTTP_HOST'])) { define('WP_HOME', 'http://' . $$_SERVER['HTTP_HOST']); define('WP_SITEURL', 'http://' . $$_SERVER['HTTP_HOST']); }
+                // Polylang keeps the languages' addresses in a cache, computed with whichever
+                // host asked first: off here, or a phone would be sent to localhost.
+                define('PLL_CACHE_LANGUAGES', false);
+                define('PLL_CACHE_HOME_URL', false);
+        volumes: *mounts
+
+    cli:
+        image: wordpress:cli-php8.3
+        # Apache's uid in the wordpress image: a file WP-CLI writes is one the site can read.
+        user: "33:33"
+        depends_on:
+            db:
+                condition: service_healthy
+        environment:
+            <<: *db-env
+        volumes: *mounts
+        entrypoint: ["wp"]
+        command: ["--info"]
+
+    # Every email the site sends ends here, and nowhere else (wp-content/mu-plugins/local-mail.php).
+    mail:
+        image: axllent/mailpit:latest
+        ports:
+            - "8145:8025"
+        environment:
+            MP_SMTP_AUTH_ACCEPT_ANY: "1"
+            MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+
+volumes:
+    db-data:
+    wp-core:

@@ -1,0 +1,38 @@
+/* The home area (Home, Chi sono): what WordPress adds on top of the design system for it. */
+
+/* Photographs that fill their frame. Elementor's `.elementor img { height: auto }` would
+   shrink them to their own ratio inside the design's square and 4:5 frames; the design's
+   rule again, at a weight Elementor's cannot beat. */
+.elementor .fd-portrait img,
+.elementor .fd-bw-frame img {
+    height: 100%;
+}
+
+/* A fact's number fits its column. The design's numbers are one or two digits; «100%» in
+   the wide, light figures runs into its neighbour at four columns, so the size gives way
+   to the column's width (it never grows past the design's step). */
+.fd-fact {
+    container-type: inline-size;
+}
+.fd-facts .fd-num {
+    font-size: min(var(--fs-t4), 32cqi);
+}
+
+/* The playground without its script: the balls wait off-box for the physics to place them
+   (the design's transform), so with no JavaScript they sit in rows at the bottom of the
+   box instead, which is also what reduced motion shows. */
+html:not(.js) .fd-play {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    gap: 4px;
+}
+html:not(.js) .fd-ball {
+    position: relative;
+    flex: none;
+    transform: none;
+}
+/* …and the sparks' canvas, drawn only by the script, takes no place in them. */
+html:not(.js) .fd-play-fx {
+    display: none;
+}

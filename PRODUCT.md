@@ -4,76 +4,66 @@
 
 ## Platform
 
-web
+web — WordPress (Bottega: the `frascella` theme and plugin, Elementor, Polylang Italian only).
 
 ## Users
 
-**Primary: prospective freelance clients.** Businesses and professionals looking for a developer — a
-WordPress site built properly, a backend, an integration, a plugin. They arrive from a referral, a
-search or the GitHub org, judge in a minute whether this is someone they can trust with their thing,
-and, if so, send a request.
+**Primary: local businesses and professionals in Taranto and in Puglia** — shops, studios,
+restaurants, professionals, people with an old site that is slow or impossible to update —
+looking for someone to build a website or an app. They arrive from a Google search («siti web
+Taranto», «sviluppo siti web Puglia»), from a referral or from a case study, judge in a minute
+whether this is the right person, and write two lines through the form.
 
-Secondary, not designed for: engineers and companies reading the technical record. The site must stay
-credible to them, but never at the cost of the client's minute.
+Secondary: companies and startups that need a web app, a platform or a backend; engineers
+reading the record. The site must stay credible to them.
 
 ## Product Purpose
 
-The portfolio of Emanuele Frascella, freelance software engineer in Taranto, a static
-Astro site. It shows who he is, what he builds for clients, and the work that proves it, and ends in an
-email address. Success is a well-formed request from a client who already understood what he does.
+The site of Emanuele Frascella, software engineer in Taranto: what he builds (siti web su
+misura, WordPress, web app e piattaforme, backend e cloud), the work that proves it, how he
+works, notes on the craft (the blog), and one way to ask: the contact form. Success is a
+well-formed request from someone who already understood what he does — and pages that rank
+for the searches those people make, in Taranto and across Puglia.
 
 ## Positioning
 
-A backend engineer from regulated, high-traffic industries (telemedicine, then online-casino game
-engines) who now builds for small businesses with the same hygiene: sites and plugins that are his
-own, self-hosted, privacy-first, written down and maintained. The products are real and in public
-repositories — Agenda, Voci, Postino, Chiaro, Bottega, Analytics — and a client site runs on them.
+A backend engineer from high-traffic online gaming («dove ogni millisecondo conta») who builds
+for local businesses with the same care: sites that load in a moment, are found on Google and
+stay easy to update. One person for design, code and putting it online.
 
 ## Operating Context
 
-- A static site built with Astro, published on GitHub Pages (custom domain www.frascella.dev),
-  Italian (default, on `/`) and English (`/en/`).
-- No forms and no statistics: requests arrive by email, at emanuele@frascella.dev.
-
-## Capabilities and Constraints
-
-- Everything a crawler should index is in the markup. The 3D desk is behind the words, never
-  instead of them.
-- Motion only as an enhancement, off under reduced motion; the page is complete without it.
-- Two languages, written separately rather than translated word for word.
-- **Services:** websites and web platforms, mobile and web apps, integrations and AI (see
-  `src/i18n.ts`). No prices or packages are published.
+- Multi-page, SEO-first: Home, Lavori (+ a case study per project), Servizi (+ a landing page
+  per service and place), Blog (+ articles), Chi sono, Contatti. Every page answers a search:
+  one H1 with its phrase, «Phrase | frascella.dev» titles, structured data.
+- Contact only through the form (Agenda); no email address or phone number on the pages.
+- No analytics, no third-party fonts or scripts, no cookies on a visit.
 
 ## Brand Commitments
 
-- Name and mark: **frascella.dev**, the "EF" monogram with a vermilion square, lockups and business
-  cards in the Sketch file `frascella.dev` (pages Logo, Business Cards, Symbols).
-- Palette (from Sketch): Ink #0E0E11, Graphite #1C1C21, Paper #F3EFE7, Stone #8A857C, Vermilion
-  #FF4A1C, Sand.
-- Fonts unchanged from the previous site: **Gloock** and **Schibsted Grotesk** (woff2 in
-  `wp-content/themes/frascella/assets/fonts`).
-- Voice: see the words' register in `CLAUDE.md` — senior-technical, facts instead of adjectives,
-  no inflated claims.
+- Design: canvas «Emanuele Frascella • Brand Identity» and «frascella.dev · Design System»
+  (v4 «Mosso»): Bone and Sand grounds, Ink text, one Ultramarine accent; Archivo (variable,
+  width axis) and Geist Mono; the EF monogram alone (no wordmark); the graffiti mask; marker
+  doodles that draw themselves.
+- Voice: first person, warm, concrete, a touch of self-irony; no superlatives, no exclamation
+  marks in headings, no emoji.
 
 ## Evidence on Hand
 
-- **The site's words:** `src/i18n.ts` (Italian and English), approved by the owner; the
-  register rules are in `CLAUDE.md`. They are the source for every visible sentence.
-- **Work shown:** seveninktattoo.it (client), CloudGround (own, public on GitHub, cloudground.it),
-  skeda.fit (co-founded, not launched), vitrine (own, public on GitHub), in `src/i18n.ts`.
-- **The owner's other products** (not shown as work): Agenda, Voci, Voci Google, Postino,
-  Chiaro, Bottega, Analytics (analytics.frascella.dev).
-- Absent, never to be fabricated: testimonials, client logos, numbers of clients or projects,
-  prices, service packages.
+- **Work shown:** seveninktattoo.it (client, WordPress + Elementor), Cloudground (his own,
+  cloudground.it, public on GitHub), Skeda (co-founded, in development), Roberta Miceli (client,
+  in progress). Real screenshots in `tools/content/`.
+- Absent, never to be fabricated: testimonials, client logos, numbers of clients, results
+  (they stay `[placeholders]` until Search Console says them), prices (`[prezzo]`).
 
 ## Product Principles
 
-1. The client's minute first: who, what he builds for you, proof, how to ask.
-2. Proof over claims — every statement about quality points at something real and inspectable.
-3. The site is itself a specimen of the work: fast, indexable, accessible, private by default.
-4. One person, not an agency: the voice stays first person and specific.
+1. The visitor's minute first: who, what he builds for you, proof, how to ask.
+2. Proof over claims: every statement points at something real.
+3. The site is itself a specimen of the work: fast, findable, accessible, private by default.
+4. One person, not an agency: first person, specific.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA; axe clean on every page, desktop and phone, both languages (Bottega's test harness).
-Reduced motion honoured everywhere.
+WCAG 2.2 AA; axe clean on every kind of page, desktop and phone. Reduced motion honoured: every
+animation jumps to its end, the WebGL smear stops, the balls are laid out still, the cursor is off.

@@ -1,0 +1,81 @@
+<!--
+  The English copy of tools/privacy.html, the privacy notice of frascella.dev, written from
+  what the code does (.claude/skills/privacy-notice, docs/guidelines/08-privacy.md).
+  tools/site/70-english.php writes it into the English Privacy page. The two files say the
+  same thing and change together: edit one, edit the other in the same change.
+
+  Filled in by the seed from the published form and the running plugins, so the notice and
+  the code cannot disagree:
+    {{updated}}      the day the text was written (an English date, e.g. «30 November 2026»)
+    {{retention}}    the form's retention (Agenda: retention.days), e.g. «365 days»
+    {{cooldown}}     minutes before the same address can send again (spam.contact_cooldown_minutes)
+    {{per_hour}}     sends per connection per hour (spam.rate.per_hour)
+    {{draft_hours}}  hours a refused send's answers wait on the server (draft.ttl_hours)
+    {{pll_cookie}}   Polylang's cookie name
+  Blocks kept only when their flag is true, marked «if:flag» … «/if» as HTML comments:
+    pll      Polylang sets its language cookie
+    copy     Agenda emails the sender a copy (request_created → customer)
+    !copy    it does not
+
+  Inventory (checked on 29 Nov 2026, local site):
+  - the form `contatti` (tools/agenda/contatti.json): nome, email, messaggio required;
+    bisogno (with «altro_cosa» when «Altro» is ticked), budget optional; privacy box recorded in Agenda's consent log (text, language,
+    time; no IP). Agenda stores the request (answers, name, email, language, the page it
+    was sent from), a customer card (name, email, language), the activity, the email it
+    sent (outbox). The daily sweep deletes requests after retention.days with their
+    consents, activity and outbox; customer cards with no requests left and no activity
+    for the retention period go too.
+  - new requests are emailed to the facts' address (plugin inc/agenda.php); no webhook.
+  - anti-spam: honeypot, signed time trap, rate limit on a daily-salted IP hash kept in a
+    transient (≤ 1 hour), cooldown on a hash of the email address.
+  - cookies for visitors: agenda_draft (set on sending, removed by the confirmation page),
+    pll_language (Polylang, 1 year). No local storage. No analytics.
+  - fonts, scripts and images from this domain only (assets/src/css/fonts.css); LinkedIn
+    and GitHub are plain links.
+  - hosting: not chosen yet → «[hosting provider]», and its log retention.
+-->
+<p class="fd-note">Updated on {{updated}}.</p>
+<p>This notice describes what this site does with the data of the people who visit it and of those who write through the contact form. It is written from the site’s code and changes along with it.</p>
+
+<h2>Data controller</h2>
+<p>The data controller is Emanuele Frascella, software engineer, Taranto (Italy), VAT number (P. IVA) 03462650734. For any question about this notice or about your data, you can write to <a href="mailto:emanuele@frascella.dev">emanuele@frascella.dev</a> or use the <a href="/en/contact/">contact form</a>.</p>
+
+<h2>The contact form</h2>
+<p>The form on the Contact page collects your <strong>name</strong>, <strong>email address</strong> and <strong>message</strong>, which are needed to reply to you, and, if you give them, <strong>what you need</strong> (and, if you choose «Something else», <strong>what it is</strong>) and your <strong>rough budget</strong>. Along with them, the site records the date and time of sending, the language of the page and the address of the page the form was sent from.</p>
+<p>To send the form you have to tick the box ‘I have read the privacy notice’. The site records the sentence you accepted, the language and the moment, as proof that it was shown to you; it does not record your IP address.</p>
+<ul>
+<li><strong>Purpose and legal basis:</strong> to reply to your message and, where relevant, to prepare a proposal or a quote; these are pre-contractual steps taken at your request (art. 6, para. 1, lett. b) GDPR). No consent is needed: the box only confirms that you have read this notice.</li>
+<li><strong>Where:</strong> in the site’s database, on the server that hosts it (see ‘The server’). A copy of the message reaches the controller’s address by email, through the mail server the site uses ([mail provider]). The site also keeps the copy of the email it sent, in its log of sent emails.</li>
+<li><strong>Who reads it:</strong> only the controller. The data is not used for newsletters, advertising or profiling and is not passed on to anyone. The form does not send it to any other service.</li>
+<li><strong>For how long:</strong> the message, the answers, the record of the box and the copy of the email are deleted automatically <strong>{{retention}}</strong> after they arrive. Your name and email address stay on the contact card as long as at least one message is linked to it, and are deleted when none is left and {{retention}} have passed since the last activity. On request, they are deleted sooner.</li>
+<!--if:!copy--><li>The site does not send automatic emails to the people who write: the reply is written by the controller.</li><!--/if--><!--if:copy--><li>After you send the form, the site emails you a confirmation, through the same mail server.</li><!--/if-->
+</ul>
+<p>To protect the form from automated submissions, the site uses a hidden field, a check on the time taken to fill it in, and a limit of {{per_hour}} submissions per hour per connection. The limit is based on the IP address, which is never saved: it is turned into a code (a hash with a key that changes every day), kept for one hour at most. To prevent duplicate submissions, a second message from the same email address within the following {{cooldown}} minutes is not accepted; to know this, the site keeps, for those minutes, only a fingerprint (hash) of the address.</p>
+
+<h2 id="cookie">Cookies</h2>
+<p>The site uses only technical cookies of its own (from <code>frascella.dev</code>), none from third parties; that is why it does not ask for consent and does not show a banner (art. 122 of the Codice Privacy, the Italian Privacy Code; Garante, the Italian data protection authority: cookie guidelines of 10 June 2021).</p>
+<div class="fd-table-wrap">
+<table class="fd-table">
+<thead><tr><th scope="col">Name</th><th scope="col">What it is for</th><th scope="col">Duration</th></tr></thead>
+<tbody>
+<tr><td><code>agenda_draft</code></td><td>Only for those who send the form: it links the submission to the confirmation that follows. It contains a random code; the server keeps only a fingerprint (hash) of it. If the submission is refused (for example, because of too many submissions), what you wrote stays on the server, tied to that code, for {{draft_hours}} hours at most, so that you do not have to write it again.</td><td>Until the confirmation page, or until the browser is closed</td></tr>
+<!--if:pll--><tr><td><code>{{pll_cookie}}</code></td><td>Remembers the language you read the site in.</td><td>1 year</td></tr><!--/if-->
+</tbody>
+</table>
+</div>
+<p>The site saves nothing else in the browser (no local storage). Anyone who logs in to the administration panel also receives WordPress’s login cookies; visitors do not.</p>
+
+<h2>What the site does not do</h2>
+<ul>
+<li>It does not measure visits: no statistics, no analytics or tracking service.</li>
+<li>It loads nothing from third-party sites: fonts, scripts and images are served from this domain. No advertising, no social buttons, no third-party videos or maps. The links to LinkedIn and GitHub take you to those sites, which have their own privacy notices; until you open them, this site exchanges nothing with them.</li>
+<li>It does not use profiling or third-party cookies.</li>
+<li>It does not pass on or sell data to anyone.</li>
+</ul>
+
+<h2>The server</h2>
+<p>The site is hosted by [hosting provider], which provides the server; the data on the server is managed by the controller.</p>
+<p>Like every web server, it records the requests it receives in its access logs: IP address, page requested, date and time, browser. They are used for the site’s security (the controller’s legitimate interest, art. 6, para. 1, lett. f) GDPR), are not used for anything else and are deleted after [log retention period].</p>
+
+<h2>Your rights</h2>
+<p>Under articles 15 to 22 of the GDPR you can ask for access to the data about you, for it to be corrected or deleted, for its processing to be restricted or for a copy in a portable format, and you can object to its processing. Just write to <a href="mailto:emanuele@frascella.dev">emanuele@frascella.dev</a> or use the <a href="/en/contact/">contact form</a>. You can also lodge a complaint with the Garante per la protezione dei dati personali (art. 77 GDPR), <a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>.</p>

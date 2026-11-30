@@ -1,0 +1,16 @@
+/* Every page: the design system's tokens and components, then what WordPress, Elementor
+ * and the plugins this theme draws need on top of them.
+ *
+ * ds/bundle.css is the design system's components/bundle.css («frascella.dev · Design
+ * System», v4 «Mosso»), copied verbatim: a later version of the system replaces the file,
+ * and `git diff` shows what changed. Nothing in it is edited here; an adjustment for
+ * WordPress goes in wp.css, which loads after it. */
+@import "./tokens.generated.css";
+@import "./fonts.css";
+@import "./ds/bundle.css";
+@import "./wp.css";
+@import "./wp-home.css";
+@import "./wp-services.css";
+@import "./wp-works.css";
+@import "./wp-blog.css";
+@import "./wp-contact.css";

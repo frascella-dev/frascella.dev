@@ -1,90 +1,47 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
-  <img alt="frascella.dev — Emanuele Frascella's website, a static Astro site" src=".github/assets/banner-light.png">
+  <img alt="frascella.dev: siti web e app su misura. Emanuele Frascella, software engineer in Taranto; WordPress, Elementor, Polylang" src=".github/assets/banner-light.png">
 </picture>
 
-<p align="center">
-  <a href="https://github.com/frascella-dev/frascella.dev/releases"><img alt="Release 2.0.0" src="https://img.shields.io/badge/release-2.0.0-0e0e11"></a>
-  <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-0e0e11">
-  <img alt="three.js 0.169" src="https://img.shields.io/badge/three.js-0.169-0e0e11">
-  <img alt="GitHub Pages" src="https://img.shields.io/badge/hosted%20on-GitHub%20Pages-0e0e11">
-  <img alt="License GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-0e0e11">
-</p>
+# frascella.dev
 
-The website of **Emanuele Frascella**, freelance software engineer in Taranto:
-[frascella.dev](https://www.frascella.dev).
+The website of Emanuele Frascella, software engineer in Taranto: siti web e app su misura. On
+WordPress with Elementor and Polylang (Italian and English), built from
+[Bottega](https://github.com/frascella-dev/bottega); the look is the design system
+«frascella.dev · Design System» (v5 «Mosso»), its CSS used as it is
+(`assets/src/css/ds/bundle.css`).
 
-A static site built with **Astro**, in Italian and English, published on **GitHub Pages**.
-No server, no database, no forms, no cookies, no statistics: the pages, their pictures and a
-3D desk drawn with three.js, and an email address to write to.
+| | |
+|---|---|
+| `wp-content/themes/frascella` | **The look.** Templates, CSS and motion (built with Vite), the words per language in `inc/content/`. |
+| `wp-content/plugins/frascella` | **The rest.** The facts (Settings → frascella.dev), the Elementor widgets, the dynamic tags, the Kit, the e2e tests. |
+| `wp-content/mu-plugins/local-mail.php` | Locally, no email leaves: everything goes to Mailpit. |
+| `tools/site.php`, `tools/site/` | The site's content on a fresh install: facts, pages and their layouts, projects, articles, questions, the contact form. |
+| `design/` | The sources of the icons, the sharing cards (one per page and language) and this README's banner. |
+| `docs/guidelines/` | How the site is built, and why. |
+| `.claude/` | The Claude Code skills and agents for working on it. |
 
-## Features
-
-- **The manifesto.** An Ink sheet with the big words cut out of it, and a 3D desk at night
-  behind it, seen through the letters. Gloock and Schibsted Grotesk, served by the site. The
-  words and the layout load first; the desk fades in when it is ready, and still pictures
-  take its place where WebGL is missing.
-- **A desk you can touch.** The lamp, the turntable, the mug, the tablet (you can draw on
-  it), the phone, the plant and a small owl answer a click: the owl flies out of the frame
-  and comes back. The keyboard reaches the same objects through switches that appear on Tab.
-  Under reduced motion nothing moves.
-- **Two languages.** Italian on `/`, English on `/en/`, written separately, each page with its other language in `hreflang`.
-- **Search engines.** Titles, descriptions, canonical URLs, Open Graph and a `Person` graph,
-  a sitemap with both languages, the favicon, the Apple touch icon and a web app manifest.
-- **Private by construction.** Nothing is loaded from anyone else, nothing is stored in the
-  browser; the privacy notice says so, and what GitHub Pages logs.
-- **Checked in a browser.** Every page, both languages, desktop and phone: script errors,
-  failed requests, other hosts, cookies, axe, the desk in WebGL, the owl's flight measured
-  against everything on the desk.
-
-## Develop
+## Local site
 
 ```sh
-npm install
-npm run dev          # http://localhost:4321
-npm run build        # dist/
-npm test             # the browser checks against dist/ (screenshots in tests/shots/)
-npm run check        # astro check and TypeScript
+ELEMENTOR_PRO_ZIP=~/Downloads/elementor-pro.zip bin/setup   # → http://localhost:8120 (admin / admin), mail → :8145
+bin/wp <command>                             # WP-CLI
+cd wp-content/themes/frascella && npm run build   # after CSS or TypeScript changes
+cd wp-content/plugins/frascella && npm test       # widgets, editor, SEO, contact form, accessibility
+node bin/export-assets.mjs                        # icons, banners and sharing cards, from design/ (--cards: the cards only)
 ```
 
-`BASE=https://www.frascella.dev npm test` runs the same checks against the published site,
-read-only.
+## Release
 
-## Publish
-
-Every push to `main` builds the site and publishes it on GitHub Pages
-(`.github/workflows/pages.yml`). The base path comes from the Pages configuration: `/` on
-the custom domain, `/frascella.dev/` on github.io before the domain points here.
-[`CHANGELOG.md`](CHANGELOG.md) says what changed between versions.
+See [`docs/guidelines/10-release-and-deploy.md`](docs/guidelines/10-release-and-deploy.md):
+1. the version in three places;
+2. `CHANGELOG.md`;
+3. `bin/build-zips`;
+4. a GitHub release;
+5. install on production with WP-CLI.
 
 ## Two rules
 
-- **`/privacy` says what the code does.** A cookie, a form, a statistic or anything loaded
-  from elsewhere changes that page in the same commit.
-- **No invented facts about the business.** No reviews, numbers or claims nobody can back.
-
-## Design
-
-The icon and the banners come from the Sketch file `frascella.dev`: the EF monogram, and
-the manifesto in miniature, with the desk seen through the letters. The sources are SVGs in
-[`design/`](design/), exported with `npm run export-assets` (the README's PNGs and the
-site's icons); the notes are in [`docs/icon.md`](docs/icon.md).
-
-<p align="center"><img alt="The EF icon" src=".github/assets/icon-512.png" width="160"></p>
-
-## Layout
-
-```
-src/
-  pages/                  /, /en/, /privacy/, /en/privacy/, the 404, sitemap.xml, robots.txt
-  layouts/Base.astro      the <head>: title, canonical, hreflang, Open Graph, JSON-LD, icons
-  components/             header, footer, the home's sections, the stage, the privacy notice
-  i18n.ts                 every word, per language, and who the site belongs to
-  styles/                 the CSS, on the tokens (tokens.json → tokens.generated.css)
-  lib/                    the header's drawer, the sheet that cuts the words, the reveal
-  desk/                   the 3D desk (three.js): the scene, its stills, CONTRACT.md, PERFORMANCE.md
-  projects/               the projects' screenshots
-public/                   favicon, touch icon, web app manifest
-tests/check.mjs           the browser checks
-design/                   the SVG sources of the icon and the banners (.github/assets/)
-```
+- **`/privacy` says what the code does.** When what the site collects changes, that page
+  changes in the same release.
+- **No invented facts about the business.**

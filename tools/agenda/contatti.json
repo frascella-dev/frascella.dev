@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "key": "contatti",
+  "title": "Contatti",
+  "languages": [
+    "it",
+    "en"
+  ],
+  "default_language": "it",
+  "routing": {
+    "mode": "paths",
+    "root": "page",
+    "done_slug": {
+      "it": "inviato",
+      "en": "sent"
+    }
+  },
+  "seo": {
+    "noindex_done": true
+  },
+  "spam": {
+    "honeypot": "website",
+    "min_seconds": 2,
+    "contact_cooldown_minutes": 2
+  },
+  "retention": {
+    "days": 365
+  },
+  "labels": {
+    "submit": {
+      "it": "Invia il messaggio",
+      "en": "Send the message"
+    }
+  },
+  "messages": {
+    "status": {
+      "invalid": {
+        "it": "Manca qualcosa: controlla i campi segnati qui sotto.",
+        "en": "Something’s missing: check the fields marked below."
+      },
+      "failed": {
+        "it": "Il messaggio non è partito. Riprova tra qualche minuto, oppure scrivimi su LinkedIn.",
+        "en": "The message didn’t go through. Try again in a few minutes, or write to me on LinkedIn."
+      },
+      "rate_limited": {
+        "it": "Da questa connessione sono partiti troppi messaggi. Riprova tra un’ora, oppure scrivimi su LinkedIn.",
+        "en": "Too many messages have been sent from this connection. Try again in an hour, or write to me on LinkedIn."
+      },
+      "cooldown": {
+        "it": "Il tuo messaggio di poco fa è arrivato. Se vuoi aggiungere qualcosa, riprova tra un paio di minuti.",
+        "en": "Your message from a moment ago has arrived. If you’d like to add something, try again in a couple of minutes."
+      }
+    },
+    "rules": {
+      "required": {
+        "it": "Questo mi serve per risponderti.",
+        "en": "I need this to reply to you."
+      },
+      "invalid": {
+        "it": "Controlla questo dato: sembra che manchi qualcosa.",
+        "en": "Check this one: something seems to be missing."
+      },
+      "max_length": {
+        "it": "È un po’ troppo lungo: prova ad accorciarlo.",
+        "en": "That’s a little too long: try shortening it."
+      }
+    }
+  },
+  "summary": {
+    "subject": "Nuovo messaggio da {{request.name}}"
+  },
+  "done": {
+    "title": {
+      "it": "Messaggio <em>ricevuto</em>",
+      "en": "Message <em>received</em>"
+    },
+    "body": {
+      "it": "Grazie! Ti rispondo entro un giorno lavorativo. Se nel frattempo ti viene in mente altro, scrivimi pure di nuovo.",
+      "en": "Thank you. I’ll reply within one working day. If anything else comes to mind in the meantime, feel free to write again."
+    }
+  },
+  "steps": [
+    {
+      "key": "scrivimi",
+      "slug": {
+        "it": "scrivimi",
+        "en": "write"
+      },
+      "title": {
+        "it": "Scrivimi",
+        "en": "Write to me"
+      },
+      "fields": [
+        {
+          "key": "nome",
+          "type": "text",
+          "label": {
+            "it": "Nome",
+            "en": "Name"
+          },
+          "placeholder": {
+            "it": "Come ti chiami",
+            "en": "What’s your name"
+          },
+          "required": true,
+          "autocomplete": "name",
+          "role": "customer.given_name",
+          "rules": {
+            "max_length": 120
+          },
+          "messages": {
+            "required": {
+              "it": "Scrivi il tuo nome.",
+              "en": "Write your name."
+            }
+          }
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": {
+            "it": "Email",
+            "en": "Email"
+          },
+          "placeholder": {
+            "it": "dove ti rispondo",
+            "en": "where I can reply"
+          },
+          "required": true,
+          "autocomplete": "email",
+          "role": "customer.email",
+          "rules": {
+            "max_length": 190
+          },
+          "messages": {
+            "required": {
+              "it": "Scrivi la tua email, così so dove risponderti.",
+              "en": "Write your email, so I know where to reply."
+            },
+            "invalid": {
+              "it": "Controlla l’email: sembra che manchi qualcosa.",
+              "en": "Check the email: something seems to be missing."
+            }
+          }
+        },
+        {
+          "key": "bisogno",
+          "type": "checkboxes",
+          "label": {
+            "it": "Di cosa hai bisogno",
+            "en": "What you need"
+          },
+          "options": [
+            {
+              "key": "sito_web",
+              "label": {
+                "it": "Sito web",
+                "en": "Website"
+              }
+            },
+            {
+              "key": "wordpress",
+              "label": {
+                "it": "WordPress",
+                "en": "WordPress"
+              }
+            },
+            {
+              "key": "ecommerce",
+              "label": {
+                "it": "E-commerce",
+                "en": "E-commerce"
+              }
+            },
+            {
+              "key": "web_app",
+              "label": {
+                "it": "Web app",
+                "en": "Web app"
+              }
+            },
+            {
+              "key": "app_mobile",
+              "label": {
+                "it": "App mobile",
+                "en": "Mobile app"
+              }
+            },
+            {
+              "key": "backend_cloud",
+              "label": {
+                "it": "Backend e cloud",
+                "en": "Backend and cloud"
+              }
+            },
+            {
+              "key": "seo",
+              "label": {
+                "it": "SEO",
+                "en": "SEO"
+              }
+            },
+            {
+              "key": "altro",
+              "label": {
+                "it": "Altro",
+                "en": "Something else"
+              }
+            }
+          ]
+        },
+        {
+          "key": "altro_cosa",
+          "type": "text",
+          "label": {
+            "it": "Altro: di cosa si tratta?",
+            "en": "Something else: what is it?"
+          },
+          "placeholder": {
+            "it": "Per esempio una consulenza",
+            "en": "For example, some advice"
+          },
+          "required": true,
+          "rules": {
+            "max_length": 200
+          },
+          "condition": {
+            "field": "bisogno",
+            "op": "eq",
+            "value": "altro"
+          },
+          "messages": {
+            "required": {
+              "it": "Dimmi in due parole di cosa hai bisogno.",
+              "en": "Tell me in a few words what you need."
+            }
+          }
+        },
+        {
+          "key": "budget",
+          "type": "radio",
+          "label": {
+            "it": "Budget indicativo",
+            "en": "Rough budget"
+          },
+          "options": [
+            {
+              "key": "fino_1500",
+              "label": {
+                "it": "Fino a 1.500 €",
+                "en": "Up to €1,500"
+              }
+            },
+            {
+              "key": "tra_1500_3000",
+              "label": {
+                "it": "1.500–3.000 €",
+                "en": "€1,500–3,000"
+              }
+            },
+            {
+              "key": "tra_3000_8000",
+              "label": {
+                "it": "3.000–8.000 €",
+                "en": "€3,000–8,000"
+              }
+            },
+            {
+              "key": "oltre_8000",
+              "label": {
+                "it": "Oltre 8.000 €",
+                "en": "Over €8,000"
+              }
+            },
+            {
+              "key": "non_so",
+              "label": {
+                "it": "Non lo so ancora",
+                "en": "I don’t know yet"
+              }
+            }
+          ]
+        },
+        {
+          "key": "messaggio",
+          "type": "textarea",
+          "label": {
+            "it": "Il progetto",
+            "en": "The project"
+          },
+          "placeholder": {
+            "it": "Cosa fai, cosa ti serve, per quando",
+            "en": "What you do, what you need, by when"
+          },
+          "required": true,
+          "rows": 4,
+          "rules": {
+            "max_length": 5000
+          },
+          "messages": {
+            "required": {
+              "it": "Scrivi due righe sul progetto.",
+              "en": "Write a couple of lines about the project."
+            }
+          }
+        },
+        {
+          "key": "privacy",
+          "type": "consent",
+          "required": true,
+          "text": {
+            "it": "Ho letto l’<a href=\"{{privacy_url}}\">informativa privacy</a>",
+            "en": "I have read the <a href=\"{{privacy_url}}\">privacy notice</a>"
+          },
+          "messages": {
+            "required": {
+              "it": "Spunta la casella per inviare il messaggio.",
+              "en": "Tick the box to send the message."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
