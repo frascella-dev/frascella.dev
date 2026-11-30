@@ -16,7 +16,7 @@ return [
         'num' => '01',
         'label' => 'Lavori selezionati',
         'title' => 'Ultimi <u>lavori</u>',
-        'aside' => 'Siti per attività del territorio e prodotti miei: progettati, scritti e messi online da me.',
+        'aside' => 'Siti per attività del territorio e prodotti software: progettati, scritti e messi online da me.',
         'link' => 'Tutti i lavori',
         // The grid has no heading of its own: the page head above it is the page's.
         'list' => 'Elenco dei lavori',

@@ -19,9 +19,9 @@ A WordPress site built from [Bottega](https://github.com/frascella-dev/bottega):
   by `99-english-menus.php`;
   the form speaks both in tools/agenda/contatti.json; the notice is tools/privacy-en.html.
   The header's «IT · EN» selector leads to the same page in the other language
-- **Domain:** frascella.dev (www). The old static site (Astro) is on branch `main`; GitHub
-  Pages is already off. Merging `wordpress` and pointing DNS here are launch steps, confirmed
-  with the owner
+- **Domain:** frascella.dev (www). This site is on `main` since 2026-11-30 (merged from
+  `wordpress`); the old static site (Astro) is in the history, last at 8544d25. GitHub Pages
+  is off. Pointing DNS here is a launch step, confirmed with the owner
 - **Production:** CloudGround server (host · SSH user · site path to be given by the owner;
   never passwords here)
 - **Plugins it runs with:** Elementor, Elementor Pro (Theme Builder optional), Polylang,

@@ -89,14 +89,14 @@ return [
         'lead' => 'I like work done well, even where nobody sees it: in the code, in the speed, in how a website gets found.',
         'text' => [
             'By day I work as a software engineer, mostly on the backend: APIs, databases, services that have to carry a lot of traffic without stopping. That’s where I learnt to care about the things you usually notice only when they break.',
-            'As a freelancer I bring the same method to websites for businesses and professionals: custom design, lean WordPress that’s easy to update, technical SEO done with care. In my spare time I build products of my own, like Cloudground, a panel for managing servers, and Skeda, a platform for personal trainers.',
+            'As a freelancer I bring the same method to websites for businesses and professionals: custom design, lean WordPress that’s easy to update, technical SEO done with care. In my spare time I build software products, like Cloudground, a panel for managing servers, and Skeda, a platform for personal trainers.',
             'I’m finishing my degree in Computer Engineering. Everything else I learn the way I always have: by building.',
         ],
         'facts' => [
             ['num' => '1', 'text' => 'person for design, code and going live'],
             ['num' => '13', 'text' => 'technologies in my stack, from the database to the browser'],
             ['num' => '100%', 'text' => 'of the code, domain and logins in your name'],
-            ['num' => '[00]', 'text' => 'years spent writing code'],
+            ['num' => (string) ((int) wp_date('Y') - 2018), 'text' => 'years spent writing code'],
         ],
     ],
 ];

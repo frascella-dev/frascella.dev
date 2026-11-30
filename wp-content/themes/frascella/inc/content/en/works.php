@@ -12,7 +12,7 @@ return [
         'num' => '01',
         'label' => 'Selected work',
         'title' => 'Latest <u>work</u>',
-        'aside' => 'Websites for local businesses and products of my own: designed, written and put online by me.',
+        'aside' => 'Websites for local businesses and software products: designed, written and put online by me.',
         'link' => 'All my work',
         'list' => 'List of projects',
         'filters' => 'Filter',

@@ -51,9 +51,12 @@ if ( caseSlug ) {
 /**
  * The sharing card: one, the page's own (named after its address; a front page its
  * language's site card), a real 1200 × 630 PNG, described, never another language's.
- * A page without its card means `node bin/export-assets.mjs --cards` was not run.
+ * A page without its card means `node bin/export-assets.mjs --cards` was not run — but for
+ * the demo articles (tests/e2e/run.mjs adds them for the tests only): the cards are files in
+ * the repository, so theirs is the language's site card, as for any article not yet drawn.
  */
 const cards = new Map();
+const demoArticles = php( "echo implode(' ', array_map(fn ($id) => wp_make_link_relative(get_permalink($id)), get_posts(['post_type' => 'post', 'numberposts' => -1, 'lang' => '', 'fields' => 'ids', 'meta_key' => '_frascella_demo'])));" ).split( ' ' ).filter( Boolean );
 async function sharingCard( url, html ) {
 	const images = [ ...html.matchAll( /<meta property="og:image" content="([^"]+)"/g ) ].map( ( m ) => m[ 1 ].replace( /&#0?38;|&amp;/g, '&' ) );
 	check( `${ url }: one sharing card`, images.length === 1, images.join( ' ' ) );
@@ -62,7 +65,7 @@ async function sharingCard( url, html ) {
 	}
 	const en = url.startsWith( '/en/' );
 	const path = url.replace( /^\/|\/$/g, '' );
-	const own = path === '' || path === 'en' ? `site-${ en ? 'en' : 'it' }` : path.replace( /\//g, '-' );
+	const own = path === '' || path === 'en' || demoArticles.includes( url ) ? `site-${ en ? 'en' : 'it' }` : path.replace( /\//g, '-' );
 	const file = ( images[ 0 ].match( /\/og\/([^/?]+)\.png\?v=\d+$/ ) || [] )[ 1 ];
 	check( `${ url }: its own card, cache-busted`, file === own, images[ 0 ] );
 	check( `${ url }: a card in its language`, en ? /^(site-en|en-)/.test( file || '' ) : ! /^(site-en|en-)/.test( file || '' ), file );

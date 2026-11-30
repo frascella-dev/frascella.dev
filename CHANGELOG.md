@@ -26,6 +26,14 @@ design system «frascella.dev · Design System» (v5 «Mosso»): multi-page and 
   (never undrawn on the way back up), circles larger and under the words; the hero without
   caption or «Muovimi»; service titles no longer widen on hover; a taller footer with the mark
   above the claim, no watermark.
+- **From the owner's second review:** CloudGround and Skeda named by the owner's role
+  («Fondatore», «Cofondatore»), «prodotti software» instead of «prodotti miei»; Skeda's card
+  leads to skeda.fit; the blog ships empty, for the owner to write (the design's article is
+  now a test fixture); the years of writing code counted from 2018; the phone menu's button
+  is the icon alone and its sheet has no services; article tables stack on a phone; the
+  custom cursor grows by its size, so its ring stays sharp.
+- **Fixed:** on a first install the blog's categories answered 404 (the seed set the category
+  base after WordPress had read it).
 - **GitHub Pages is off:** the old static site is no longer published from this repository.
 
 ## [2.0.0] — 2026-10-11

@@ -1,17 +1,22 @@
 <?php
 
 /**
- * The blog (design: SiteBlog, SiteArticolo): its categories, the one article written —
- * «WordPress o sito su misura?», in block markup, every element the article's artboard
- * shows — and the five more the design lists, published as placeholders («[Articolo da
- * scrivere]») so the grid shows what is coming. A placeholder is out of the index and the
- * sitemap (`_frascella_placeholder`, inc/area-blog.php) until it is written.
+ * The blog (design: SiteBlog, SiteArticolo): its categories. The articles are the owner's
+ * to write, so the site ships with none (the blog shows its empty state, the Home leaves
+ * its blog section out).
+ *
+ * Only with `demo` (the tests, tests/e2e/run.mjs): the design's article — «WordPress o sito
+ * su misura?», in block markup, every element the article's artboard shows — and the five
+ * more the design lists, published as placeholders («[Articolo da scrivere]»). A
+ * placeholder is out of the index and the sitemap (`_frascella_placeholder`,
+ * inc/area-blog.php). Every one is marked `_frascella_demo`, and so is its English copy
+ * (70-english.php), so the tests can delete them all.
  *
  * The article's words are the design's, verbatim, but for «La terza via»: the site is
  * built with WordPress, Elementor and a theme of its own, so the section names the theme
  * and its tokens.json, never a block theme, theme.json or «senza page builder».
  *
- * Created once; with `rebuild` the written article's text is set again from here.
+ * Created once; with `rebuild` (and `demo`) the written article's text is set again.
  */
 
 defined('ABSPATH') || exit;
@@ -29,6 +34,10 @@ foreach (['wordpress' => 'WordPress', 'prestazioni' => 'Prestazioni', 'seo' => '
     if ($cats[$slug] > 0 && function_exists('pll_set_term_language')) {
         pll_set_term_language($cats[$slug], 'it');
     }
+}
+
+if (empty($demo)) {
+    return;
 }
 
 /* Block markup, as the block editor saves it (so the editor opens it without a warning). */
@@ -148,6 +157,9 @@ foreach ($articles as $i => [$slug, $cat, $title, $excerpt, $content]) {
         if ($id > 0 && $placeholder) {
             update_post_meta($id, '_frascella_placeholder', '1');
         }
+        if ($id > 0) {
+            update_post_meta($id, '_frascella_demo', '1');
+        }
     }
     if ($id > 0 && function_exists('pll_set_post_language')) {
         pll_set_post_language($id, 'it');
@@ -155,9 +167,8 @@ foreach ($articles as $i => [$slug, $cat, $title, $excerpt, $content]) {
 }
 kses_init();
 
-// The written article: the words its title underlines, and its questions (a Chiaro group).
+// The written article: the words its title underlines.
 $main = get_page_by_path('wordpress-o-sito-su-misura', OBJECT, 'post');
 if ($main instanceof WP_Post) {
     update_post_meta($main->ID, '_frascella_scrib', 'sprecare budget');
-    update_post_meta($main->ID, '_frascella_faq', 'wordpress-o-sito-su-misura');
 }

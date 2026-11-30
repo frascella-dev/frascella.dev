@@ -3,12 +3,16 @@
 /**
  * The frascella.dev site, from the design «Emanuele Frascella • Brand Identity» (page «Sito
  * web») and its design system: the facts, the pages and their layouts, the menus, the
- * projects, the articles, the questions (Chiaro) and the contact form (Agenda).
+ * projects, the blog's categories, the questions (Chiaro) and the contact form (Agenda).
  *
- *   bin/wp eval-file /var/www/html/tools/site.php [rebuild]
+ *   bin/wp eval-file /var/www/html/tools/site.php [rebuild] [demo]
  *
  * Idempotent: what is already there is left alone; the pages are laid out again only with
  * `rebuild`. Each kind of content is a file in tools/site/, in name order.
+ *
+ * The blog ships empty: the owner writes its articles. `demo` adds the design's article
+ * and five placeholders (tools/site/50-blog.php), marked `_frascella_demo`, for the tests
+ * (tests/e2e/run.mjs adds them, runs every suite and deletes them again).
  */
 
 if (!defined('ABSPATH')) {
@@ -16,6 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 $rebuild = in_array('rebuild', (array) ($args ?? []), true);
+$demo = in_array('demo', (array) ($args ?? []), true);
 
 /** A page by path, created when missing. */
 function frascella_seed_page(string $title, string $slug, int $parent = 0, string $excerpt = ''): int

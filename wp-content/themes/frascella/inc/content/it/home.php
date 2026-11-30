@@ -99,15 +99,16 @@ return [
         'lead' => 'Mi piace il lavoro fatto bene, anche dove non si vede: nel codice, nella velocità, in come un sito si fa trovare.',
         'text' => [
             'Di giorno lavoro come software engineer, soprattutto sul backend: API, database, servizi che devono reggere tanto traffico senza fermarsi. È lì che ho imparato a dare peso a ciò che di solito si nota solo quando si rompe.',
-            'Come freelance porto lo stesso metodo nei siti per attività e professionisti: design su misura, WordPress leggero e facile da aggiornare, SEO tecnico fatto con cura. Nel tempo libero costruisco prodotti miei, come Cloudground, un pannello per gestire server, e Skeda, una piattaforma per personal trainer.',
+            'Come freelance porto lo stesso metodo nei siti per attività e professionisti: design su misura, WordPress leggero e facile da aggiornare, SEO tecnico fatto con cura. Nel tempo libero costruisco prodotti software, come Cloudground, un pannello per gestire server, e Skeda, una piattaforma per personal trainer.',
             'Sto finendo la laurea in Ingegneria informatica. Tutto il resto lo imparo come sempre: costruendo.',
         ],
-        // The widget's first rows. [00] stays until the owner gives the number.
+        // The widget's first rows. The years are counted from 2018, when the owner started
+        // writing code: the number grows by itself every January.
         'facts' => [
             ['num' => '1', 'text' => 'interlocutore per design, codice e messa online'],
             ['num' => '13', 'text' => 'tecnologie nel mio stack, dal database al browser'],
             ['num' => '100%', 'text' => 'di codice, dominio e accessi intestati a te'],
-            ['num' => '[00]', 'text' => 'anni passati a scrivere codice'],
+            ['num' => (string) ((int) wp_date('Y') - 2018), 'text' => 'anni passati a scrivere codice'],
         ],
     ],
 ];

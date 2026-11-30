@@ -14,6 +14,11 @@
 defined('ABSPATH') || exit;
 
 $args = (array) ($args ?? []);
+// The blog section before it leaves itself out while there are no articles (posts.php):
+// the stack then takes its number, so the Home counts on without a gap (02 → 03, not 04).
+if (frascella_arg($args, 'h_num') === '' && frascella_posts(1) === []) {
+    $args['h_num'] = sprintf('%02d', max(0, (int) frascella_s('stack.num') - 1));
+}
 [$head, $id] = frascella_home_head($args, 'stack');
 $balls = array_values(array_filter(frascella_stack_tools(), static fn (array $tool): bool => $tool['ball']));
 ?>

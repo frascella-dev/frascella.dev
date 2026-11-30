@@ -43,7 +43,7 @@ if (function_exists('chiaro_save_group') && function_exists('chiaro_insert_quest
             ['Usi Elementor?', 'Sì. Il tema lo scrivo io, su misura; con Elementor cambi testi, immagini e sezioni senza toccare il codice, e quello che aggiungi prende gli stili del tema.'],
             ['Cosa comprende la formazione?', 'Mezz’ora insieme, sul tuo sito: come cambiare testi e immagini, aggiungere una pagina o un articolo e, se hai un negozio, gestire prodotti e ordini. Ti lascio anche una breve guida scritta.'],
             ['Cosa serve per aprire un e-commerce?', 'Da parte tua foto, descrizioni e prezzi dei prodotti, e le regole di spedizione. Il resto, cioè catalogo, carrello e pagamenti con WooCommerce, lo configuriamo insieme.'],
-            ['WordPress o sito su misura: quale scelgo?', 'Se aggiorni spesso i contenuti, WordPress; se cambiano di rado e conta soprattutto l’esperienza, un sito su misura. Ne ho scritto qui: <a href="/wordpress-o-sito-su-misura/">WordPress o sito su misura? Come scegliere</a>.'],
+            ['WordPress o sito su misura: quale scelgo?', 'Se aggiorni spesso i contenuti, WordPress; se cambiano di rado e conta soprattutto l’esperienza, un sito su misura.'],
             ['Chi aggiorna WordPress e i plugin dopo la consegna?', 'Puoi farlo tu, oppure possiamo concordare un piano mensile opzionale: aggiornamenti, backup, controllo della velocità e piccole modifiche.'],
         ]],
         'web-app-puglia' => ['Web app Puglia', [
@@ -61,10 +61,12 @@ if (function_exists('chiaro_save_group') && function_exists('chiaro_insert_quest
             ['Lavori anche fuori dalla Puglia?', 'Sì. Sono a Taranto, ma questo lavoro si fa quasi tutto da remoto: lavoro volentieri con aziende e agenzie di tutta Italia.'],
         ]],
     ];
-    // Answers an earlier run wrote with a placeholder the owner has since filled: written
-    // again once, and only while nobody has edited them in Chiaro.
+    // Answers an earlier run wrote and the seed has since changed (a placeholder the owner
+    // filled, a link to the demo article the site no longer has): written again once, and
+    // only while nobody has edited them in Chiaro.
     $was = [
         'frascella:siti-web-taranto:1' => 'Un sito vetrina su misura parte da [prezzo] €. Il costo finale dipende da pagine, contenuti e funzioni: dopo una chiamata ricevi un preventivo a voci, senza sorprese.',
+        'frascella:wordpress-taranto:5' => 'Se aggiorni spesso i contenuti, WordPress; se cambiano di rado e conta soprattutto l’esperienza, un sito su misura. Ne ho scritto qui: WordPress o sito su misura? Come scegliere.',
     ];
     foreach ($faq as $slug => [$name, $questions]) {
         $found = array_values(array_filter(chiaro_groups(), static fn (array $g): bool => $g['slug'] === $slug));
@@ -90,7 +92,7 @@ if (function_exists('chiaro_save_group') && function_exists('chiaro_insert_quest
             $now = is_int($id) && isset($was[$ref]) ? chiaro_get_question($id) : null;
             if ($now !== null && trim(html_entity_decode(wp_strip_all_tags((string) $now['answer']))) === $was[$ref]) {
                 chiaro_update_question($id, ['answer' => $row['answer']]);
-                WP_CLI::log("✓ Chiaro: «{$question}» has its price");
+                WP_CLI::log("✓ Chiaro: «{$question}» written again");
             }
         }
     }

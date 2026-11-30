@@ -5,14 +5,14 @@
     "type": "module",
     "description": "frascella.dev — the plugin's end-to-end tests (Playwright, axe) against the local site.",
     "scripts": {
-        "test": "node tests/e2e/widgets.mjs && node tests/e2e/editor-preview.mjs && node tests/e2e/languages.mjs && node tests/e2e/seo.mjs && node tests/e2e/contact.mjs && node tests/e2e/states.mjs && node tests/e2e/a11y.mjs",
-        "test:widgets": "node tests/e2e/widgets.mjs",
-        "test:editor": "node tests/e2e/editor-preview.mjs",
-        "test:languages": "node tests/e2e/languages.mjs",
-        "test:seo": "node tests/e2e/seo.mjs",
-        "test:contact": "node tests/e2e/contact.mjs",
-        "test:states": "node tests/e2e/states.mjs",
-        "test:a11y": "node tests/e2e/a11y.mjs",
+        "test": "node tests/e2e/run.mjs",
+        "test:widgets": "node tests/e2e/run.mjs widgets",
+        "test:editor": "node tests/e2e/run.mjs editor-preview",
+        "test:languages": "node tests/e2e/run.mjs languages",
+        "test:seo": "node tests/e2e/run.mjs seo",
+        "test:contact": "node tests/e2e/run.mjs contact",
+        "test:states": "node tests/e2e/run.mjs states",
+        "test:a11y": "node tests/e2e/run.mjs a11y",
         "shots": "node tests/e2e/shots.mjs"
     },
     "devDependencies": {

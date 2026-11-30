@@ -67,7 +67,7 @@ $frascella_en = array_merge($frascella_en, [
 
     // Lavori → Work (20-works.php)
     'Lavori <mark>scelti</mark>' => 'Selected <mark>work</mark>',
-    'Siti per attività locali, prodotti miei, app in sviluppo. Per ognuno: il problema da risolvere, le scelte fatte e cosa è cambiato dopo.' => 'Websites for local businesses, products of my own, apps in development. For each one: the problem to solve, the choices made and what changed afterwards.',
+    'Siti per attività locali, prodotti software, app in sviluppo. Per ognuno: il problema da risolvere, le scelte fatte e cosa è cambiato dopo.' => 'Websites for local businesses, software products, apps in development. For each one: the problem to solve, the choices made and what changed afterwards.',
     "~Ogni progetto parte da due domande:\nchi deve trovarti,\n~e cosa deve fare <u>quando ti trova</u>?" => "~Every project starts from two questions:\nwho needs to find you,\n~and what should they do <u>when they find you</u>?",
 
     // Servizi → Services, and the landing page (30-services.php)
@@ -84,7 +84,7 @@ $frascella_en = array_merge($frascella_en, [
 
     // The projects (20-works.php): their lines, fields and pictures' alt text.
     'Un sito per uno studio di tatuaggi di Taranto, pensato per <u>farsi trovare</u> da chi cerca un tatuatore in città e per far parlare i lavori dello studio.' => 'A website for a tattoo studio in Taranto, designed to <u>get found</u> by people looking for a tattoo artist in town and to let the studio’s work speak for itself.',
-    "<p>Lo studio lavorava quasi solo con Instagram e passaparola. Funzionava, ma chi cercava “tatuatore Taranto” su Google trovava altri. Mancava un posto dove raccontare stili, artisti e modalità di prenotazione, e da cui Google potesse capire chi fosse lo studio e dove si trovasse.</p>\n\n<p>L’obiettivo era chiaro: un sito veloce, facile da aggiornare, costruito per la ricerca locale. [Completa con dettagli del cliente.]</p>" => "<p>The studio worked almost entirely through Instagram and word of mouth. It worked, but people searching Google for “tatuatore Taranto” (tattoo artist, Taranto) found others. There was no place to talk about styles, artists and how to book, and nothing from which Google could understand who the studio was and where it was.</p>\n\n<p>The goal was clear: a fast website, easy to update, built for local search. [Add the client’s details.]</p>",
+    "<p>Lo studio lavorava quasi solo con Instagram e passaparola. Funzionava, ma chi cercava “tatuatore Taranto” su Google trovava altri. Mancava un posto dove raccontare gli stili, il tatuatore e le modalità di prenotazione, e da cui Google potesse capire chi fosse lo studio e dove si trovasse.</p>\n\n<p>L’obiettivo era chiaro: un sito veloce, facile da aggiornare, costruito per la ricerca locale. [Completa con dettagli del cliente.]</p>" => "<p>The studio worked almost entirely through Instagram and word of mouth. It worked, but people searching Google for “tatuatore Taranto” (tattoo artist, Taranto) found others. There was no place to talk about the styles, the artist and how to book, and nothing from which Google could understand who the studio was and where it was.</p>\n\n<p>The goal was clear: a fast website, easy to update, built for local search. [Add the client’s details.]</p>",
     'Sito web e SEO locale — Sevenink Tattoo Studio, Taranto' => 'Website and local SEO — Sevenink Tattoo Studio, Taranto',
     'Design, Sviluppo, SEO locale' => 'Design, Development, Local SEO',
     '[anno]' => '[year]',
@@ -96,20 +96,18 @@ $frascella_en = array_merge($frascella_en, [
     'Dati strutturati per attività locale (JSON-LD)' => 'Structured data for a local business (JSON-LD)',
     'Scheda Google e Search Console configurate' => 'Google Business Profile and Search Console set up',
     'Core Web Vitals in verde su mobile' => 'Core Web Vitals in the green on mobile',
-    'Pagine per stile di tatuaggio e per artista' => 'Pages for each tattoo style and each artist',
+    'Pagine per stile di tatuaggio' => 'Pages for each tattoo style',
     'Piano SEO condiviso con il cliente' => 'An SEO plan shared with the client',
     '[+00%] | clic da Google, primi tre mesi' => '[+00%] | clicks from Google, first three months',
     '[00] | ricerche locali in prima pagina' => '[00] | local searches on the first page',
     '[0,0 s] | caricamento su mobile (LCP)' => '[0.0 s] | load time on mobile (LCP)',
     '[00] | richieste di contatto al mese' => '[00] | contact requests a month',
-    'seveninktattoo.it/artisti | [ Pagina artista, desktop ]' => 'seveninktattoo.it/artisti | [ Artist page, desktop ]',
     '[ Home su telefono ]' => '[ Home page on a phone ]',
-    'Pannello di gestione server — Prodotto mio' => 'Server management panel — my own product',
+    'Pannello di gestione server — Fondatore' => 'Server management panel — founder',
     'Prodotto, Backend, DevOps' => 'Product, Backend, DevOps',
     'Piattaforma per personal trainer — Cofondatore' => 'Platform for personal trainers — co-founder',
     'In sviluppo' => 'In development',
     'API, PostgreSQL + PostGIS, Flutter' => 'APIs, PostgreSQL + PostGIS, Flutter',
-    'skeda — app PT' => 'skeda — PT app',
     'Sito vetrina con video — Microblading e PMU, Massafra' => 'Showcase website with video — microblading and PMU, Massafra',
     'In lavorazione' => 'In progress',
     '[ Fotogramma del video ]' => '[ A frame from the video ]',
@@ -299,7 +297,7 @@ $copy_layout = static function (int $from, int $to, bool $rebuild) use ($en, $en
 // key => [title, slug, parent key, excerpt (the description), SEO title phrase]
 $frascella_en_pages = [
     'home' => ['Home', 'home', '', 'Custom websites and apps in Taranto, Puglia: I design and build fast websites and apps that are easy to find on Google and easy to update.', ''],
-    'lavori' => ['Work', 'work', '', 'Websites for local businesses, products of my own, apps in development: for each one, the problem to solve, the choices made and what changed afterwards.', 'Work — websites and apps I’ve built'],
+    'lavori' => ['Work', 'work', '', 'Websites for local businesses, software products, apps in development: for each one, the problem to solve, the choices made and what changed afterwards.', 'Work — websites and apps I’ve built'],
     'servizi' => ['Services', 'services', '', 'Custom websites, WordPress, web apps and backends: from a showcase website to a custom platform, with one person for design, code and going live.', 'Services — websites, WordPress, web apps and backends in Taranto'],
     'taranto' => ['Custom websites in Taranto', 'websites-taranto', 'servizi', 'Custom websites for businesses, professionals and practices in the province of Taranto, Puglia, from a local web developer: fast, easy to update and built to show up on Google.', 'Custom websites in Taranto, Puglia'],
     'blog' => ['Blog', 'blog', '', 'Practical guides on websites, WordPress, speed and local SEO. Written for the people who have to decide, not only for those who code.', 'Blog — websites, WordPress and local SEO'],
@@ -469,8 +467,8 @@ if ($main instanceof WP_Post && isset($p, $h2, $list, $quote, $table, $code, $ca
     kses_init();
     if ($article_id > 0) {
         update_post_meta($article_id, '_frascella_scrib', 'wasting budget');
-        // The same Chiaro group: its questions are translated below.
-        update_post_meta($article_id, '_frascella_faq', (string) get_post_meta($main->ID, '_frascella_faq', true));
+        // A demo article (50-blog.php, `demo`): its copy goes when the tests delete them.
+        update_post_meta($article_id, '_frascella_demo', '1');
         if (get_post_meta($article_id, '_frascella_seo_title', true) === '') {
             update_post_meta($article_id, '_frascella_seo_title', 'WordPress or a custom website? How to choose');
         }
@@ -496,11 +494,6 @@ if (function_exists('chiaro_groups') && function_exists('chiaro_insert_question'
             ['Do you also help with the copy and photos?', 'Yes. I can draft the copy starting from a chat between us and from what your customers search for; for the photos I’ll tell you how to take them or who to ask.'],
             ['Will the website be mine?', 'Yes: the domain, hosting and code are in your name. I hand over all the logins, even if one day you decide to work with someone else.'],
             ['Do you also do maintenance?', 'Yes, with an optional monthly plan: updates, backups, speed checks and small changes. If you don’t need it, you don’t pay for it.'],
-        ]],
-        'wordpress-o-sito-su-misura' => ['WordPress or a custom website', [
-            ['Is WordPress slow?', 'Not if the theme is well written and the plugins are few. What slows it down is almost always do-everything themes, too many plugins and unoptimised images.'],
-            ['Can I move from WordPress to a custom website later?', 'Yes. The content and the pages’ addresses can be migrated while keeping your Google rankings, with the right redirects.'],
-            ['Does a custom website always cost more?', 'At the start, often yes. Over time it depends: a static site has very low running costs, while a WordPress site needs regular updates.'],
         ]],
     ];
     global $wpdb;

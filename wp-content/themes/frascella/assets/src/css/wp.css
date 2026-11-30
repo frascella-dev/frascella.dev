@@ -17,6 +17,73 @@ body {
     padding-top: calc(var(--header-h) + var(--space-4) + var(--wp-admin--admin-bar--height, 0px));
 }
 
+/* The phone menu (the owner's review): the button is the icon alone, a round 44 px Ink
+ * button that never changes width («Menu» and «Chiudi» are for screen readers), and the
+ * sheet opens from its centre. The sheet has no services and more air between its links. */
+.fd-menu-btn {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+}
+.fd-menu {
+    --fd-menu-o: calc(100% - var(--fd-margin) - 22px) calc(var(--header-h) / 2);
+    gap: var(--space-7);
+}
+.fd-menu-nav a {
+    padding-block: var(--space-4);
+}
+.fd-menu-cta {
+    --fd-i: 5;
+}
+.fd-menu-foot {
+    --fd-i: 6;
+}
+/* A short phone (iPhone SE, 667 px) still fits the whole sheet without scrolling. */
+@media (max-height: 700px) {
+    .fd-menu {
+        gap: var(--space-6);
+    }
+    .fd-menu-nav a {
+        padding-block: var(--space-3);
+    }
+}
+
+/* The cursor grows by its size, not by scale(): the system scales a 12 px dot (×4.6 over a
+ * link), and the browser blows up the dot's bitmap, so the ring came out soft and blurred.
+ * The same sizes (12 → 55 px link, 29 px grab, 6 px text, 0 on press), drawn at each size,
+ * and rings of 1.5 px (the system's 0.35 px × 4.6 and 0.7 px × 2.4). */
+.fd-cursor-dot {
+    --fd-dot: 12px;
+    left: 0;
+    top: 0;
+    width: var(--fd-dot);
+    height: var(--fd-dot);
+    transform: translate(-50%, -50%);
+    transition:
+        width var(--dur-ui) var(--ease-out),
+        height var(--dur-ui) var(--ease-out),
+        background-color 300ms ease;
+}
+.fd-cursor[data-state] .fd-cursor-dot {
+    transform: translate(-50%, -50%);
+}
+.fd-cursor[data-state="link"] .fd-cursor-dot {
+    --fd-dot: 55px;
+    box-shadow: inset 0 0 0 1.5px var(--ultramarine);
+}
+.fd-cursor[data-state="press"] .fd-cursor-dot {
+    --fd-dot: 0px;
+}
+.fd-cursor[data-state="text"] .fd-cursor-dot {
+    --fd-dot: 6px;
+}
+.fd-cursor[data-state="grab"] .fd-cursor-dot {
+    --fd-dot: 29px;
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
 /* WordPress's own text for screen readers (pagination, «read more»). */
 .screen-reader-text {
     position: absolute;

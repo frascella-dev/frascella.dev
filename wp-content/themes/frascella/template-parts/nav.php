@@ -2,13 +2,15 @@
 /**
  * The header on every page (design: SiteHeader, components/Header): the EF mark alone
  * (no wordmark), the pill nav of four pages centred on the viewport, the availability
- * label and the one filled button; below 960 px an Ink «Menu» pill opens the Ultramarine
- * sheet. It also carries the custom cursor, so every page has it.
+ * label and the one filled button; below 960 px a round Ink button, the icon alone (its
+ * name is for screen readers: a word that changes would change its width), opens the
+ * Ultramarine sheet. It also carries the custom cursor, so every page has it.
  *
  * The links are the «Principale» menu (Appearance → Menus), one per language; the sheet
- * adds Home before them, numbered, the page being read underlined; then the «Servizi»
- * menu (the footer's), the one contact button (so Contatti is not a big link too), and
- * LinkedIn, GitHub and the language selector at its foot. The script (lib/header.ts) sets
+ * adds Home before them, numbered, the page being read underlined; then the one contact
+ * button (so Contatti is not a big link too), and LinkedIn, GitHub and the language
+ * selector at its foot. The services are not in it (the owner's choice: the sheet stays
+ * airy; Servizi leads to them). The script (lib/header.ts) sets
  * `data-scrolled`, opens and closes the sheet (keeping focus inside it and the page behind
  * inert), moves the cursor and the magnetic buttons.
  *
@@ -21,7 +23,6 @@
 defined('ABSPATH') || exit;
 
 $links = frascella_menu('primary');
-$services = frascella_menu('services');
 $who = frascella_who();
 $contact = frascella_contact_url();
 // The sheet's big links: Home, then the menu. Contatti is its button, under the services.
@@ -69,7 +70,7 @@ $selector = static function () use ($languages): string {
             <span class="fd-status"><i aria-hidden="true"></i><?= frascella_e(frascella_s('nav.status')) ?></span>
             <?= $selector() // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>
             <a class="fd-btn fd-magnet" href="<?= esc_url($contact) ?>"<?= frascella_is_current($contact) ? ' aria-current="page"' : '' ?>><span class="fd-roll"><span><?= frascella_e(frascella_s('nav.cta')) ?></span></span></a>
-            <button class="fd-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-open-label="<?= esc_attr(frascella_s('nav.open')) ?>" data-close-label="<?= esc_attr(frascella_s('nav.close')) ?>"><span><?= frascella_e(frascella_s('nav.open')) ?></span><i aria-hidden="true"></i></button>
+            <button class="fd-menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-open-label="<?= esc_attr(frascella_s('nav.open')) ?>" data-close-label="<?= esc_attr(frascella_s('nav.close')) ?>"><span class="fd-sr"><?= frascella_e(frascella_s('nav.open')) ?></span><i aria-hidden="true"></i></button>
         </div>
     </div>
 </header>
@@ -80,16 +81,6 @@ $selector = static function () use ($languages): string {
             <a href="<?= esc_url($link['url']) ?>"<?= $link['current'] ? ' aria-current="page"' : '' ?>><?= $link['current'] ? frascella_scrib(frascella_e($link['label'])) : frascella_e($link['label']) // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?><small><?= frascella_e(sprintf('%02d', $i + 1)) ?></small></a>
         <?php endforeach; ?>
     </nav>
-    <?php if ($services !== []) : ?>
-        <div class="fd-menu-svc">
-            <p class="fd-label" id="menu-servizi"><?= frascella_e(frascella_s('footer.services')) ?></p>
-            <ul aria-labelledby="menu-servizi">
-                <?php foreach ($services as $link) : ?>
-                    <li><a href="<?= esc_url($link['url']) ?>"<?= $link['current'] ? ' aria-current="page"' : '' ?>><?= frascella_e($link['label']) ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    <?php endif; ?>
     <a class="fd-btn fd-btn--light fd-btn--big fd-menu-cta" href="<?= esc_url($contact) ?>"<?= frascella_is_current($contact) ? ' aria-current="page"' : '' ?>><?= frascella_e(frascella_s('nav.sheetCta')) ?> <?= frascella_arrow('ne') // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup. ?></a>
     <div class="fd-menu-foot">
         <?php if ($who['linkedin'] !== '') : ?><a href="<?= esc_url($who['linkedin']) ?>" target="_blank" rel="noopener">LinkedIn ↗</a><?php endif; ?>

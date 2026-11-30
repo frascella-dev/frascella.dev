@@ -5,20 +5,21 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 
 ## State
 
-- Branch **`wordpress`**: frascella.dev rebuilt as a Bottega WordPress site (theme + plugin
+- Branch **`main`** (merged from `wordpress` on 2026-11-30): frascella.dev rebuilt as a Bottega WordPress site (theme + plugin
   `frascella`, Elementor + Pro, Polylang **it + en** with English under `/en/`, Agenda for the
   contact form, Chiaro for the FAQs). Design system **v5 «Mosso»**.
 - The full suite passed before this commit: `npm test` in the plugin, seven suites (widgets,
-  editor preview, languages, seo, contact, states, a11y).
-- **Not deployed.** `main` still holds the old Astro site, and GitHub Pages is already off.
-  Merge at launch.
+  editor preview, languages, seo, contact, states, a11y), run by `tests/e2e/run.mjs` around
+  the demo articles (the blog ships empty; see docs/guidelines/09-testing.md).
+- **Not deployed.** GitHub Pages is off; the old Astro site is in the history (last at
+  8544d25, tag v2.0.0 before it).
 
 ## Set up on the Mac
 
 1. Clone the repositories next to each other, because `docker-compose.yml` mounts
    `../wordpress/plugins/*`:
    ```
-   ~/Progetti/frascella.dev                (this repo, branch wordpress)
+   ~/Progetti/frascella.dev                (this repo, branch main)
    ~/Progetti/wordpress/plugins/agenda     (frascella-dev/agenda, main)
    ~/Progetti/wordpress/plugins/chiaro     (frascella-dev/chiaro, main)
    ~/Progetti/wordpress/plugins/postino    (frascella-dev/postino, main; only used in production)
@@ -74,24 +75,27 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 - **Motion.**
   - Highlight lines draw once on scroll-in, with no reverse.
   - The stack uses realistic physics: gravity 1600 and sparks on hits.
+- **Second review (2026-11-30).**
+  - No «Prodotto mio» / «prodotti miei»: CloudGround is «Fondatore» (as Skeda is
+    «Cofondatore»), the products are «prodotti software».
+  - The blog ships empty: the owner writes the articles. The design's article is only a test
+    fixture (`tools/site.php demo`).
+  - «Chi sono»: the years of writing code are counted from 2018 (`about.facts`).
+  - Skeda stays «In sviluppo»; its card leads to skeda.fit.
+  - Sevenink has pages per tattoo style (to come), and no pages per artist: the studio has one.
+  - Phone menu: the button is the icon alone; the sheet has no services and more air.
+  - Article tables stack on a phone, each value labelled with its column.
 
 ## Open — the owner decides
 
-1. **Copy to read:**
-   - the new service pages (backup and restore test, «API documentate», WordPress payment in two
-     instalments, the backend «HTTPS…» line);
+1. **Copy to read** (the owner has read the Italian pages: Home, Lavori, Servizi, Chi sono,
+   Contatti are approved):
    - the EN home title «Web developer in Taranto, Puglia»;
    - «Nice try» on the EN 403 and «Ho perso il filo» on the DB error page;
    - the «Info legali» / «Legal» eyebrow on the privacy page.
 2. **Privacy placeholders:** [provider di posta], [provider di hosting] and [durata dei log], in
    `tools/privacy.html` and `tools/privacy-en.html`.
-3. **Small points:**
-   - Skeda's URL (skeda.fit?) for its OG card;
-   - Skeda's status (kept «In sviluppo»);
-   - the Sevenink «pagine per artista» claim in the draft;
-   - whether the article comparison table should stack at 360 px;
-   - drawer scrolling on short phones.
-4. **GitHub:**
+3. **GitHub:**
    - upload `.github/assets/social-preview.png` (Settings → Social preview);
    - set the repo homepage URL at launch.
 
@@ -100,7 +104,8 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 - **Deploy to CloudGround** (`ssh cg-shell-3@vps-ada932be.vps.ovh.net`), following the
   `release-deploy` skill.
   1. Verify the server first: its SSH host key changed. The new key is ED25519
-     `SHA256:KWiVez5nE/rzyaX80JYMrdut5UcftEk5R7tqhnh4CKI`. Confirm it, then run
+     `SHA256:KWiVez5nE/rzyaX80JYMrdut5UcftEk5R7tqhnh4CKI`. The Mac's `known_hosts` already
+     holds it (do not run `ssh-keygen -R` there); on another machine, confirm it, then run
      `ssh-keygen -R vps-ada932be.vps.ovh.net`. Touch nothing else on CloudGround.
   2. Copy the drop-ins `wp-content/maintenance.php` and `wp-content/db-error.php` once by scp.
   3. Postino handles SMTP in production. No real email is ever sent from a development machine,

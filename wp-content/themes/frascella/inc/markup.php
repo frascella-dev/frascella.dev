@@ -462,3 +462,35 @@ function frascella_widget_head(array $args, string $tree = '', string $url = '')
         'id' => frascella_id($title),
     ]);
 }
+
+/**
+ * A table's rows with their column names: each body cell gets `data-label`, the text of
+ * its column's header cell, which the design's phone layout shows above the value (rows
+ * stacked, ds/bundle.css «phone-stacked tables»). A table without a header row is left
+ * as it is: it keeps scrolling sideways in its wrapper.
+ */
+function frascella_table_labels(string $inner): string
+{
+    if (!preg_match('#<thead\b.*?</thead>#s', $inner, $head) || !preg_match_all('#<th\b[^>]*>(.*?)</th>#s', $head[0], $th)) {
+        return $inner;
+    }
+    $columns = array_map(static fn (string $cell): string => trim(wp_strip_all_tags($cell)), $th[1]);
+
+    return (string) preg_replace_callback('#<tbody\b.*?</tbody>#s', static fn (array $body): string => (string) preg_replace_callback(
+        '#<tr\b.*?</tr>#s',
+        static function (array $row) use ($columns): string {
+            $i = 0;
+
+            return (string) preg_replace_callback(
+                '#<t([dh])\b(?![^>]*\bdata-label=)#',
+                static function (array $cell) use ($columns, &$i): string {
+                    $label = $columns[$i++] ?? '';
+
+                    return $label === '' ? $cell[0] : '<t' . $cell[1] . ' data-label="' . esc_attr($label) . '"';
+                },
+                $row[0],
+            );
+        },
+        $body[0],
+    ), $inner);
+}

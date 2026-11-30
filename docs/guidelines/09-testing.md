@@ -17,6 +17,16 @@ npm run test:languages   # Theme Builder per language (skipped without Elementor
 npm run test:a11y        # axe on every kind of page, desktop and phone, every language
 ```
 
+`npm test` and every `test:*` script run through `tests/e2e/run.mjs`. The site ships with an
+empty blog (the owner writes the articles), but the suites need an article, a category with
+one, a placeholder and the Home's three posts. So the runner:
+1. adds the design's article and its five placeholders (`tools/site.php demo`, each marked
+   `_frascella_demo`, the English copy too);
+2. runs the suites;
+3. deletes every demo post, also when a suite failed;
+4. checks the blog as it ships: the empty state, no blog section on the Home, no posts in
+   the sitemap.
+
 ## The harness (`_harness.mjs`)
 
 | Helper | What it does |

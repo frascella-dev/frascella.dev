@@ -243,8 +243,10 @@ function frascella_blog_heading(string $html, array $block): string
 
 /**
  * A table as the design's (`.fd-table` in `.fd-table-wrap`): the block's own classes and
- * colours dropped. The wrapper scrolls sideways on a phone, so it can take the focus and
- * says what it holds — a keyboard can scroll it too.
+ * colours dropped. Each body cell carries its column's name (`data-label`), so on a phone
+ * the rows stack and every value says what it is, as on the privacy page (a three-column
+ * comparison does not fit 360 px). The wrapper still scrolls sideways when a table has no
+ * header row, so it can take the focus and says what it holds — a keyboard can scroll it.
  */
 function frascella_blog_table(string $html): string
 {
@@ -257,7 +259,7 @@ function frascella_blog_table(string $html): string
         '<div class="fd-table-wrap" role="region" tabindex="0" aria-label="%s"><table class="fd-table">%s%s</table></div>',
         esc_attr($caption !== '' ? wp_strip_all_tags($caption) : frascella_s('blog.table')),
         $caption !== '' ? '<caption>' . $caption . '</caption>' : '',
-        $table[1],
+        frascella_table_labels($table[1]),
     );
 }
 

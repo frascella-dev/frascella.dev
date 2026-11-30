@@ -27,9 +27,15 @@ update_option('blogname', 'frascella.dev');
 update_option('blogdescription', 'Siti web e app su misura a Taranto');
 update_option('timezone_string', 'Europe/Rome');
 update_option('date_format', 'j F Y');
-update_option('permalink_structure', '/%postname%/');
-// The blog's articles under /blog/: «/blog/wordpress-o-sito-su-misura/» (design: Pages and SEO).
-update_option('category_base', 'blog/categoria');
+// Through WP_Rewrite, not update_option: it read both at boot, and the flush at the end of
+// tools/site.php writes the rules from what it holds. The category taxonomy took its base at
+// init too, so it is registered again (as `wp rewrite structure` does). Without this a first
+// run left the categories under /category/ and /blog/categoria/… answered 404.
+global $wp_rewrite;
+$wp_rewrite->set_permalink_structure('/%postname%/');
+// The blog's categories under /blog/: «/blog/categoria/wordpress/» (design: Pages and SEO).
+$wp_rewrite->set_category_base('blog/categoria');
+create_initial_taxonomies();
 update_option('posts_per_page', 9);
 // No comments anywhere: the design has none, and a form nobody answers is a spam funnel.
 update_option('default_comment_status', 'closed');
@@ -46,7 +52,7 @@ $lang = static function (int $id): void {
 
 $pages = [];
 $pages['home'] = frascella_seed_page('Home', 'home', 0, 'Siti web e app su misura a Taranto: progetto e sviluppo siti e applicazioni veloci, facili da trovare su Google e da aggiornare.');
-$pages['lavori'] = frascella_seed_page('Lavori', 'lavori', 0, 'Siti per attività locali, prodotti miei, app in sviluppo: per ognuno il problema da risolvere, le scelte fatte e cosa è cambiato dopo.');
+$pages['lavori'] = frascella_seed_page('Lavori', 'lavori', 0, 'Siti per attività locali, prodotti software, app in sviluppo: per ognuno il problema da risolvere, le scelte fatte e cosa è cambiato dopo.');
 $pages['servizi'] = frascella_seed_page('Servizi', 'servizi', 0, 'Siti web su misura, WordPress, web app e backend: dal sito vetrina alla piattaforma su misura, con un solo interlocutore per design, codice e messa online.');
 $pages['taranto'] = frascella_seed_page('Siti web su misura a Taranto', 'siti-web-taranto', $pages['servizi'], 'Siti web su misura per attività, professionisti e studi della provincia di Taranto: veloci, facili da aggiornare e costruiti per comparire su Google.');
 $pages['blog'] = frascella_seed_page('Blog', 'blog', 0, 'Guide pratiche su siti web, WordPress, velocità e SEO locale. Scritte per chi deve decidere, non solo per chi programma.');

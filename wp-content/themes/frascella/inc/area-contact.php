@@ -138,28 +138,7 @@ function frascella_text_tables(string $html, string $section): string
         static function (array $m) use ($section): string {
             $inner = $m[2];
             $caption = preg_match('#<caption[^>]*>(.*?)</caption>#s', $inner, $c) ? trim(wp_strip_all_tags($c[1])) : '';
-            $columns = preg_match('#<thead\b.*?</thead>#s', $inner, $head) && preg_match_all('#<th\b[^>]*>(.*?)</th>#s', $head[0], $th)
-                ? array_map(static fn (string $cell): string => trim(wp_strip_all_tags($cell)), $th[1])
-                : [];
-            if ($columns !== []) {
-                $inner = (string) preg_replace_callback('#<tbody\b.*?</tbody>#s', static fn (array $body): string => (string) preg_replace_callback(
-                    '#<tr\b.*?</tr>#s',
-                    static function (array $row) use ($columns): string {
-                        $i = 0;
-
-                        return (string) preg_replace_callback(
-                            '#<t([dh])\b(?![^>]*\bdata-label=)#',
-                            static function (array $cell) use ($columns, &$i): string {
-                                $label = $columns[$i++] ?? '';
-
-                                return $label === '' ? $cell[0] : '<t' . $cell[1] . ' data-label="' . esc_attr($label) . '"';
-                            },
-                            $row[0],
-                        );
-                    },
-                    $body[0],
-                ), $inner);
-            }
+            $inner = frascella_table_labels($inner);
 
             return sprintf(
                 '<div class="fd-table-wrap" role="region" tabindex="0" aria-label="%s"><table class="fd-table">%s</table></div>',

@@ -190,7 +190,7 @@ if (function_exists('chiaro_groups') && function_exists('chiaro_insert_question'
             ['Do you use Elementor?', 'Yes. I write the theme myself, just for you; with Elementor you change text, images and sections without touching the code, and whatever you add takes on the theme’s styles.'],
             ['What does the training cover?', 'Half an hour together, on your own website: how to change text and images, add a page or a post and, if you have a shop, manage products and orders. I also leave you a short written guide.'],
             ['What do I need to open an online shop?', 'From you: photos, descriptions and prices of the products, and your shipping rules. The rest, that is the catalogue, cart and payments with WooCommerce, we set up together.'],
-            ['WordPress or a custom website: which should I choose?', 'If you update the content often, WordPress; if it rarely changes and the experience matters most, a custom website. I wrote about it here: <a href="/en/wordpress-or-custom-website/">WordPress or a custom website? How to choose</a>.'],
+            ['WordPress or a custom website: which should I choose?', 'If you update the content often, WordPress; if it rarely changes and the experience matters most, a custom website.'],
             ['Who updates WordPress and the plugins after delivery?', 'You can do it yourself, or we can agree on an optional monthly plan: updates, backups, speed checks and small changes.'],
         ]],
         'web-app-puglia' => ['Web apps in Puglia', [
@@ -208,9 +208,14 @@ if (function_exists('chiaro_groups') && function_exists('chiaro_insert_question'
             ['Do you work outside Puglia too?', 'Yes. I’m based in Taranto, but this kind of work is almost all done remotely: I’m happy to work with companies and agencies all over Italy.'],
         ]],
     ];
-    // The Taranto page's first answer, written by 70-english.php with the placeholder the
-    // owner has since filled: written again once, while nobody has edited it in Chiaro.
+    // Answers an earlier run wrote and the seed has since changed (the Taranto page's first
+    // answer with the placeholder the owner filled; the WordPress page's link to the demo
+    // article the site no longer has): written again once, while nobody has edited them.
     $priced_en = [
+        'frascella:wordpress-taranto:5:en' => [
+            'If you update the content often, WordPress; if it rarely changes and the experience matters most, a custom website. I wrote about it here: WordPress or a custom website? How to choose.',
+            'If you update the content often, WordPress; if it rarely changes and the experience matters most, a custom website.',
+        ],
         'frascella:siti-web-taranto:1:en' => [
             'A custom showcase website starts from € [price]. The final cost depends on the pages, the content and the features: after a call you get an itemised quote, with no surprises.',
             'A custom 4–6 page website starts from €1,200 and goes up to €2,500; a landing page, a single page with a contact form, costs between €500 and €800. After a call you get an itemised quote, with no surprises.',
@@ -249,7 +254,7 @@ if (function_exists('chiaro_groups') && function_exists('chiaro_insert_question'
         $now = $id > 0 ? chiaro_get_question($id) : null;
         if ($now !== null && trim(html_entity_decode(wp_strip_all_tags((string) $now['answer']))) === $old) {
             chiaro_update_question($id, ['answer' => '<p>' . $new . '</p>']);
-            WP_CLI::log("✓ Chiaro: {$ref} has its price");
+            WP_CLI::log("✓ Chiaro: {$ref} written again");
         }
     }
 }

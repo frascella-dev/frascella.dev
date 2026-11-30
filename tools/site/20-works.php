@@ -90,7 +90,7 @@ $frascella_projects = [
         // The case study, written but not published yet (the owner: «la realizziamo in un
         // secondo momento»): kept here and not seeded, so the card leads to the live site.
         // To publish it, rename this key back to 'content'.
-        'case_draft' => "<p>Lo studio lavorava quasi solo con Instagram e passaparola. Funzionava, ma chi cercava “tatuatore Taranto” su Google trovava altri. Mancava un posto dove raccontare stili, artisti e modalità di prenotazione, e da cui Google potesse capire chi fosse lo studio e dove si trovasse.</p>\n\n<p>L’obiettivo era chiaro: un sito veloce, facile da aggiornare, costruito per la ricerca locale. [Completa con dettagli del cliente.]</p>",
+        'case_draft' => "<p>Lo studio lavorava quasi solo con Instagram e passaparola. Funzionava, ma chi cercava “tatuatore Taranto” su Google trovava altri. Mancava un posto dove raccontare gli stili, il tatuatore e le modalità di prenotazione, e da cui Google potesse capire chi fosse lo studio e dove si trovasse.</p>\n\n<p>L’obiettivo era chiaro: un sito veloce, facile da aggiornare, costruito per la ricerca locale. [Completa con dettagli del cliente.]</p>",
         'image' => ['sevenink-home.webp', 'La home di seveninktattoo.it'],
         'cover' => ['sevenink-cover.webp', 'La home di seveninktattoo.it'],
         'video' => ['sevenink-loop.webm', 'sevenink-loop.mp4'],
@@ -116,7 +116,7 @@ $frascella_projects = [
                 'Dati strutturati per attività locale (JSON-LD)',
                 'Scheda Google e Search Console configurate',
                 'Core Web Vitals in verde su mobile',
-                'Pagine per stile di tatuaggio e per artista',
+                'Pagine per stile di tatuaggio',
                 'Piano SEO condiviso con il cliente',
             ]),
             'results' => implode("\n", [
@@ -135,7 +135,7 @@ $frascella_projects = [
         'cover' => ['cloudground-cover.webp', 'La home di cloudground.it'],
         'video' => ['cloudground-loop.webm', 'cloudground-loop.mp4'],
         'meta' => [
-            'kind' => 'Pannello di gestione server — Prodotto mio',
+            'kind' => 'Pannello di gestione server — Fondatore',
             'status' => 'online',
             'url' => 'https://cloudground.it',
             'tags' => 'Prodotto, Backend, DevOps',
@@ -166,9 +166,11 @@ $frascella_projects = [
             'kind' => 'Piattaforma per personal trainer — Cofondatore',
             'status' => 'wip',
             'status_label' => 'In sviluppo',
+            'url' => 'https://skeda.fit',
             // A closed product: what it is for, not what it is made of.
             'tags' => 'Prodotto, Personal trainer, Allenamento',
-            'bar' => 'skeda — app PT',
+            // The bar shows the domain now that the site is online.
+            'bar' => '',
         ],
     ],
 ];
@@ -243,7 +245,7 @@ foreach ($frascella_projects as $slug => $project) {
 frascella_seed_layout((int) ($GLOBALS['frascella_seed_pages']['lavori'] ?? 0), [
     ['page-head', [
         'title' => 'Lavori <mark>scelti</mark>',
-        'lede' => 'Siti per attività locali, prodotti miei, app in sviluppo. Per ognuno: il problema da risolvere, le scelte fatte e cosa è cambiato dopo.',
+        'lede' => 'Siti per attività locali, prodotti software, app in sviluppo. Per ognuno: il problema da risolvere, le scelte fatte e cosa è cambiato dopo.',
     ]],
     ['works', ['layout' => 'grid']],
     ['statement', [
