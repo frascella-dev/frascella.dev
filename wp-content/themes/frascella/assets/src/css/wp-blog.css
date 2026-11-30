@@ -46,6 +46,8 @@
 
 /* What the block editor's blocks bring into the prose (inc/area-blog.php dresses the rest). */
 .fd-callout :where(p, ul, ol) + :where(p, ul, ol) { margin-top: 0.75em; }
+/* The design's 44px above the code make room for its label: a code block with no name has none. */
+.fd-prose pre:not(:has(> .fd-pre-label)) { padding-top: 24px; }
 .fd-prose figure img { height: auto; border-radius: var(--radius-md); }
 .fd-prose figcaption, .fd-table caption {
     margin-top: var(--space-2);
