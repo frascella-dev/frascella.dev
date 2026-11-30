@@ -9,6 +9,11 @@
  * The paths are copied from the design's artboards, never redrawn; only the mask id changes,
  * because two masks with one id on a page would draw every doodle with the first one's.
  *
+ * On a page, each path is written once: the sprite at the end of the page holds them
+ * (frascella_doodle_sprite()), and every doodle draws them with `<use>` — a heading of
+ * the Home has up to twenty, of 4–6 KB each. Where no page prints the sprite (a fragment
+ * Elementor's editor asks for, the standalone error pages), a doodle carries its own paths.
+ *
  * Words reach a page with two marks (frascella_doodle_marks()):
  *   <mark>word</mark>  → circled        <u>word</u>  → underlined        ■ → the square stop
  * so a heading typed in Elementor, or a sentence of the theme's tree, circles its own word.
@@ -90,8 +95,86 @@ function frascella_doodle(string $shape, string $when = '', bool $small = false)
         default => '',
     };
     $n++;
+    $inner = sprintf($inner, 'fdm' . $n);
+    if (frascella_doodle_shared()) {
+        $inner = frascella_doodle_uses($inner);
+    }
 
-    return '<svg class="' . $class . '" ' . $attrs . '>' . sprintf($inner, 'fdm' . $n) . '</svg>';
+    return '<svg class="' . $class . '" ' . $attrs . '>' . $inner . '</svg>';
+}
+
+/**
+ * Whether this doodle can point at the sprite: a public page WordPress is drawing, which
+ * ends with wp_footer. Not a fragment (Ajax, REST: the page it lands in may have none),
+ * not a page drawn without WordPress.
+ */
+function frascella_doodle_shared(): bool
+{
+    if (!function_exists('did_action') || !did_action('template_redirect') || is_admin() || wp_doing_ajax()) {
+        return false;
+    }
+
+    return !(defined('REST_REQUEST') && REST_REQUEST);
+}
+
+/** A path's id in the sprite: from its points, so two shapes drawing the same line share it. */
+function frascella_doodle_path_id(string $d): string
+{
+    return 'fd-p-' . substr(md5($d), 0, 8);
+}
+
+/**
+ * A shape's paths, swapped for `<use>` of the sprite's. The ink's width stays on the
+ * `<use>` (the same line is drawn thinner or heavier), its `pathLength` on the path, where
+ * the dash animation reads it; the classes stay on the `<use>`, and the stylesheet's
+ * stroke, fill and dash reach the path through it, as inherited properties.
+ */
+function frascella_doodle_uses(string $inner): string
+{
+    return (string) preg_replace_callback(
+        '#<path class="(fd-ink|fd-fill)"((?:\s+(?!d=)[a-z-]+="[^"]*")*)\s+d="([^"]+)"></path>#i',
+        static function (array $m): string {
+            $keep = trim((string) preg_replace('#\s*pathLength="[^"]*"#i', '', $m[2]));
+
+            return '<use href="#' . frascella_doodle_path_id($m[3]) . '" class="' . $m[1] . '"' . ($keep !== '' ? ' ' . $keep : '') . '></use>';
+        },
+        $inner,
+    );
+}
+
+/** Every doodle path, once, by id (the ink with its pathLength, which `<use>` cannot carry). */
+function frascella_doodle_paths(): array
+{
+    $paths = [];
+    foreach (frascella_doodle_shapes() as [, $inner]) {
+        preg_match_all('#<path class="(fd-ink|fd-fill)"[^>]*?\sd="([^"]+)"#i', $inner, $found, PREG_SET_ORDER);
+        foreach ($found as [, $class, $d]) {
+            $paths[frascella_doodle_path_id($d)] = ($class === 'fd-ink' ? 'pathLength="1" ' : '') . 'd="' . $d . '"';
+        }
+    }
+
+    return $paths;
+}
+
+/**
+ * The sprite: every shape's paths, never drawn, at the end of every public page. All of
+ * them, not only the ones this request drew: Elementor keeps a widget's markup between
+ * requests, and a kept heading draws its doodles without calling frascella_doodle().
+ */
+function frascella_doodle_sprite(): string
+{
+    $defs = '';
+    foreach (frascella_doodle_paths() as $id => $attrs) {
+        $defs .= '<path id="' . $id . '" ' . $attrs . '></path>';
+    }
+
+    return '<svg class="fd-doodle-defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><defs>' . $defs . '</defs></svg>';
+}
+
+if (function_exists('add_action')) {
+    add_action('wp_footer', static function (): void {
+        echo frascella_doodle_sprite(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
+    }, 1);
 }
 
 /** A word with its doodle: `<span class="fd-scrib">word<svg…/></span>`. */

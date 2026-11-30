@@ -25,6 +25,9 @@ controls answer "which content"; the look is the stylesheet's.
   full width, no padding, no gap), at the weight of one class (`:where(.elementor) .e-con`).
   - A container with no theme class is invisible.
   - A container with a class is exactly what the class says.
+  - It is printed in the page, not linked, and Elementor's «CSS print method» is always
+    «internal» (`inc/elementor.php`): small stylesheets are not worth a request each
+    before the first paint.
 - **A native Heading inherits** its font, size, colour and spacing from its wrapper, so
   `display` on the widget is enough. Without that rule the `<h2>` inside is the browser's
   default size.

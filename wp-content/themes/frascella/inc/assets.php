@@ -199,6 +199,12 @@ add_action('wp_head', static function (): void {
     foreach (frascella_entry_preloads(frascella_entry()) as $file) {
         printf('<link rel="modulepreload" href="%s" />' . "\n", esc_url(frascella_dist_url($file)));
     }
+    // The headings' and the text's font, asked for with the stylesheets instead of after
+    // them: the first heading on every page is the largest thing drawn, and waits for it.
+    $font = frascella_manifest()['assets/src/fonts/Archivo-Variable.woff2']['file'] ?? '';
+    if (is_string($font) && $font !== '') {
+        printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin />' . "\n", esc_url(frascella_dist_url($font)));
+    }
 }, 6);
 
 /** A built theme is a built theme: say so where somebody can act on it. */

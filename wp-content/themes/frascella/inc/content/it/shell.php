@@ -16,6 +16,8 @@ return [
         // What every inner page's title ends with.
         'brand' => 'frascella.dev',
         'categoryTitle' => 'articoli sul blog',
+        // A category with no description of its own (Articoli → Categorie): %s is its name.
+        'categoryDescription' => 'Gli articoli su %s del blog di frascella.dev: guide pratiche scritte per chi deve decidere, non solo per chi programma.',
         'page' => 'pagina %d',
         // The country the business serves, in the structured data (inc/schema.php).
         'country' => 'Italia',

@@ -110,6 +110,24 @@ add_filter('elementor/image_size/get_attachment_image_html', static function (st
  * gallery) says its alt text in the page's language too. Only the library's own alt is
  * replaced: an alt the caller chose, an empty one for a decorative image above all, stays.
  */
+/*
+ * A picture in an article's or a page's text (a block, `wp-image-<id>`) carries the alt it
+ * was written with: the media library's, Italian, also in an English text copied from the
+ * Italian one. When it is the library's own, the page's language replaces it, as above.
+ */
+add_filter('wp_content_img_tag', static function (string $image, string $context = '', int $id = 0): string {
+    if ($id <= 0 || !function_exists('pll_current_language') || (string) pll_current_language('slug') === frascella_media_main_language()) {
+        return $image;
+    }
+    $default = trim(wp_strip_all_tags((string) get_post_meta($id, '_wp_attachment_image_alt', true)));
+    $own = frascella_attachment_alt($id);
+    if ($default === '' || $own === $default || !preg_match('/\salt=(["\'])(.*?)\1/s', $image, $m) || html_entity_decode($m[2], ENT_QUOTES) !== $default) {
+        return $image;
+    }
+
+    return str_replace($m[0], ' alt="' . esc_attr($own) . '"', $image);
+}, 10, 3);
+
 add_filter('wp_get_attachment_image_attributes', static function (array $attr, WP_Post $attachment): array {
     $default = trim(wp_strip_all_tags((string) get_post_meta($attachment->ID, '_wp_attachment_image_alt', true)));
     if (isset($attr['alt']) && $attr['alt'] !== '' && $attr['alt'] === $default) {

@@ -56,6 +56,17 @@ Every word the theme says lives in `inc/content/{lang}.php`. See
 - `motion` unless the reader asked for reduced motion;
 - `editing` instead, in Elementor's preview.
 
+**What else holds the first paint is kept to the minimum**, and each line says why:
+- three stylesheets: Elementor's frontend, the theme's bundle, Elementor's base for desktop;
+- Polylang's switcher styles are dequeued (`inc/cleanup.php`): the header draws its own;
+- jQuery waits at the end of the page (`inc/cleanup.php`); WordPress brings it back to the
+  head by itself if a head script ever depends on it;
+- the text's font is preloaded (`inc/assets.php`), found in Vite's manifest.
+
+**The doodles' paths are written once per page**, in a sprite printed at `wp_footer`
+(`inc/doodles.php`); each doodle draws them with `<use>`. A fragment (Ajax, REST) and a
+standalone page carry their own paths, since no sprite reaches them.
+
 ## Motion
 
 - **Held back only under `html.motion`.** With no JS, or with reduced motion, nothing is ever hidden.

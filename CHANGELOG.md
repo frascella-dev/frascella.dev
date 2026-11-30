@@ -3,6 +3,32 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.3.0] — 2026-12-01
+
+- **A lighter `<head>`.** Before the first paint a page now waits for three stylesheets
+  instead of eight, and for no script:
+  - Polylang's two switcher stylesheets are gone: the header draws its own switcher;
+  - Elementor's per-page stylesheets (the kit's, each page's) and the plugin's corrections
+    to Elementor (`assets/elementor.css`, under 4 KB) are printed in the page. Elementor's
+    «CSS print method» is now always «internal», decided by the plugin;
+  - jQuery and jQuery Migrate load at the end of the page, with Elementor's scripts, the
+    only ones that use them;
+  - the text's font (Archivo) is preloaded with the stylesheets instead of found after them.
+- **The doodles' paths written once.** Each marker circle and underline drew its own 4–6 KB
+  of path; the paths are now in one sprite at the end of the page and every doodle draws
+  them with `<use>`. The Home goes from about 126 KB of inline SVG to 56 KB (24 KB of it the
+  sprite). Where no page prints the sprite (a fragment Elementor's editor asks for, the
+  standalone error pages) a doodle still carries its own paths.
+- **Categories describe themselves.** A category with no description of its own says, in its
+  language, «Gli articoli su <category> del blog di frascella.dev…» instead of repeating the
+  Home's.
+- **English pages show English alt text.** A picture in an article's text whose alt is the
+  Italian one (as the translation copies it) is shown with its English alt on the English
+  page, when the picture has one.
+- **«Realizzazione siti web».** The main service page (/servizi/siti-web-taranto/) is titled
+  «Realizzazione siti web a Taranto» in search results, its description and first sentence
+  say it, and its `Service` is «Realizzazione di siti web su misura» (tools/site/).
+
 ## [3.2.0] — 2026-11-30
 
 - **Pictures in WebP.** Every size WordPress makes from a PNG or JPEG upload is WebP at

@@ -32,7 +32,8 @@ add_filter('concierge_instructions', static function (string $text): string {
         '',
         'Articles (post type "post") and pages:',
         '- Search results show "<_frascella_seo_title> | frascella.dev", cut at about 60 characters: give every article a _frascella_seo_title of at most 44 characters, the words people search for first (without it the full title is used, and a long one is cut). _frascella_description: 120 to 160 characters.',
-        '- An article\'s featured image is its cover and the picture it shares with (LinkedIn, WhatsApp): a landscape picture at least 1200 wide, with its alt text. Pictures in the text load after it.',
+        '- An article\'s featured image is its cover and the picture it shares with (LinkedIn, WhatsApp): a landscape picture at least 1200 wide. Pictures in the text load after it.',
+        '- Every picture needs its alt text in every language: media_alt_languages writes them all (media_update only the Italian). The English page of an article shows the English alt of the same picture.',
     ];
 
     return $text . "\n" . implode("\n", $lines);

@@ -46,13 +46,26 @@ add_action('elementor/page_templates/header-footer/after_content', static functi
 /**
  * The rules that take Elementor's layout back off (assets/elementor.css). They state a fact
  * about Elementor, not about the design, so they live here and not in the theme. Loaded
- * after Elementor's own and before the theme's, which depends on this handle.
+ * after Elementor's own and before the theme's, which depends on this handle. Printed in
+ * the page (under 4 KB): a file of its own would be one more request before the first paint.
  */
 add_action('wp_enqueue_scripts', static function (): void {
-    if (did_action('elementor/loaded')) {
-        wp_enqueue_style('frascella-elementor', FRASCELLA_URL . 'assets/elementor.css', ['elementor-frontend'], FRASCELLA_VERSION);
+    if (!did_action('elementor/loaded')) {
+        return;
     }
+    $css = (string) file_get_contents(FRASCELLA_DIR . 'assets/elementor.css');
+    wp_register_style('frascella-elementor', false, ['elementor-frontend'], FRASCELLA_VERSION);
+    wp_add_inline_style('frascella-elementor', trim((string) preg_replace('#/\*.*?\*/#s', '', $css)));
+    wp_enqueue_style('frascella-elementor');
 }, 5);
+
+/*
+ * Elementor's per-page stylesheets (the kit's, each page's and template's: a few KB each)
+ * printed in the page rather than linked: on this site they are small, and every link is a
+ * request that holds the first paint. Elementor's own setting, decided here so a fresh
+ * install and production agree.
+ */
+add_filter('pre_option_elementor_css_print_method', static fn (): string => 'internal');
 
 add_action('elementor/editor/after_enqueue_styles', static function (): void {
     wp_enqueue_style('frascella-elementor-editor', FRASCELLA_URL . 'assets/elementor.css', [], FRASCELLA_VERSION);

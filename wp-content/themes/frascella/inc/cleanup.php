@@ -41,6 +41,25 @@ add_action('wp_enqueue_scripts', static function (): void {
     wp_dequeue_style('wp-block-library-theme');
     wp_dequeue_style('global-styles');
     wp_dequeue_style('classic-theme-styles');
+    // Polylang's switcher styles: the header draws its own switcher from pll_the_languages
+    // (raw), so these are two render-blocking requests for markup no page prints.
+    wp_dequeue_style('pll-language-switcher');
+    wp_dequeue_style('pll-navigation-language-switcher');
+}, 100);
+
+/*
+ * jQuery at the end of the page, with the scripts that use it (Elementor's, all printed
+ * there). In the head it blocks the first paint for nothing above the fold. WordPress puts
+ * it back in the head by itself if a head script ever depends on it. Not in Elementor's
+ * editor preview, which loads its own way.
+ */
+add_action('wp_enqueue_scripts', static function (): void {
+    if (is_admin() || is_customize_preview() || isset($_GET['elementor-preview'])) { // phpcs:ignore WordPress.Security.NonceVerification
+        return;
+    }
+    foreach (['jquery', 'jquery-core', 'jquery-migrate'] as $handle) {
+        wp_scripts()->add_data($handle, 'group', 1);
+    }
 }, 100);
 
 /*

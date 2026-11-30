@@ -129,7 +129,7 @@ if (!empty($pages['taranto'])) {
     frascella_seed_layout($taranto, [
         ['page-head', [
             'title' => 'Siti web su misura a <mark>Taranto</mark>',
-            'lede' => 'Disegno e sviluppo siti per attività, professionisti e studi della provincia di Taranto: veloci, facili da aggiornare e costruiti per comparire su Google quando qualcuno cerca proprio te.',
+            'lede' => 'Mi occupo della realizzazione di siti web su misura per attività, professionisti e studi della provincia di Taranto: veloci, facili da aggiornare e costruiti per comparire su Google quando qualcuno cerca proprio te.',
             'primary' => 'Chiedi un preventivo',
             'secondary' => 'Guarda i lavori',
             'secondary_url' => ['url' => frascella_page_url('lavori')],
@@ -140,7 +140,9 @@ if (!empty($pages['taranto'])) {
         ['steps', ['h_num' => '04', 'h_title' => 'Dalla chiamata al sito online']],
         ['faq', ['group' => 'siti-web-taranto', 'h_num' => '05']],
     ], $rebuild);
-    $frascella_landing_meta($taranto, ['_frascella_service' => 'Sviluppo di siti web su misura', '_frascella_area' => 'Taranto']);
+    // «Realizzazione siti web» is how people search for this service: the title, the
+    // description and the lede say it (the design's H1 stays).
+    $frascella_landing_meta($taranto, ['_frascella_service' => 'Realizzazione di siti web su misura', '_frascella_area' => 'Taranto']);
 }
 
 /* The other services' landing pages, on the same sections as Taranto's. */

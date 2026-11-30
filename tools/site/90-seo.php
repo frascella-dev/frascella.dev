@@ -13,10 +13,10 @@
 defined('ABSPATH') || exit;
 
 $seo = [
-    // path => [title phrase, service, area]
+    // path => [title phrase, service, area, description]
     'lavori' => ['Lavori — siti web e app realizzati'],
     'servizi' => ['Servizi — siti web, WordPress, web app e backend a Taranto'],
-    'servizi/siti-web-taranto' => ['Siti web su misura a Taranto', 'Sviluppo di siti web', 'Taranto'],
+    'servizi/siti-web-taranto' => ['Realizzazione siti web a Taranto', 'Realizzazione di siti web su misura', 'Taranto', 'Realizzazione di siti web su misura per attività, professionisti e studi della provincia di Taranto: veloci, facili da aggiornare e pensati per Google.'],
     'blog' => ['Blog — siti web, WordPress e SEO locale'],
     'chi-sono' => ['Chi sono — Emanuele Frascella, software engineer a Taranto'],
     'contatti' => ['Contatti — richiedi un preventivo'],
@@ -27,7 +27,7 @@ foreach ($seo as $path => $fields) {
     if (!$page instanceof WP_Post) {
         continue;
     }
-    foreach (['_frascella_seo_title', '_frascella_service', '_frascella_area'] as $i => $key) {
+    foreach (['_frascella_seo_title', '_frascella_service', '_frascella_area', '_frascella_description'] as $i => $key) {
         if (isset($fields[$i]) && get_post_meta($page->ID, $key, true) === '') {
             update_post_meta($page->ID, $key, $fields[$i]);
         }

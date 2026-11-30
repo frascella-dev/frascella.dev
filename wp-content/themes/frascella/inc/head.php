@@ -115,9 +115,9 @@ function frascella_description(): string
     }
     if (is_category()) {
         $text = trim(wp_strip_all_tags((string) category_description()));
-        if ($text !== '') {
-            return $text;
-        }
+
+        // Its own description, else a sentence of its own: never the home's.
+        return $text !== '' ? $text : sprintf(frascella_s('meta.categoryDescription', '%s'), single_cat_title('', false));
     }
     if (is_singular() && !is_front_page()) {
         $excerpt = trim(wp_strip_all_tags((string) get_the_excerpt()));

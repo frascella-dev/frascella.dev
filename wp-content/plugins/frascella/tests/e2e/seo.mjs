@@ -17,7 +17,7 @@ const pages = [
 	[ '/', null, [ 'ProfessionalService', 'Person', 'WebSite' ] ],
 	[ '/lavori/', 'Lavori', [ 'CollectionPage', 'BreadcrumbList' ] ],
 	[ '/servizi/', 'Servizi', [ 'BreadcrumbList' ] ],
-	[ '/servizi/siti-web-taranto/', 'Siti web su misura a Taranto', [ 'Service', 'BreadcrumbList' ] ],
+	[ '/servizi/siti-web-taranto/', 'Realizzazione siti web a Taranto', [ 'Service', 'BreadcrumbList' ] ],
 	[ '/servizi/wordpress-taranto/', 'Siti WordPress ed e-commerce a Taranto', [ 'Service', 'BreadcrumbList' ] ],
 	[ '/servizi/web-app-puglia/', 'Web app e gestionali su misura in Puglia', [ 'Service', 'BreadcrumbList' ] ],
 	[ '/servizi/backend-cloud-puglia/', 'Backend, API e cloud in Puglia', [ 'Service', 'BreadcrumbList' ] ],
@@ -211,5 +211,51 @@ try {
 		$b['seo'] === '' ? delete_post_meta(${ pictures.post }, '_frascella_seo_title') : update_post_meta(${ pictures.post }, '_frascella_seo_title', wp_slash($b['seo']));
 		$b['thumb'] > 0 ? set_post_thumbnail(${ pictures.post }, $b['thumb']) : delete_post_thumbnail(${ pictures.post });
 		wp_delete_attachment(${ pictures.cover }, true); wp_delete_attachment(${ pictures.inner }, true);` );
+}
+
+// A category with no description of its own says what it holds, in its language.
+const categories = JSON.parse( php( `$out = [];
+	foreach (['it', 'en'] as $lang) {
+		foreach (get_terms(['taxonomy' => 'category', 'lang' => $lang, 'hide_empty' => true]) as $t) {
+			if (trim($t->description) === '') { $out[] = [$lang, wp_make_link_relative(get_term_link($t)), $t->name]; break; }
+		}
+	}
+	echo json_encode($out);` ) );
+for ( const [ lang, url, name ] of categories ) {
+	const description = ( ( await text( url ) ).match( /<meta name="description" content="([^"]*)"/ ) || [] )[ 1 ] || '';
+	check( `${ url }: a description of its own, in its language`, description.startsWith( lang === 'en' ? 'Articles on ' : 'Gli articoli su ' ) && description.includes( name ), description );
+}
+
+// The English page of an article shows the English alt of a picture the Italian text described.
+const alt = JSON.parse( php( `require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
+	$it = 0; foreach (get_posts(['post_type' => 'post', 'name' => 'wordpress-o-sito-su-misura', 'lang' => '', 'numberposts' => -1]) as $one) { if (pll_get_post_language($one->ID) === 'it') { $it = $one->ID; } }
+	$en = (int) pll_get_post($it, 'en');
+	$im = imagecreatetruecolor(800, 450); $tmp = wp_tempnam('e2e-alt.png'); imagepng($im, $tmp);
+	$id = (int) media_handle_sideload(['name' => 'e2e-alt.png', 'tmp_name' => $tmp], 0, 'e2e');
+	frascella_set_attachment_alt($id, 'it', 'Quadrato nero di prova'); frascella_set_attachment_alt($id, 'en', 'Black test square');
+	$before = get_post_field('post_content', $en);
+	$src = wp_get_attachment_image_url($id, 'large');
+	wp_update_post(['ID' => $en, 'post_content' => wp_slash("<!-- wp:image {\\"id\\":$id} -->\\n<figure class=\\"wp-block-image\\"><img src=\\"$src\\" alt=\\"Quadrato nero di prova\\" class=\\"wp-image-$id\\"/></figure>\\n<!-- /wp:image -->\\n\\n" . $before)]);
+	echo json_encode(['en' => $en, 'id' => $id, 'before' => $before, 'url' => wp_make_link_relative(get_permalink($en))]);` ) );
+try {
+	const img = ( ( await text( alt.url ) ).match( new RegExp( `<img[^>]*wp-image-${ alt.id }[^>]*>` ) ) || [ '' ] )[ 0 ];
+	check( 'an English article shows the English alt of its picture', img.includes( 'alt="Black test square"' ), img.slice( 0, 200 ) );
+} finally {
+	php( `wp_update_post(['ID' => ${ alt.en }, 'post_content' => wp_slash(${ phpValue( alt.before ) })]); wp_delete_attachment(${ alt.id }, true);` );
+}
+
+// What holds the first paint: Elementor's and Polylang's small stylesheets are not links of
+// their own, jQuery waits at the end, the text's font is asked for at once, and the
+// doodles' paths are written once, in a sprite every doodle finds.
+for ( const url of [ '/', '/en/', '/blog/' ] ) {
+	const html = await text( url );
+	const head = html.slice( 0, html.indexOf( '</head>' ) );
+	check( `${ url }: no Polylang stylesheet`, ! /id='pll-[a-z-]+-css'/.test( head ) );
+	check( `${ url }: jQuery not in the head`, ! /jquery(\.min)?\.js/.test( head ) );
+	check( `${ url }: Elementor's small stylesheets in the page`, ! /id='(frascella-elementor|elementor-post-\d+)-css'/.test( head ) && head.includes( 'id="frascella-elementor-inline-css"' ) );
+	check( `${ url }: the text's font preloaded`, /<link rel="preload" href="[^"]*\/Archivo-Variable-[^"]*\.woff2" as="font" type="font\/woff2" crossorigin \/>/.test( head ) );
+	const ids = new Set( [ ...html.matchAll( /<path id="(fd-p-[0-9a-f]{8})"/g ) ].map( ( m ) => m[ 1 ] ) );
+	const uses = [ ...html.matchAll( /<use href="#(fd-p-[0-9a-f]{8})"/g ) ].map( ( m ) => m[ 1 ] );
+	check( `${ url }: one doodle sprite, every doodle finds its paths`, ( html.match( /class="fd-doodle-defs"/g ) || [] ).length === 1 && uses.length > 0 && uses.every( ( id ) => ids.has( id ) ), `${ uses.length } uses, ${ ids.size } paths` );
 }
 finish();

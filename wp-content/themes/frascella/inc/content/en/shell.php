@@ -14,6 +14,7 @@ return [
         'description' => fn (array $who): string => "{$who['name']}, software engineer in Taranto. Fast, custom websites and apps, easy to find on Google and easy to update, in Puglia and remotely.",
         'brand' => 'frascella.dev',
         'categoryTitle' => 'blog articles',
+        'categoryDescription' => 'Articles on %s from the frascella.dev blog: practical guides written for the people who have to decide, not only for those who code.',
         'page' => 'page %d',
         'country' => 'Italy',
     ],

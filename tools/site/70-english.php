@@ -75,7 +75,7 @@ $frascella_en = array_merge($frascella_en, [
     'Dal sito vetrina alla piattaforma su misura, con un solo interlocutore per design, codice e messa online.' => 'From a showcase website to a custom platform, with one person for design, code and going live.',
     'Quattro passaggi, sempre gli stessi. Sai in ogni momento cosa sto facendo e cosa serve da te.' => 'Four steps, always the same. At any moment you know what I’m doing and what I need from you.',
     'Siti web su misura a <mark>Taranto</mark>' => 'Custom websites in <mark>Taranto</mark>',
-    'Disegno e sviluppo siti per attività, professionisti e studi della provincia di Taranto: veloci, facili da aggiornare e costruiti per comparire su Google quando qualcuno cerca proprio te.' => 'I’m a web developer based in Taranto, Puglia. I design and build websites for businesses, professionals and practices across the province: fast, easy to update and built to show up on Google when someone is looking for exactly you.',
+    'Mi occupo della realizzazione di siti web su misura per attività, professionisti e studi della provincia di Taranto: veloci, facili da aggiornare e costruiti per comparire su Google quando qualcuno cerca proprio te.' => 'I’m a web developer based in Taranto, Puglia. I design and build websites for businesses, professionals and practices across the province: fast, easy to update and built to show up on Google when someone is looking for exactly you.',
     'Dalla chiamata al sito online' => 'From the first call to the live website',
 
     // Contatti → Contact (60-contact.php)
