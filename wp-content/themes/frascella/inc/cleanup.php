@@ -53,3 +53,16 @@ add_action('template_redirect', static function (): void {
         exit;
     }
 });
+
+/*
+ * Tag and date archives: the blog is sorted by category (its chips), and nothing on the site
+ * links to a tag or a month. Left alone they are pages WordPress makes up — no heading, the
+ * home's description, in the index. Sent to the blog in their language, permanently; a tag
+ * stays a word an article carries. Their feeds are left as they are.
+ */
+add_action('template_redirect', static function (): void {
+    if ((is_tag() || is_date()) && !is_feed()) {
+        wp_safe_redirect(function_exists('frascella_blog_url') ? frascella_blog_url() : home_url('/'), 301);
+        exit;
+    }
+});

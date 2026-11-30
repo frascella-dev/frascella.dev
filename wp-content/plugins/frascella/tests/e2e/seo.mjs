@@ -143,4 +143,28 @@ check( caseSlug ? 'the sitemap lists the case studies' : 'no projects in the sit
 check( 'the sitemap leaves authors out', ! sitemap.includes( 'wp-sitemap-users' ) );
 const posts = await text( '/wp-sitemap-posts-post-1.xml' );
 check( 'placeholder articles are not in the sitemap', ! /perche-il-sito-e-lento|seo-locale-taranto|core-web-vitals|docker-piccoli-progetti|quanto-costa-un-sito-web/.test( posts ), posts );
+
+// Tag and date archives are no pages of this site: each leads to the blog in its language.
+const archives = JSON.parse( php( `$out = [];
+	foreach (['it', 'en'] as $lang) {
+		$p = get_posts(['post_type' => 'post', 'post_status' => 'publish', 'lang' => $lang, 'numberposts' => 1, 'suppress_filters' => false]);
+		if (!$p) { continue; }
+		$t = wp_insert_term('e2e-tag-' . $lang, 'post_tag');
+		$tag = is_wp_error($t) ? (int) (get_term_by('slug', 'e2e-tag-' . $lang, 'post_tag')->term_id ?? 0) : (int) $t['term_id'];
+		if (function_exists('pll_set_term_language')) { pll_set_term_language($tag, $lang); }
+		wp_set_post_tags($p[0]->ID, [$tag], true);
+		$out[$lang] = ['tag' => wp_make_link_relative(get_tag_link($tag)), 'month' => wp_make_link_relative(get_month_link((int) get_the_date('Y', $p[0]), (int) get_the_date('n', $p[0]))), 'blog' => wp_make_link_relative(get_permalink(function_exists('pll_get_post') ? (int) pll_get_post((int) get_option('page_for_posts'), $lang) : (int) get_option('page_for_posts')))];
+	}
+	echo json_encode($out);` ) );
+try {
+	for ( const [ lang, a ] of Object.entries( archives ) ) {
+		for ( const url of [ a.tag, lang === 'it' ? a.month : '' ].filter( Boolean ) ) {
+			const res = await fetch( BASE + url, { redirect: 'manual' } );
+			const to = new URL( res.headers.get( 'location' ) || '/', BASE ).pathname;
+			check( `${ url } leads to the blog for good`, res.status === 301 && to === a.blog, `${ res.status } → ${ to }` );
+		}
+	}
+} finally {
+	php( "foreach (['it', 'en'] as $lang) { $t = get_term_by('slug', 'e2e-tag-' . $lang, 'post_tag'); if ($t) { wp_delete_term($t->term_id, 'post_tag'); } }" );
+}
 finish();

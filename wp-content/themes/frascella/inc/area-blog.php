@@ -127,11 +127,24 @@ function frascella_posts(int $count, array $query = []): array
         'post_type' => 'post',
         'post_status' => 'publish',
         'posts_per_page' => max(1, $count),
+        // Two articles out in the same second (a translation, a batch) keep one order.
+        'orderby' => ['date' => 'DESC', 'ID' => 'DESC'],
         'ignore_sticky_posts' => true,
         'no_found_rows' => true,
         'post__not_in' => is_singular('post') ? [(int) get_queried_object_id()] : [],
     ]));
 }
+
+/*
+ * The posts page and a category in one order, newest first, the later id first among
+ * articles out in the same second: without it MySQL may order such twins differently on
+ * each request, and an article can show on two pages of the list or on none.
+ */
+add_action('pre_get_posts', static function (WP_Query $query): void {
+    if (!is_admin() && $query->is_main_query() && ($query->is_home() || $query->is_category()) && !$query->get('orderby')) {
+        $query->set('orderby', ['date' => 'DESC', 'ID' => 'DESC']);
+    }
+});
 
 /**
  * Two articles to read next: the same category first, then the newest, so an article alone

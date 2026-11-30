@@ -3,6 +3,18 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.1.1] — 2026-11-30
+
+- **No more made-up pages for a tag or a month.** /tag/<word>/ and /2026/11/ answered with a
+  plain list WordPress makes up: no heading, the home's description, open to the index. The
+  blog is sorted by category and nothing links to a tag or a month, so they now lead to the
+  blog in their language for good (301), as author archives already did. A tag stays a word
+  an article carries.
+- **Articles out in the same second keep one order.** An article and its translation, or a
+  batch, published together swapped places from one request to the next (on the Home's
+  latest three too), and could show on two pages of the blog or on none: the newer id now
+  comes first among them.
+
 ## [3.1.0] — 2026-11-30
 
 - **A panel of its own: frascella.dev → Lavori and Dati.** In the admin menu, with the same
