@@ -6,7 +6,7 @@
 //   500          two cogs jammed by the marker, puffing
 //   maintenance  «Torno subito»: a sign on a nail with a clock, a coffee beside it
 // Ink lines, Bone fills, Ultramarine for the one thing that tells the story.
-import { Scene, rrect, rrFill, R, rng, rot, lap } from './lib.mjs';
+import { Scene, rrect, rrFill, R, rng, rot, lap, loop } from './lib.mjs';
 
 const ring = (cx, cy, rx, ry = rx, n = 48, a0 = 0) =>
   Array.from({ length: n }, (_, i) => { const a = a0 + (i / n) * Math.PI * 2; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
@@ -106,18 +106,33 @@ export function forbidden(K = 0.7, { hand = true } = {}) {
     return s.svg('0 0 520 400', 'frascella.dev · a page with a password: a closed door behind a velvet rope. Generated, marker with pressure.');
   }
 
-  // the hand: a sweater sleeve, a fist, one finger up — it wags (.fd-ill-wag)
+  // the hand: one finger up, it wags (.fd-ill-wag). A right hand, palm to us: the index
+  // tapers to a round tip with two joint creases; middle, ring and little finger curl into
+  // the fist, three knuckles that bulge on its right; the thumb folds across them, its nail
+  // showing; the wrist goes into the sweater's cuff, drawn last, so the arm wags with it.
   s.group('fd-ill-wag', () => {
+    const hand = loop([
+      [415, 138], [427, 141], [431, 156], [432, 200], [433, 232],
+      [444, 229], [465, 229], [479, 236], [481, 250], [471, 262],
+      [482, 270], [483, 284], [472, 291], [478, 299], [474, 311], [462, 318],
+      [460, 334], [410, 336], [403, 318],
+      [392, 298], [391, 274], [395, 252], [398, 234], [397, 200], [398, 156], [403, 142],
+    ]);
+    s.shape(hand.filter((_, i) => i % 2 === 0), { c: 'bone', d: T(2420) });
+    // the curled fingers parted, then the index finger's joints
+    [[[473, 262], [459, 263.5], [445, 262]], [[474, 291], [462, 292.5], [450, 291]]].forEach((pts, i) =>
+      s.stroke(pts, { c: 'ink', w: 3, wob: 0.2, d: T(2900 + i * 80), t: T(160), prof: { s: 0.9, e: 0.4 } }));
+    [[[401, 200], [408, 202], [416, 200.5]], [[401, 168], [407, 169.5], [414, 168.5]]].forEach((pts, i) =>
+      s.stroke(pts, { c: 'ink', w: 2.4, wob: 0, d: T(3060 + i * 80), t: T(120), prof: { s: 0.7, e: 0.5 } }));
+    // the thumb, folded across the fist from the heel of the hand
+    const thumb = [[407, 281], [425, 266], [443, 255], [456, 250], [465, 257], [461, 269], [447, 278], [431, 290], [417, 299]];
+    s.shape(loop([...thumb, [402, 298]]).filter((_, i) => i % 2 === 0), { c: 'bone', d: T(3150) });
+    s.stroke(lap(hand, { start: 0.62, over: 0.04, drift: 1 }), { dense: true, c: 'ink', w: 4.6, d: T(2480), t: T(760), res: 5, prof: { a: 0.04, b: 0.08 } });
+    s.stroke(thumb, { c: 'ink', w: 4, wob: 0.3, d: T(3180), t: T(380), prof: { s: 0.3, e: 0.5, a: 0.12, b: 0.12 } });
+    s.stroke(rrect(446, 253, 13, 10, 4, { over: 0.08, drift: 1, start: 0.6, rot: -28, rr }), { dense: true, c: 'ink', w: 2.2, d: T(3420), t: T(160), res: 4, prof: { s: 0.7, e: 0.6 } });
+    // the cuff over the wrist
     s.shape(rrFill(398, 316, 76, 82, 10, { rot: -3, rr }), { c: 'ink', d: T(2350) });
     s.stroke([[402, 334], [436, 333], [470, 331]], { c: 'sand', w: 2.4, wob: 0.2, d: T(2450), t: T(200), prof: { s: 0.9, e: 0.8 } });
-    s.shape(rrFill(390, 226, 88, 98, 28, { rr }), { c: 'bone', d: T(2420) });
-    s.stroke(rrect(390, 226, 88, 98, 28, { over: 0.05, drift: 3, start: 0.15, rr }), { dense: true, c: 'ink', w: 4.6, d: T(2480), t: T(520), res: 5, prof: { a: 0.04, b: 0.08 } });
-    s.shape(rrFill(398, 104, 34, 150, 17, { rr, jit: 0.3 }), { c: 'bone', d: T(2620) });
-    s.stroke(corners([[398, 238], [398, 121]]).concat(arc(415, 121, 17, 180, 360, 20).slice(1), corners([[432, 121], [432, 234]]).slice(1)), { dense: true, c: 'ink', w: 4.6, d: T(2660), t: T(420), res: 5, prof: { a: 0.06, b: 0.1 } });
-    s.stroke([[406, 112], [412, 108], [420, 109]], { c: 'ink', w: 2, wob: 0, d: T(2900), t: T(120), prof: { s: 0.6, e: 0.5 } });
-    [250, 272, 294].forEach((y, i) => s.stroke([[477, y - 2], [456, y + 1.5], [436, y + 1]], { c: 'ink', w: 3, wob: 0.2, d: T(2950 + i * 70), t: T(150), prof: { s: 0.8, e: 0.4 } }));
-    s.shape(rrFill(392, 276, 66, 28, 14, { rot: -22, rr, jit: 0.3 }), { c: 'bone', d: T(3150) });
-    s.stroke(rrect(392, 276, 66, 28, 14, { over: 0.04, drift: 2, start: 0.55, rot: -22, rr }), { dense: true, c: 'ink', w: 4, d: T(3180), t: T(380), res: 5, prof: { a: 0.05, b: 0.1 } });
   });
 
   // the wag, both ways (arcs around the wrist)

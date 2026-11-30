@@ -73,6 +73,20 @@ export function spline(pts, n = 16) {
   return out;
 }
 
+// Catmull-Rom through control points that close on themselves → dense closed loop (the
+// first point not repeated): an outline with no seam, for a fill and for lap().
+export function loop(pts, n = 10) {
+  const N = pts.length, g = (i) => pts[((i % N) + N) % N], out = [];
+  for (let i = 0; i < N; i++) {
+    const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+    }
+  }
+  return out;
+}
+
 export function resample(poly, step) {
   const out = [poly[0]];
   let acc = 0;

@@ -32,7 +32,7 @@ design system «frascella.dev · Design System» (v5 «Mosso»): multi-page and 
   now a test fixture); the years of writing code counted from 2018 («8+»); the privacy
   notice names OVHcloud for hosting and Zimbra mail, and 14 days for the access logs; the phone menu's button
   is the icon alone and its sheet has no services; article tables stack on a phone; the
-  custom cursor grows by its size, so its ring stays sharp.
+  custom cursor grows by its size, so its ring stays sharp; the 403's hand redrawn as a hand (one outline, knuckles, the thumb folded across with its nail, the wrist in the cuff).
 - **Fixed:** on a first install the blog's categories answered 404 (the seed set the category
   base after WordPress had read it).
 - **GitHub Pages is off:** the old static site is no longer published from this repository.
