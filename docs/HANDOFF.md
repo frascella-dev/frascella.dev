@@ -80,7 +80,14 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
     «Cofondatore»), the products are «prodotti software».
   - The blog ships empty: the owner writes the articles. The design's article is only a test
     fixture (`tools/site.php demo`).
-  - «Chi sono»: the years of writing code are counted from 2018 (`about.facts`).
+  - «Chi sono»: the years of writing code are counted from 2018, shown with «+» (`about.facts`).
+  - CloudGround is «Fondatore».
+  - Privacy: mail is the owner's Zimbra at OVHcloud, the host is OVHcloud (the server's name
+    is never printed), access logs are kept 14 days.
+  - Git: only `main` (the `wordpress` branch is merged and deleted); push as the work goes.
+  - Email: info@frascella.dev is the only public address (the facts' email: new requests,
+    Reply-To to the people who write, the privacy notice). The owner's own is never
+    published, in the site or in the repository.
   - Skeda stays «In sviluppo»; its card leads to skeda.fit.
   - Sevenink has pages per tattoo style (to come), and no pages per artist: the studio has one.
   - Phone menu: the button is the icon alone; the sheet has no services and more air.
@@ -88,16 +95,14 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
 
 ## Open — the owner decides
 
-1. **Copy to read** (the owner has read the Italian pages: Home, Lavori, Servizi, Chi sono,
-   Contatti are approved):
-   - the EN home title «Web developer in Taranto, Puglia»;
-   - «Nice try» on the EN 403 and «Ho perso il filo» on the DB error page;
-   - the «Info legali» / «Legal» eyebrow on the privacy page.
-2. **Privacy placeholders:** [provider di posta], [provider di hosting] and [durata dei log], in
-   `tools/privacy.html` and `tools/privacy-en.html`.
-3. **GitHub:**
-   - upload `.github/assets/social-preview.png` (Settings → Social preview);
-   - set the repo homepage URL at launch.
+1. **Copy to read** (approved: every page in Italian and in English):
+   - the Italian state pages: «Eh, volevi» (403) and «Ho perso il filo» (database error).
+     Locally: `/?frascella_state=403`, `=database` (also `=maintenance`, `=404`, `=410`,
+     `=429`, `=500`, `=locked`; local site only);
+   - the «Info legali» eyebrow on the privacy page.
+2. **Where the server is:** the notice names OVHcloud but no place. If the VPS's datacenter is
+   outside the EU, the notice must say so (a transfer); in the EU, nothing to add.
+3. **GitHub:** set the repo homepage URL at launch (the social preview is uploaded).
 
 ## Next
 
@@ -108,7 +113,13 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
      holds it (do not run `ssh-keygen -R` there); on another machine, confirm it, then run
      `ssh-keygen -R vps-ada932be.vps.ovh.net`. Touch nothing else on CloudGround.
   2. Copy the drop-ins `wp-content/maintenance.php` and `wp-content/db-error.php` once by scp.
-  3. Postino handles SMTP in production. No real email is ever sent from a development machine,
+  3. Check, read-only, that the web server keeps its access logs 14 days (its log rotation):
+     the privacy notice says so. If not, the owner sets it.
+  4. The address on production: info@frascella.dev must receive mail (a Zimbra mailbox or
+     alias). Postino's sender (`from_email`) and the admin user's email are production
+     settings: a reply sent from Agenda carries the user's email as Reply-To, so neither is
+     the owner's own address.
+  5. Postino handles SMTP in production. No real email is ever sent from a development machine,
      and checks on production are read-only.
 - Publish the Sevenink case study later: move `case_draft` back to `content`. The tests pick
   up case studies on their own.

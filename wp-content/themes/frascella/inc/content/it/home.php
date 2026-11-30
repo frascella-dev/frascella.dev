@@ -108,7 +108,7 @@ return [
             ['num' => '1', 'text' => 'interlocutore per design, codice e messa online'],
             ['num' => '13', 'text' => 'tecnologie nel mio stack, dal database al browser'],
             ['num' => '100%', 'text' => 'di codice, dominio e accessi intestati a te'],
-            ['num' => (string) ((int) wp_date('Y') - 2018), 'text' => 'anni passati a scrivere codice'],
+            ['num' => ((int) wp_date('Y') - 2018) . '+', 'text' => 'anni passati a scrivere codice'],
         ],
     ],
 ];

@@ -64,7 +64,12 @@ check( 'chi sono: portrait, facts, principles, tools', about.includes( 'fd-about
 
 const contact = await text( '/contatti/' );
 check( 'contatti: the form, and no closing band', contact.includes( 'fd-form' ) && ! contact.includes( 'fd-cta fd-on-ultra' ) );
-check( 'no email address or phone number on the pages', ! /emanuele@frascella\.dev|tel:/.test( front + works + services + landing + about + contact ) );
+check( 'no email address or phone number on the pages', ! /[\w.+-]+@frascella\.dev|tel:/.test( front + works + services + landing + about + contact ) );
+// The privacy notice names one address, the business's public one (the facts' email): the
+// owner's own is never published.
+const publicEmail = php( "echo (string) (frascella_facts()['email'] ?? '');" );
+const named = [ ...( await text( '/privacy/' ) + await text( '/en/privacy/' ) ).matchAll( /[\w.+-]+@frascella\.dev/g ) ].map( ( m ) => m[ 0 ] );
+check( 'the privacy notice names only the public address', named.length > 0 && named.every( ( a ) => a === publicEmail ), [ ...new Set( named ) ].join( ' ' ) );
 
 // A field typed in a widget wins over the site's words; empty, the words come back.
 const id = home();

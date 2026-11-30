@@ -18,7 +18,9 @@ update_option('frascella_facts', array_merge([
     'region' => 'Puglia',
     'country' => 'IT',
     'vat' => '03462650734',
-    'email' => 'emanuele@frascella.dev',
+    // The business's public address: new requests from the form, the Reply-To of the
+    // emails to the people who write, the privacy notice. The owner's own is never published.
+    'email' => 'info@frascella.dev',
     'linkedin' => 'https://www.linkedin.com/in/efrascella256/',
     'github' => 'https://github.com/manuto276',
 ], array_filter((array) get_option('frascella_facts', []))));

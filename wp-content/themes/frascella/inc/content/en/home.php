@@ -96,7 +96,7 @@ return [
             ['num' => '1', 'text' => 'person for design, code and going live'],
             ['num' => '13', 'text' => 'technologies in my stack, from the database to the browser'],
             ['num' => '100%', 'text' => 'of the code, domain and logins in your name'],
-            ['num' => (string) ((int) wp_date('Y') - 2018), 'text' => 'years spent writing code'],
+            ['num' => ((int) wp_date('Y') - 2018) . '+', 'text' => 'years spent writing code'],
         ],
     ],
 ];

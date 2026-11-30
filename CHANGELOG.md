@@ -29,7 +29,8 @@ design system «frascella.dev · Design System» (v5 «Mosso»): multi-page and 
 - **From the owner's second review:** CloudGround and Skeda named by the owner's role
   («Fondatore», «Cofondatore»), «prodotti software» instead of «prodotti miei»; Skeda's card
   leads to skeda.fit; the blog ships empty, for the owner to write (the design's article is
-  now a test fixture); the years of writing code counted from 2018; the phone menu's button
+  now a test fixture); the years of writing code counted from 2018 («8+»); the privacy
+  notice names OVHcloud for hosting and Zimbra mail, and 14 days for the access logs; the phone menu's button
   is the icon alone and its sheet has no services; article tables stack on a phone; the
   custom cursor grows by its size, so its ring stays sharp.
 - **Fixed:** on a first install the blog's categories answered 404 (the seed set the category
@@ -42,8 +43,8 @@ The site, rebuilt as a static Astro site and published on GitHub Pages.
 
 - **No server.** The pages are built once and served by GitHub Pages: no WordPress, no
   database, no plugins to update. The look, the words, the 3D desk and the icons are the same.
-- **Email instead of the form.** The contact poster ends with the address,
-  emanuele@frascella.dev; there is no contact form and no Agenda any more.
+- **Email instead of the form.** The contact poster ends with the address; there is no
+  contact form and no Agenda any more.
 - **No statistics.** The Analytics tracker and its consent banner are gone: the site sets no
   cookie and stores nothing in the browser.
 - **Privacy notice, short.** What the site does not collect, what GitHub Pages logs (the
