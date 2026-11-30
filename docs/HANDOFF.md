@@ -114,11 +114,11 @@ session). Read this, then `CLAUDE.md`, then `CHANGELOG.md` (v5 entry) for the de
      info@frascella.dev (login checked without sending); the newsletter is off in code; new
      requests go to the inbox typed in Agenda → Settings, and the people who write see
      info@frascella.dev. A first real request after the launch confirms the delivery.
-  4. Elementor Pro's licence, in wp-admin.
-  5. www.frascella.dev answers nothing over HTTPS: a certificate and a redirect to
+  2. Elementor Pro's licence, in wp-admin.
+  3. www.frascella.dev answers nothing over HTTPS: a certificate and a redirect to
      frascella.dev, in CloudGround.
-  6. Lift the maintenance; then Search Console (the sitemap is /wp-sitemap.xml).
-  7. A draft page «Elementor #7» predates the deploy: keep or delete it.
+  4. Lift the maintenance; then Search Console (the sitemap is /wp-sitemap.xml).
+  5. A draft page «Elementor #7» predates the deploy: keep or delete it.
 - **Deploying on CloudGround** (`release-deploy`; `ssh cg-shell-3@vps-ada932be.vps.ovh.net`):
   - The host key is ED25519 `SHA256:KWiVez5nE/rzyaX80JYMrdut5UcftEk5R7tqhnh4CKI` (in the
     Mac's `known_hosts`). Touch nothing else on CloudGround.
