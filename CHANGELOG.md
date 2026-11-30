@@ -3,6 +3,17 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.0.6] — 2026-11-30
+
+- **The article cards leave no empty slot.** The design's grid made as many 360px columns
+  as fit: four on a wide screen, where the Home's three latest articles left the fourth
+  slot empty, and a last row that was not full left the rest of it bare. Now there are at
+  most three columns, and the cards of a last row that is not full share the whole row
+  (on a tablet the Home shows two cards and the third across). A new suite,
+  `npm run test:grid`, checks it at 1000, 1440 and 1728px.
+- **The pressed category chip's count is readable.** The number beside «Tutti» (or the
+  category being read) was at 70% on Ultramarine, 3.8:1: now in full, over 4.5:1.
+
 ## [3.0.5] — 2026-11-30
 
 - **A code block without a name no longer has an empty band above the code.** The design
