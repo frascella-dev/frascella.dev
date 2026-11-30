@@ -3,7 +3,7 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
-## [Unreleased] — 3.0.0
+## [3.0.0] — 2026-11-30
 
 The site, rebuilt on WordPress from the design «Emanuele Frascella • Brand Identity» and its
 design system «frascella.dev · Design System» (v5 «Mosso»): multi-page and SEO-first.
