@@ -21,7 +21,7 @@ design system «frascella.dev · Design System» (v5 «Mosso»): multi-page and 
 - **Contact through the form** (Agenda), no email address or phone number on the pages;
   questions from Chiaro.
 - **Built from Bottega:** the `frascella` theme (draws) and plugin (projects, widgets, SEO
-  fields, the facts), Elementor and Polylang (Italian only).
+  fields, the facts), Elementor and Polylang (Italian, and English under /en/).
 - **Design v5, from the owner's review:** highlight lines draw once as they come into view
   (never undrawn on the way back up), circles larger and under the words; the hero without
   caption or «Muovimi»; service titles no longer widen on hover; a taller footer with the mark
