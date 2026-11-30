@@ -147,7 +147,10 @@ if (!empty($pages['taranto'])) {
 if (!empty($pages['servizi'])) {
     $lines = static fn (array $texts): array => array_map(static fn (string $text): array => ['text' => $text], $texts);
     $pairs = static fn (array $items): array => array_map(static fn (string $title, string $text): array => ['title' => $title, 'text' => $text], array_keys($items), $items);
+    // A case study only once it is written: until then the project's page leads back to the
+    // work with a redirect, and a button should not point at a redirect.
     $case = get_page_by_path('seveninktattoo', OBJECT, 'progetto');
+    $case = $case instanceof WP_Post && trim(wp_strip_all_tags((string) $case->post_content)) !== '' ? $case : null;
 
     // key => page, its `Service`, its sections' words
     $frascella_landings = [
@@ -160,8 +163,8 @@ if (!empty($pages['servizi'])) {
                 'title' => 'Siti WordPress ed e-commerce a <mark>Taranto</mark>',
                 'lede' => 'Un tema scritto su misura, Elementor per aggiornarlo da solo e pochi plugin scelti: siti WordPress per attività e professionisti di Taranto e provincia. Se vendi online, anche il negozio, con WooCommerce.',
                 'primary' => 'Chiedi un preventivo',
-                'secondary' => 'Guarda un caso studio',
-                'secondary_url' => ['url' => $case instanceof WP_Post ? (string) get_permalink($case) : frascella_page_url('lavori')],
+                'secondary' => $case ? 'Guarda un caso studio' : 'Guarda i lavori',
+                'secondary_url' => ['url' => $case ? (string) get_permalink($case) : frascella_page_url('lavori')],
             ],
             'checks' => ['Un WordPress che resta <u>leggero</u>', [
                 'Tema scritto su misura, niente temi tuttofare comprati',
