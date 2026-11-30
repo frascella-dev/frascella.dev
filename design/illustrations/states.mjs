@@ -150,9 +150,19 @@ export function forbidden(K = 0.7, { hand = true } = {}) {
     line([[454, 236.5], [445, 237.5], [440.5, 242], [443, 247], [455, 247.8]], 2.1, 3440, 180, { s: 0.7, e: 0.6 });
     line([[425, 243], [427, 250], [426, 258]], 1.6, 3500, 90, { s: 0.6, e: 0.6 });
     line([[429, 242], [431, 249], [430, 256]], 1.4, 3540, 80, { s: 0.6, e: 0.6 });
-    // the cuff over the wrist
-    s.shape(rrFill(398, 316, 76, 82, 10, { rot: -3, rr }), { c: 'ink', d: T(2350) });
-    s.stroke([[402, 334], [436, 333], [470, 331]], { c: 'sand', w: 2.4, wob: 0.2, d: T(2450), t: T(200), prof: { s: 0.9, e: 0.8 } });
+    // the sweater's sleeve: the forearm widening out of the frame, a few folds in the knit,
+    // the seam, and the ribbed cuff gathered round the wrist (over it, so the wrist goes in)
+    s.shape(loop([[393, 336], [434, 339], [475, 335], [480, 358], [488, 404], [434, 412], [380, 406], [386, 360]]), { c: 'ink', d: T(2350) });
+    s.shape(loop([[397, 313], [434, 310], [471, 312], [473, 326], [472, 340], [434, 342.5], [396, 341], [395, 327]]), { c: 'ink', d: T(2380) });
+    const knit = (pts, w, d, t) => s.stroke(pts, { c: 'sand', w, wob: 0.15, d: T(d), t: T(t), prof: { s: 0.7, e: 0.5 } });
+    knit([[397, 341], [415, 343], [434, 343.5], [453, 343], [471, 340]], 2, 2460, 220);
+    Array.from({ length: 10 }, (_, i) => 402 + i * 7.2).forEach((x, i) => {
+      const top = 316 - Math.sin((Math.PI * (x - 397)) / 74) * 2.6;
+      knit([[x, top], [x + 0.3, top + 11], [x, 337]], 1.4, 2500 + i * 30, 120);
+    });
+    knit([[399, 356], [409, 363], [423, 366]], 1.8, 2820, 160);
+    knit([[471, 352], [462, 362], [450, 368]], 1.8, 2870, 160);
+    knit([[414, 384], [436, 390], [462, 388], [478, 380]], 1.8, 2920, 200);
   });
 
   // the wag, both ways (arcs around the wrist)
