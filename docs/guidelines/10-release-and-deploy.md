@@ -64,7 +64,10 @@ ssh -i ~/.ssh/<key> <user>@<host> "cd ~/htdocs/<site> && wp $*"
    - `wp frascella kit` when tokens.json changed;
    - a migration command when data changed;
    - `wp rewrite flush` when routes changed.
-4. `wp cache flush`. Purge the page cache (Varnish, a CDN) too if there is one.
+4. `wp cache flush`. Purge the page cache (Varnish, a CDN) too if there is one. On
+   CloudGround, `wp theme install` from WP-CLI does not purge it: run
+   `wp eval '\CloudGround\Connector\Queue::everything();'` and check that a page answers
+   `x-cloudground-cache: MISS` with the new `?ver=`.
 5. Delete the uploaded files from the server.
 6. **The drop-ins**, on the first deploy and whenever they change: `wp-content/maintenance.php`
    and `wp-content/db-error.php` go to the site's `wp-content/` (`scp`, next to `themes/`).
