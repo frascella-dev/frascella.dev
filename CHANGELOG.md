@@ -20,7 +20,7 @@ theme and plugin released together; from 2.0.0 it is a static Astro site on GitH
   sprite). Where no page prints the sprite (a fragment Elementor's editor asks for, the
   standalone error pages) a doodle still carries its own paths.
 - **Categories describe themselves.** A category with no description of its own says, in its
-  language, «Gli articoli su <category> del blog di frascella.dev…» instead of repeating the
+  language, «Gli articoli su Backend del blog di frascella.dev…» (for the Backend category) instead of repeating the
   Home's.
 - **English pages show English alt text.** A picture in an article's text whose alt is the
   Italian one (as the translation copies it) is shown with its English alt on the English
