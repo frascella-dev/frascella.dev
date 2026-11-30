@@ -11,7 +11,7 @@ return [
     'meta' => [
         // The front page's title: the main phrase first, within 60 characters.
         'title' => 'Web developer in Taranto, Puglia | frascella.dev',
-        'description' => fn (array $who): string => "{$who['name']}, software engineer in Taranto. I design and build fast, custom websites and apps that are easy to find on Google and easy to update, in Puglia and remotely.",
+        'description' => fn (array $who): string => "{$who['name']}, software engineer in Taranto. Fast, custom websites and apps, easy to find on Google and easy to update, in Puglia and remotely.",
         'brand' => 'frascella.dev',
         'categoryTitle' => 'blog articles',
         'page' => 'page %d',

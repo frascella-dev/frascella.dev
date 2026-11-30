@@ -12,7 +12,7 @@ return [
         // The front page's title: the main phrase first, within 60 characters. Other pages
         // are «Phrase | frascella.dev» (inc/head.php).
         'title' => 'Siti web e app su misura a Taranto | frascella.dev',
-        'description' => fn (array $who): string => "{$who['name']}, software engineer a Taranto. Progetto e sviluppo siti web e applicazioni veloci, facili da trovare su Google e da aggiornare, in Puglia e da remoto.",
+        'description' => fn (array $who): string => "{$who['name']}, software engineer a Taranto. Siti web e app su misura, veloci, facili da trovare su Google e da aggiornare, in Puglia e da remoto.",
         // What every inner page's title ends with.
         'brand' => 'frascella.dev',
         'categoryTitle' => 'articoli sul blog',
