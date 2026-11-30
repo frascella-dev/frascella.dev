@@ -29,6 +29,10 @@ add_filter('concierge_instructions', static function (string $text): string {
         '- _frascella_seo_title is the phrase before "| frascella.dev"; _frascella_description is 120 to 160 characters.',
         '- Never invent a client, a number or a result: a missing one is a visible [placeholder].',
         '- The person can also do all of this in the admin, frascella.dev → Lavori.',
+        '',
+        'Articles (post type "post") and pages:',
+        '- Search results show "<_frascella_seo_title> | frascella.dev", cut at about 60 characters: give every article a _frascella_seo_title of at most 44 characters, the words people search for first (without it the full title is used, and a long one is cut). _frascella_description: 120 to 160 characters.',
+        '- An article\'s featured image is its cover and the picture it shares with (LinkedIn, WhatsApp): a landscape picture at least 1200 wide, with its alt text. Pictures in the text load after it.',
     ];
 
     return $text . "\n" . implode("\n", $lines);
@@ -58,3 +62,52 @@ add_filter('concierge_post_full', static function (array $out, WP_Post $post, ar
 
     return $out;
 }, 10, 3);
+
+/**
+ * One tool of this site's own: an image's alt text in every language. Concierge's
+ * media_update writes the media library's alt, the main language's; the others are this
+ * plugin's fields on the picture (inc/media.php), which Concierge's tools do not reach.
+ */
+add_filter('concierge_tools', static function (array $tools): array {
+    if (!class_exists('\Concierge\Abilities\Tool') || !function_exists('frascella_set_attachment_alt')) {
+        return $tools;
+    }
+    $languages = array_values(array_unique([frascella_media_main_language(), ...frascella_media_languages()]));
+    $tool = \Concierge\Abilities\Tool::define('media', 'media-alt-languages', [
+        'label' => 'Alt text in every language',
+        'description' => sprintf(
+            'Sets a picture\'s alt text in each language of this site (%s): {"id": 12, "alt": {"%s": "…"}}. What the picture shows, for someone who cannot see it. media_update writes only the main language (%s); this writes any. An empty text removes that language\'s.',
+            implode(', ', $languages),
+            implode('": "…", "', $languages),
+            frascella_media_main_language()
+        ),
+        'scope' => 'media:write',
+        'idempotent' => true,
+        'capability' => 'upload_files',
+        'input' => [
+            'id' => ['type' => 'integer', 'minimum' => 1, 'description' => 'The picture\'s media id.'],
+            'alt' => ['type' => 'object', 'description' => 'Language code → alt text.', 'additionalProperties' => ['type' => 'string']],
+        ],
+        'required' => ['id', 'alt'],
+        'execute' => static function (array $in): array|WP_Error {
+            $id = (int) $in['id'];
+            if (!wp_attachment_is_image($id)) {
+                return new WP_Error('not_an_image', 'There is no picture with that id.', ['status' => 404]);
+            }
+            if (!current_user_can('edit_post', $id)) {
+                return new WP_Error('forbidden', 'Your account cannot change this picture.', ['status' => 403]);
+            }
+            $skipped = [];
+            foreach ((array) $in['alt'] as $lang => $alt) {
+                if (!frascella_set_attachment_alt($id, sanitize_key((string) $lang), (string) $alt)) {
+                    $skipped[] = (string) $lang;
+                }
+            }
+
+            return array_filter(['id' => $id, 'alt' => frascella_attachment_alts($id), 'unknown_languages' => $skipped]);
+        },
+    ]);
+    $tools[$tool->ability] = $tool;
+
+    return $tools;
+});

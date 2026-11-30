@@ -25,6 +25,36 @@ function frascella_media_languages(): array
     return array_values(array_filter(array_map('strval', (array) pll_languages_list(['fields' => 'slug'])), static fn (string $l): bool => $l !== $default));
 }
 
+/** The site's main language, whose alt text is the media library's own. */
+function frascella_media_main_language(): string
+{
+    return function_exists('pll_default_language') ? (string) pll_default_language('slug') : 'it';
+}
+
+/** @return array<string, string> an image's alt text as typed in each language (empty when not) */
+function frascella_attachment_alts(int $id): array
+{
+    $out = [frascella_media_main_language() => trim((string) get_post_meta($id, '_wp_attachment_image_alt', true))];
+    foreach (frascella_media_languages() as $lang) {
+        $out[$lang] = trim((string) get_post_meta($id, '_frascella_alt_' . $lang, true));
+    }
+
+    return $out;
+}
+
+/** An image's alt text in a language: the library's own for the main one; empty removes it. */
+function frascella_set_attachment_alt(int $id, string $lang, string $alt): bool
+{
+    $key = $lang === frascella_media_main_language() ? '_wp_attachment_image_alt' : (in_array($lang, frascella_media_languages(), true) ? '_frascella_alt_' . $lang : '');
+    if ($key === '' || !wp_attachment_is_image($id)) {
+        return false;
+    }
+    $alt = sanitize_text_field($alt);
+    $alt === '' ? delete_post_meta($id, $key) : update_post_meta($id, $key, wp_slash($alt));
+
+    return true;
+}
+
 /** The alt text of an attachment in a language (the current one by default). */
 function frascella_attachment_alt(int $id, string $lang = ''): string
 {

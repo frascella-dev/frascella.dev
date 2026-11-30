@@ -3,6 +3,30 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.2.0] — 2026-11-30
+
+- **Pictures in WebP.** Every size WordPress makes from a PNG or JPEG upload is WebP at
+  quality 80, the `-scaled` copy of a big picture (the file the site shows) too; the
+  original stays as uploaded. Only where the server's image editor writes WebP (GD or
+  Imagick: both do, locally and in production). Pictures uploaded before are converted with
+  `wp media regenerate <ids> --skip-delete`, which keeps the old files for the links that
+  still name them.
+- **An article shares with its cover.** `og:image` and the new `twitter:image` are the
+  article's featured image, with its alt text in the page's language, instead of the site's
+  card; an article with no cover shares the blog's card in its language.
+- **Only the cover loads first.** On an article the cover is the one picture with
+  `fetchpriority="high"`; the pictures in the text load lazily, with no priority.
+- **Short titles for search results.** An article's (or a page's) SEO title,
+  `_frascella_seo_title`, is registered like a project's (schema, permission on that post)
+  and written by an assistant through Concierge; its instructions now ask for one of at most
+  44 characters on every article. A long title with no SEO title now goes without
+  « | frascella.dev», which Google would cut anyway.
+- **The projects' screenshots say what they show.** The cards on the Home and in Lavori print
+  the picture's alt text in the page's language instead of an empty one. The panel edits
+  each picture's alt text in Italian and English (Lavori → a project → Immagini e video, and
+  the gallery), and a new Concierge tool, `media_alt_languages`, writes it in every language
+  (Concierge's own media_update writes only the Italian).
+
 ## [3.1.1] — 2026-11-30
 
 - **No more made-up pages for a tag or a month.** /tag/<word>/ and /2026/11/ answered with a

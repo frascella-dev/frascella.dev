@@ -66,7 +66,7 @@ $tags = static fn (array $p): string => $p['tags'] === [] ? '' : '<ul class="fd-
                                 <?php endif; ?>
                             </div>
                         </div>
-                        <?= frascella_shot((int) $p['image'], $p['shot'], ['bar' => $p['bar'], 'alt' => '']) ?>
+                        <?= frascella_shot((int) $p['image'], $p['shot'], ['bar' => $p['bar']]) ?>
                     </article>
                 <?php endforeach; ?>
             </div>
@@ -102,7 +102,7 @@ $tags = static fn (array $p): string => $p['tags'] === [] ? '' : '<ul class="fd-
                     }
                     ?>
                     <<?= $el ?> class="fd-work fd-rv"<?= $attrs // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?>>
-                        <?= frascella_shot((int) $p['image'], $p['shot'], ['bar' => $p['bar'], 'alt' => '', 'sizes' => '(max-width: 1100px) 100vw, 50vw']) ?>
+                        <?= frascella_shot((int) $p['image'], $p['shot'], ['bar' => $p['bar'], 'sizes' => '(max-width: 1100px) 100vw, 50vw']) ?>
                         <div class="fd-work-row">
                             <div>
                                 <<?= $tag ?> class="fd-work-name"><?= frascella_e($p['name']) ?></<?= $tag ?>>

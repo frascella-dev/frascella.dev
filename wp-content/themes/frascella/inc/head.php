@@ -84,6 +84,12 @@ add_filter('document_title_parts', static function (array $parts): array {
         $parts['title'] .= ' · ' . sprintf(frascella_s('meta.page', 'pagina %d'), $paged);
     }
     $parts['site'] = frascella_s('meta.brand', 'frascella.dev');
+    // A page's own title, with no shorter SEO title, may be long: Google cuts at about 60
+    // characters, and would cut it before the brand. Then the title goes alone.
+    $typed = is_singular() && trim((string) get_post_meta((int) get_queried_object_id(), '_frascella_seo_title', true)) !== '';
+    if (!$typed && !is_front_page() && mb_strlen($parts['title'] . ' | ' . $parts['site']) > 60) {
+        unset($parts['site']);
+    }
 
     return $parts;
 });
@@ -266,23 +272,31 @@ add_action('wp_head', static function (): void {
         printf('<meta property="og:image" content="%s" />' . "\n", esc_url($image['url']));
         printf('<meta property="og:image:width" content="%d" />' . "\n", $image['width']);
         printf('<meta property="og:image:height" content="%d" />' . "\n", $image['height']);
+        if (($image['type'] ?? '') !== '') {
+            printf('<meta property="og:image:type" content="%s" />' . "\n", esc_attr($image['type']));
+        }
         if ($image['alt'] !== '') {
             printf('<meta property="og:image:alt" content="%s" />' . "\n", esc_attr($image['alt']));
         }
         echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
+        printf('<meta name="twitter:image" content="%s" />' . "\n", esc_url($image['url']));
+        if ($image['alt'] !== '') {
+            printf('<meta name="twitter:image:alt" content="%s" />' . "\n", esc_attr($image['alt']));
+        }
     }
 }, 2);
 
 /**
- * The sharing card (1200 × 630), this page's and in its language:
- * 1. an article's featured image, when it was made to be a card (card-shaped, at least
- *    1200 wide): someone chose it for this;
+ * The sharing card, this page's and in its language:
+ * 1. an article's featured image, its cover (the size the site shows): the picture made for
+ *    that article, so each one shares with its own;
  * 2. the card drawn for this page, assets/img/og/<key>.png (bin/export-assets.mjs, from
  *    design/og.html): its H1 on the brand, a project's screenshot in a browser window —
  *    a project's featured image is a 4:3 screenshot, which a scraper would crop;
- * 3. the language's site card (`site-<lang>`): a page with no card of its own (an article
- *    published since the last export, a category) still shares in its own language;
- * 4. assets/img/og.png, the Italian site card, before the first export.
+ * 3. for an article with no cover, the blog's card in its language;
+ * 4. the language's site card (`site-<lang>`): a page with no card of its own (a category)
+ *    still shares in its own language;
+ * 5. assets/img/og.png, the Italian site card, before the first export.
  *
  * Cards are drawn on a development machine (Node and a browser, which a server does not
  * have) and ship with the theme. Every URL carries its file's time, because scrapers cache
@@ -294,12 +308,17 @@ function frascella_og_image(): ?array
 {
     $id = is_singular() ? (int) get_queried_object_id() : (is_home() ? (int) get_option('page_for_posts') : 0);
     if ($id > 0 && is_singular('post') && has_post_thumbnail($id)) {
-        $own = frascella_og_featured((int) get_post_thumbnail_id($id));
+        $own = frascella_og_attachment((int) get_post_thumbnail_id($id));
         if ($own !== null) {
             return $own;
         }
     }
     $keys = $id > 0 && !is_front_page() ? [frascella_og_key($id)] : [];
+    // An article with no cover and no card of its own shares as the blog, in its language.
+    $blog = is_singular('post') ? (int) get_option('page_for_posts') : 0;
+    if ($blog > 0) {
+        $keys[] = frascella_og_key($blog);
+    }
     $keys[] = 'site-' . frascella_locale();
     foreach ($keys as $key) {
         $file = FRASCELLA_THEME_DIR . "/assets/img/og/$key.png";
@@ -318,23 +337,28 @@ function frascella_og_image(): ?array
 }
 
 /**
- * An attachment, as a sharing card — only when it is shaped like one (1.91:1, at least
- * 1200 wide). Anything else is cropped by each network its own way.
+ * A picture as the sharing image: the file the site shows (`full`, the `-scaled` WebP of a
+ * big upload), its size, its type and its alt text in the page's language. Every URL carries
+ * the file's time, so a regenerated file is a new address to a scraper's cache.
  *
- * @return array{url: string, width: int, height: int, alt: string}|null
+ * @return array{url: string, width: int, height: int, alt: string, type: string}|null
  */
-function frascella_og_featured(int $attachment): ?array
+function frascella_og_attachment(int $attachment): ?array
 {
-    $src = wp_get_attachment_image_src($attachment, 'full');
-    if (!is_array($src) || (int) $src[1] < 1200 || (int) $src[2] < 1 || abs($src[1] / $src[2] - 1200 / 630) > 0.05) {
+    $src = $attachment > 0 && wp_attachment_is_image($attachment) ? wp_get_attachment_image_src($attachment, 'full') : false;
+    if (!is_array($src) || (int) $src[1] < 1 || (int) $src[2] < 1) {
         return null;
     }
+    $type = (string) (wp_check_filetype((string) wp_parse_url((string) $src[0], PHP_URL_PATH))['type'] ?: get_post_mime_type($attachment));
+    $file = (string) get_attached_file($attachment);
+    $time = is_file($file) ? (int) filemtime($file) : (int) get_post_modified_time('U', true, $attachment);
 
     return [
-        'url' => add_query_arg('v', (string) get_post_modified_time('U', true, $attachment), (string) $src[0]),
+        'url' => add_query_arg('v', (string) $time, (string) $src[0]),
         'width' => (int) $src[1],
         'height' => (int) $src[2],
-        'alt' => trim((string) get_post_meta($attachment, '_wp_attachment_image_alt', true)),
+        'alt' => function_exists('frascella_attachment_alt') ? frascella_attachment_alt($attachment) : trim((string) get_post_meta($attachment, '_wp_attachment_image_alt', true)),
+        'type' => $type,
     ];
 }
 
@@ -379,7 +403,7 @@ function frascella_og_cards(): array
  * the site's, not the script's, so a new landing page, project or article needs only the
  * export run again. Each language's front page; every page and article an index holds; every
  * project (noindex until its case study is written, but shared before that); not an article
- * whose featured image is already a card.
+ * with a featured image, which shares with it.
  *
  * Its words are the site's: the H1 is read from the page itself by the export (with its
  * doodled word); `title` here is for a page that does not answer (a project with no case
@@ -405,7 +429,7 @@ if (defined('WP_CLI') && WP_CLI) {
             if ($type !== 'progetto' && in_array($id, $noindex, true)) {
                 continue;
             }
-            if ($type === 'post' && has_post_thumbnail($id) && frascella_og_featured((int) get_post_thumbnail_id($id)) !== null) {
+            if ($type === 'post' && has_post_thumbnail($id) && frascella_og_attachment((int) get_post_thumbnail_id($id)) !== null) {
                 continue;
             }
             $lang = function_exists('pll_get_post_language') ? (string) pll_get_post_language($id, 'slug') : '';

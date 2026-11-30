@@ -27,6 +27,7 @@ require FRASCELLA_THEME_DIR . '/inc/head.php';      // title, description, canon
 require FRASCELLA_THEME_DIR . '/inc/schema.php';    // structured data, only what the page shows
 require FRASCELLA_THEME_DIR . '/inc/sitemap.php';   // WordPress's sitemap, told what is not a document
 require FRASCELLA_THEME_DIR . '/inc/cleanup.php';   // what WordPress prints and this site does not
+require FRASCELLA_THEME_DIR . '/inc/images.php';    // WebP sizes; an article's pictures load after its cover
 require FRASCELLA_THEME_DIR . '/inc/template.php';  // the helpers the templates call
 require FRASCELLA_THEME_DIR . '/inc/doodles.php';   // the marker circles, underlines and arrows of the design
 require FRASCELLA_THEME_DIR . '/inc/markup.php';    // the design's repeated pieces: links, buttons, headings, crumbs

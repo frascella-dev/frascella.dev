@@ -29,6 +29,9 @@ const meta = ( id, key ) => php( `echo get_post_meta(${ id }, '${ key }', true);
 // What the test may change, to put back.
 const projects = JSON.parse( php( `$out = []; foreach (get_posts(['post_type' => 'progetto', 'lang' => '', 'post_status' => 'any', 'numberposts' => -1]) as $p) { $m = []; foreach (get_post_meta($p->ID) as $k => $v) { if (str_starts_with($k, '_frascella_')) { $m[$k] = $v[0]; } } $out[$p->ID] = ['meta' => $m, 'order' => (int) $p->menu_order]; } echo json_encode($out);` ) );
 const facts = php( "echo json_encode(get_option('frascella_facts'));" );
+const picture = Number( php( `echo (int) get_post_thumbnail_id(${ sevenink });` ) );
+const pictureAlts = php( `echo json_encode(frascella_attachment_alts(${ picture }));` );
+const alts = () => JSON.parse( php( `echo json_encode(frascella_attachment_alts(${ picture }));` ) );
 const restore = () => {
 	php( `foreach (${ phpValue( projects ) } as $id => $p) {
 		foreach (get_post_meta($id) as $k => $v) { if (str_starts_with($k, '_frascella_') && !array_key_exists($k, $p['meta'])) { delete_post_meta($id, $k); } }
@@ -36,6 +39,7 @@ const restore = () => {
 		if ((int) get_post_field('menu_order', $id) !== $p['order']) { wp_update_post(['ID' => $id, 'menu_order' => $p['order']]); }
 	}
 	update_option('frascella_facts', ${ phpValue( JSON.parse( facts ) ) });
+	foreach (${ phpValue( JSON.parse( pictureAlts ) ) } as $lang => $alt) { frascella_set_attachment_alt(${ picture }, $lang, $alt); }
 	foreach (get_posts(['post_type' => 'progetto', 'lang' => '', 'post_status' => ['draft', 'trash', 'publish'], 'numberposts' => -1]) as $p) { if (in_array($p->post_title, ['Progetto e2e', 'E2E project'], true)) { wp_delete_post($p->ID, true); } }` );
 };
 
@@ -84,6 +88,10 @@ try {
 	// The lists as the panel sends them: rows into the lines the theme reads.
 	await page.evaluate( ( id ) => window.wp.apiFetch( { path: `/frascella/v1/admin/projects/${ id }`, method: 'PATCH', data: { languages: { it: { fields: { results: [ { value: '[+1%]', label: 'clic' }, { value: '', label: '' } ], done: [ 'Uno', ' Due ' ], gallery: [ { bar: 'a.it | b', image: 0, placeholder: '[ Pagina ]' } ] } } } } } ), sevenink );
 	check( 'results, list and gallery are stored as the theme reads them', meta( sevenink, '_frascella_results' ) === '[+1%] | clic' && meta( sevenink, '_frascella_done' ) === 'Uno\nDue' && meta( sevenink, '_frascella_gallery' ) === 'a.it / b | [ Pagina ]', JSON.stringify( [ meta( sevenink, '_frascella_results' ), meta( sevenink, '_frascella_done' ), meta( sevenink, '_frascella_gallery' ) ] ) );
+
+	// A picture's alt text, per language, from the panel.
+	await page.evaluate( ( [ id, pic ] ) => window.wp.apiFetch( { path: `/frascella/v1/admin/projects/${ id }`, method: 'PATCH', data: { alts: { [ pic ]: { it: 'Alt e2e', en: 'Alt e2e EN' } } } } ), [ sevenink, picture ] );
+	check( 'the panel saves a picture’s alt text in both languages', alts().it === 'Alt e2e' && alts().en === 'Alt e2e EN', JSON.stringify( alts() ) );
 
 	// The order: second to first, in both languages.
 	const second = Number( php( "$p = get_posts(['post_type' => 'progetto', 'lang' => 'it', 'post_status' => ['publish', 'draft'], 'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'], 'numberposts' => 2]); echo $p[1]->ID ?? 0;" ) );
@@ -136,6 +144,8 @@ if ( php( "echo defined('CONCIERGE_VERSION') ? 'yes' : 'no';" ) === 'yes' ) {
 	try {
 		execFileSync( path.join( ROOT, 'bin/wp' ), [ 'concierge', 'call', 'content_meta_update', '--user=admin', `--input=${ JSON.stringify( { id: sevenink, meta: { _frascella_url: 'https://example.com/e2e' } } ) }` ], { cwd: ROOT, stdio: 'ignore' } );
 		check( 'Concierge writes a project’s field, and it follows to the translation', meta( sevenink, '_frascella_url' ) === 'https://example.com/e2e' && meta( english, '_frascella_url' ) === 'https://example.com/e2e' );
+		execFileSync( path.join( ROOT, 'bin/wp' ), [ 'concierge', 'call', 'media_alt_languages', '--user=admin', `--input=${ JSON.stringify( { id: picture, alt: { it: 'Alt via MCP', en: 'Alt via MCP EN' } } ) }` ], { cwd: ROOT, stdio: 'ignore' } );
+		check( 'Concierge writes a picture’s alt text in every language', alts().it === 'Alt via MCP' && alts().en === 'Alt via MCP EN', JSON.stringify( alts() ) );
 		const instructions = php( "echo \\Concierge\\Mcp\\Instructions::build();" );
 		check( 'Concierge tells an assistant how a project is written here', instructions.includes( 'Projects on this site' ) );
 	} finally {
@@ -144,5 +154,5 @@ if ( php( "echo defined('CONCIERGE_VERSION') ? 'yes' : 'no';" ) === 'yes' ) {
 } else {
 	console.log( '— Concierge is not active: its checks are skipped' );
 }
-check( 'everything is put back', meta( sevenink, '_frascella_year' ) === projects[ sevenink ].meta._frascella_year && meta( english, '_frascella_client' ) === ( projects[ english ].meta._frascella_client ?? '' ) );
+check( 'everything is put back', meta( sevenink, '_frascella_year' ) === projects[ sevenink ].meta._frascella_year && meta( english, '_frascella_client' ) === ( projects[ english ].meta._frascella_client ?? '' ) && JSON.stringify( alts() ) === pictureAlts );
 finish();

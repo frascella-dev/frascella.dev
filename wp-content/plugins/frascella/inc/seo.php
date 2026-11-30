@@ -35,9 +35,11 @@ add_action('init', static function (): void {
             register_post_meta($type, $key, [
                 'type' => 'string',
                 'single' => true,
-                'show_in_rest' => true,
+                // In the REST API with what it is for: the block editor, the panel and an
+                // assistant through Concierge's MCP tools (content_update → meta) write it.
+                'show_in_rest' => ['schema' => ['type' => 'string', 'description' => $field['label']]],
                 'sanitize_callback' => 'sanitize_text_field',
-                'auth_callback' => static fn (): bool => current_user_can('edit_posts'),
+                'auth_callback' => static fn (bool $allowed, string $metaKey, int $id): bool => current_user_can('edit_post', $id),
             ]);
         }
     }

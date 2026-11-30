@@ -201,8 +201,23 @@ const SECTIONS = [
 const EMPTY_FIELDS = { kind: '', status_label: '', tags: '', client: '', role: '', callout: '', done: [], results: [], gallery: [], bar: '', shot: '', coming: '' };
 
 /** The panel's copy of a project: what it edits and compares, and what it sends. */
+/** Every picture's alt text, by id: the card's screenshot, the cover, each gallery's. */
+function altsOf( project ) {
+	const out = {};
+	const take = ( m ) => {
+		if ( m?.id && m.alt ) {
+			out[ m.id ] = { ...m.alt };
+		}
+	};
+	take( project.image );
+	take( project.cover );
+	Object.values( project.languages ).forEach( ( w ) => ( w?.fields.gallery || [] ).forEach( ( g ) => take( g.image ) ) );
+	return out;
+}
+
 function toDraft( project, languages ) {
 	return {
+		alts: altsOf( project ),
 		status: project.status,
 		image: project.image,
 		cover: project.cover,
@@ -243,6 +258,10 @@ function toPatch( before, draft ) {
 	}
 	if ( ! same( before.kinds, draft.kinds ) ) {
 		out.kinds = draft.kinds;
+	}
+	const alts = Object.fromEntries( Object.entries( draft.alts ).filter( ( [ id, a ] ) => ! same( before.alts[ id ], a ) ) );
+	if ( Object.keys( alts ).length ) {
+		out.alts = alts;
 	}
 	const languages = {};
 	Object.entries( draft.languages ).forEach( ( [ l, w ] ) => {
@@ -298,6 +317,9 @@ function Project( { id, onBack } ) {
 	const setWords = ( p ) => set( { languages: { ...draft.languages, [ lang ]: { ...words, ...p } } } );
 	const setField = ( key ) => ( value ) => setWords( { fields: { ...words.fields, [ key ]: value } } );
 	const hint = ( key ) => ( lang !== main ? draft.languages[ main ].fields[ key ] : '' );
+	// A picture's alt text is on the picture: only for one the project already has (saved).
+	const altFor = ( image ) => ( image?.id && before.alts[ image.id ] ? draft.alts[ image.id ] : null );
+	const setAlt = ( id, l, text ) => set( { alts: { ...draft.alts, [ id ]: { ...draft.alts[ id ], [ l ]: text } } } );
 
 	const save = async () => {
 		setBusy( true );
@@ -426,17 +448,17 @@ function Project( { id, onBack } ) {
 									<TextareaControl __nextHasNoMarginBottom label="In una riga" rows={ 2 } value={ words.fields.callout } placeholder={ hint( 'callout' ) } onChange={ setField( 'callout' ) } help="Il progetto in una frase, accanto al testo." />
 									<ListField label="Cosa ho fatto" values={ words.fields.done } onChange={ setField( 'done' ) } add="Aggiungi una voce" help="Una voce per riga: ognuna ha la sua spunta." />
 									<Results values={ words.fields.results } onChange={ setField( 'results' ) } />
-									<Gallery values={ words.fields.gallery } onChange={ setField( 'gallery' ) } />
+									<Gallery values={ words.fields.gallery } onChange={ setField( 'gallery' ) } lang={ lang } altFor={ altFor } onAlt={ setAlt } />
 								</div>
 							</Card>
 						</>
 					) }
 
 					{ section === 'immagini' && (
-						<Card title="Uguali in ogni lingua" subtitle="Lo screenshot della card, la copertina del caso studio e il video che ci gira sopra.">
+						<Card title="Uguali in ogni lingua" subtitle="Lo screenshot della card, la copertina del caso studio e il video che ci gira sopra. Il testo alternativo dice cosa si vede, per chi non lo vede e per la ricerca per immagini: «La home di seveninktattoo.it, …».">
 							<div className="frs-media-grid">
-								<MediaSlot label="Screenshot della card" help="Sulla card in Home e in Lavori; su telefono prende il posto della copertina." value={ draft.image } onChange={ ( image ) => set( { image } ) } />
-								<MediaSlot label="Copertina del caso studio" help="Larga (16:7), l’home del sito in una cornice da schermo. Vuota: lo screenshot della card." value={ draft.cover } onChange={ ( cover ) => set( { cover } ) } />
+								<MediaSlot label="Screenshot della card" help="Sulla card in Home e in Lavori; su telefono prende il posto della copertina." value={ draft.image } onChange={ ( image ) => set( { image } ) } languages={ languages } alts={ altFor( draft.image ) } onAlt={ setAlt } />
+								<MediaSlot label="Copertina del caso studio" help="Larga (16:7), l’home del sito in una cornice da schermo. Vuota: lo screenshot della card." value={ draft.cover } onChange={ ( cover ) => set( { cover } ) } languages={ languages } alts={ altFor( draft.cover ) } onAlt={ setAlt } />
 							</div>
 							<Videos values={ draft.video } onChange={ ( video ) => set( { video } ) } />
 						</Card>
@@ -488,7 +510,7 @@ function Results( { values, onChange } ) {
 }
 
 /** The gallery: pictures (or placeholders), each optionally in a browser bar with an address. */
-function Gallery( { values, onChange } ) {
+function Gallery( { values, onChange, lang, altFor, onAlt } ) {
 	const list = values || [];
 	const setRow = ( i, p ) => onChange( list.map( ( g, j ) => ( j === i ? { ...g, ...p } : g ) ) );
 	const move = ( i, d ) => {
@@ -505,6 +527,9 @@ function Gallery( { values, onChange } ) {
 					{ g.image ? <img src={ g.image.url } alt="" /> : <span className="frs-showcase__noimg" /> }
 					<div className="frs-gallery__fields">
 						{ g.image ? <span className="frs-muted">{ g.image.name }</span> : <TextControl { ...common } label={ `Immagine ${ i + 1 }: segnaposto` } value={ g.placeholder } placeholder="[ Screenshot della pagina Opere ]" onChange={ ( placeholder ) => setRow( i, { placeholder } ) } /> }
+						{ g.image && ( altFor( g.image ) ? (
+							<TextControl { ...common } label={ `Immagine ${ i + 1 }: testo alternativo (${ lang.toUpperCase() })` } value={ altFor( g.image )[ lang ] || '' } onChange={ ( text ) => onAlt( g.image.id, lang, text ) } />
+						) : <span className="frs-hint">Salva, poi scrivi il suo testo alternativo.</span> ) }
 						<TextControl { ...common } label={ `Immagine ${ i + 1 }: indirizzo nella barra` } value={ g.bar } placeholder="vuoto: senza barra (un telefono)" onChange={ ( bar ) => setRow( i, { bar } ) } />
 					</div>
 					<span className="frs-order">
@@ -525,7 +550,7 @@ function Gallery( { values, onChange } ) {
 }
 
 /** One picture from the media library. */
-function MediaSlot( { label, help, value, onChange } ) {
+function MediaSlot( { label, help, value, onChange, languages, alts, onAlt } ) {
 	return (
 		<div className="frs-media-slot">
 			<span className="frs-media-slot__label">{ label }</span>
@@ -536,6 +561,9 @@ function MediaSlot( { label, help, value, onChange } ) {
 			</span>
 			{ value && <span className="frs-muted">{ `${ value.name } · ${ value.width } × ${ value.height } px` }</span> }
 			<p className="frs-hint">{ help }</p>
+			{ value && ( alts ? languages.map( ( l ) => (
+				<TextControl key={ l } { ...common } label={ `Testo alternativo (${ l.toUpperCase() })` } value={ alts[ l ] || '' } onChange={ ( text ) => onAlt( value.id, l, text ) } />
+			) ) : <p className="frs-hint">Salva, poi scrivi il suo testo alternativo.</p> ) }
 		</div>
 	);
 }

@@ -7,7 +7,7 @@
  *
  *   npm run test:seo
  */
-import { BASE, check, finish, php, text } from './_harness.mjs';
+import { BASE, check, finish, php, phpValue, text } from './_harness.mjs';
 
 // A project with its case study published (its text written): none for now — every card
 // leads to the live site — and the case-study checks run again once one is.
@@ -65,7 +65,8 @@ async function sharingCard( url, html ) {
 	}
 	const en = url.startsWith( '/en/' );
 	const path = url.replace( /^\/|\/$/g, '' );
-	const own = path === '' || path === 'en' || demoArticles.includes( url ) ? `site-${ en ? 'en' : 'it' }` : path.replace( /\//g, '-' );
+	// An article with no cover and no card of its own (the demo ones) shares the blog's.
+	const own = path === '' || path === 'en' ? `site-${ en ? 'en' : 'it' }` : demoArticles.includes( url ) ? ( en ? 'en-blog' : 'blog' ) : path.replace( /\//g, '-' );
 	const file = ( images[ 0 ].match( /\/og\/([^/?]+)\.png\?v=\d+$/ ) || [] )[ 1 ];
 	check( `${ url }: its own card, cache-busted`, file === own, images[ 0 ] );
 	check( `${ url }: a card in its language`, en ? /^(site-en|en-)/.test( file || '' ) : ! /^(site-en|en-)/.test( file || '' ), file );
@@ -166,5 +167,49 @@ try {
 	}
 } finally {
 	php( "foreach (['it', 'en'] as $lang) { $t = get_term_by('slug', 'e2e-tag-' . $lang, 'post_tag'); if ($t) { wp_delete_term($t->term_id, 'post_tag'); } }" );
+}
+
+// An article's pictures: WebP sizes (the -scaled copy too), the cover as its sharing image
+// and the only one with a high priority, the text's pictures lazy; with no cover, the blog's card.
+const pictures = JSON.parse( php( `require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
+	$p = get_posts(['post_type' => 'post', 'name' => 'wordpress-o-sito-su-misura', 'lang' => '', 'numberposts' => -1]);
+	$post = 0; foreach ($p as $one) { if (!function_exists('pll_get_post_language') || pll_get_post_language($one->ID) === 'it') { $post = $one->ID; } }
+	$make = static function (int $w, int $h, string $name): int {
+		$im = imagecreatetruecolor($w, $h); imagefill($im, 0, 0, imagecolorallocate($im, 43, 54, 232));
+		$tmp = wp_tempnam($name); imagepng($im, $tmp);
+		$id = (int) media_handle_sideload(['name' => $name, 'tmp_name' => $tmp], 0, 'e2e');
+		update_post_meta($id, '_wp_attachment_image_alt', 'Fondo blu di prova');
+		return $id;
+	};
+	$cover = $make(3000, 1700, 'e2e-cover.png'); $inner = $make(1600, 900, 'e2e-inner.png');
+	$before = ['content' => get_post_field('post_content', $post), 'thumb' => (int) get_post_thumbnail_id($post), 'title' => get_post_field('post_title', $post), 'seo' => (string) get_post_meta($post, '_frascella_seo_title', true)];
+	set_post_thumbnail($post, $cover);
+	$src = wp_get_attachment_image_src($inner, 'large');
+	wp_update_post(['ID' => $post, 'post_content' => wp_slash("<!-- wp:image {\\"id\\":$inner,\\"sizeSlug\\":\\"large\\"} -->\\n<figure class=\\"wp-block-image size-large\\"><img src=\\"{$src[0]}\\" alt=\\"\\" class=\\"wp-image-$inner\\"/></figure>\\n<!-- /wp:image -->\\n\\n" . $before['content'])]);
+	$m = wp_get_attachment_metadata($cover);
+	echo json_encode(['post' => $post, 'cover' => $cover, 'inner' => $inner, 'before' => $before, 'url' => wp_make_link_relative(get_permalink($post)), 'file' => $m['file'], 'original' => wp_basename((string) wp_get_original_image_path($cover)), 'sizes' => array_values(array_unique(array_column($m['sizes'], 'mime-type'))), 'full' => wp_get_attachment_image_url($cover, 'full'), 'placeholder' => wp_make_link_relative((string) get_permalink(get_page_by_path('perche-il-sito-e-lento', OBJECT, 'post')))]);` ) );
+try {
+	check( 'a big upload is shown as its -scaled WebP, every size WebP, the original kept', /-scaled\.webp$/.test( pictures.file ) && pictures.original.endsWith( '.png' ) && pictures.sizes.join() === 'image/webp', JSON.stringify( [ pictures.file, pictures.original, pictures.sizes ] ) );
+	const page = await text( pictures.url );
+	const meta = ( name ) => ( page.match( new RegExp( `<meta (?:property|name)="${ name }" content="([^"]*)"` ) ) || [] )[ 1 ] || '';
+	check( 'an article shares with its cover (og:image, twitter:image)', meta( 'og:image' ).startsWith( pictures.full ) && meta( 'twitter:image' ) === meta( 'og:image' ) && meta( 'og:image:alt' ) === 'Fondo blu di prova', meta( 'og:image' ) );
+	const high = page.match( /<img[^>]*fetchpriority="high"[^>]*>/g ) || [];
+	check( 'only the cover has a high priority', high.length === 1 && high[ 0 ].includes( 'fd-shot-img' ), String( high.length ) );
+	const inner = ( page.match( new RegExp( `<img[^>]*wp-image-${ pictures.inner }[^>]*>` ) ) || [ '' ] )[ 0 ];
+	check( 'a picture in the text loads lazily, with no priority', inner.includes( 'loading="lazy"' ) && ! inner.includes( 'fetchpriority' ), inner.slice( 0, 160 ) );
+	const plain = await text( pictures.placeholder );
+	check( 'an article with no cover shares the blog’s card', /<meta property="og:image" content="[^"]*\/og\/blog\.png/.test( plain ) );
+
+	// The title: a long one with no SEO title goes alone; a typed SEO title keeps the brand.
+	php( `wp_update_post(['ID' => ${ pictures.post }, 'post_title' => 'Un titolo molto lungo per vedere che cosa succede quando supera la misura']); delete_post_meta(${ pictures.post }, '_frascella_seo_title');` );
+	const long = ( ( await text( pictures.url ) ).match( /<title>([^<]*)<\/title>/ ) || [] )[ 1 ] || '';
+	php( `update_post_meta(${ pictures.post }, '_frascella_seo_title', 'Titolo corto');` );
+	const short = ( ( await text( pictures.url ) ).match( /<title>([^<]*)<\/title>/ ) || [] )[ 1 ] || '';
+	check( 'a long title with no SEO title goes without the brand; an SEO title keeps it', ! long.includes( '|' ) && short === 'Titolo corto | frascella.dev', `${ long } · ${ short }` );
+} finally {
+	php( `$b = ${ phpValue( pictures.before ) }; wp_update_post(['ID' => ${ pictures.post }, 'post_content' => wp_slash($b['content']), 'post_title' => wp_slash($b['title'])]);
+		$b['seo'] === '' ? delete_post_meta(${ pictures.post }, '_frascella_seo_title') : update_post_meta(${ pictures.post }, '_frascella_seo_title', wp_slash($b['seo']));
+		$b['thumb'] > 0 ? set_post_thumbnail(${ pictures.post }, $b['thumb']) : delete_post_thumbnail(${ pictures.post });
+		wp_delete_attachment(${ pictures.cover }, true); wp_delete_attachment(${ pictures.inner }, true);` );
 }
 finish();

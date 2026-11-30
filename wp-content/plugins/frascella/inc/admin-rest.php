@@ -13,7 +13,8 @@
  *   GET        projects/{id}            one project: what every language shares, and each
  *                                       language's words
  *   PATCH      projects/{id}            the same shape, only the keys that changed; a language
- *                                       with a name and no translation yet gets one
+ *                                       with a name and no translation yet gets one; `alts`,
+ *                                       {picture id: {language: text}}, the pictures' alt text
  *   DELETE     projects/{id}            to the trash, in every language
  *   POST       projects/{id}/place      {position}: its place in the lists (1 is first), in
  *                                       every language; only the projects that moved are written
@@ -94,6 +95,8 @@ function frascella_rest_media(int $id): ?array
         'name' => wp_basename((string) get_attached_file($id)),
         'width' => (int) ($meta['width'] ?? 0),
         'height' => (int) ($meta['height'] ?? 0),
+        // A picture's alt text in every language (inc/media.php); a video has none.
+        'alt' => $image && function_exists('frascella_attachment_alts') ? frascella_attachment_alts($id) : null,
     ];
 }
 
@@ -491,6 +494,16 @@ function frascella_rest_project_patch(WP_REST_Request $req): WP_REST_Response
         foreach (['title' => '_frascella_seo_title', 'description' => '_frascella_description'] as $field => $key) {
             if (isset($words['seo']) && is_array($words['seo']) && array_key_exists($field, $words['seo'])) {
                 frascella_project_write($target, $key, sanitize_text_field((string) $words['seo'][$field]));
+            }
+        }
+    }
+
+    // The pictures' alt text, per language: on the picture, so the same everywhere it shows.
+    foreach ((array) ($in['alts'] ?? []) as $picture => $alts) {
+        $picture = (int) $picture;
+        if ($picture > 0 && is_array($alts) && wp_attachment_is_image($picture) && current_user_can('edit_post', $picture)) {
+            foreach ($alts as $lang => $alt) {
+                frascella_set_attachment_alt($picture, sanitize_key((string) $lang), (string) $alt);
             }
         }
     }
