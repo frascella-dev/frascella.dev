@@ -3,6 +3,15 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.0.3] — 2026-11-30
+
+- **A page that is not there has no canonical** (nor `og:url`): the 404 says only noindex.
+- **The manifest is `manifest.json`**, served as JSON by any server (the `.webmanifest`
+  extension went out as `application/octet-stream`).
+- **A first install keeps the projects' shared fields.** Linking a new English project made
+  Polylang copy its empty address, status, year, stack, cover and loop onto the Italian one;
+  the seed now keeps them in both languages.
+
 ## [3.0.2] — 2026-11-30
 
 - **Shorter descriptions** for the home pages (Italian and English), within the length a

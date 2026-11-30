@@ -114,6 +114,11 @@ for ( const [ url, phrase, types ] of pages ) {
 // Pages that are nobody's document say so, and robots.txt points at the sitemap.
 const missing = await text( '/questa-pagina-non-esiste/' );
 check( 'a 404 is noindex', /<meta name='robots' content='[^']*noindex/.test( missing ) );
+check( 'a 404 has no canonical', ! /rel="canonical"|property="og:url"/.test( missing ) );
+// The manifest, with a media type every server knows.
+const manifest = ( await text( '/' ) ).match( /<link rel="manifest" href="([^"]+)"/ )?.[ 1 ] ?? '';
+const manifestRes = manifest ? await fetch( manifest ) : null;
+check( 'the manifest answers as JSON', manifestRes?.ok && /json/.test( manifestRes.headers.get( 'content-type' ) ?? '' ) && ( await manifestRes.json() ).icons?.length > 0, `${ manifest } ${ manifestRes?.headers.get( 'content-type' ) }` );
 check( 'robots.txt names the sitemap', ( await text( '/robots.txt' ) ).includes( `Sitemap: ${ BASE }/wp-sitemap.xml` ) );
 
 const sitemap = await text( '/wp-sitemap.xml' );

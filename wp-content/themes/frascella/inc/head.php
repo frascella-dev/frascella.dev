@@ -226,7 +226,10 @@ add_action('wp_head', static function (): void {
     $canonical = frascella_canonical();
 
     printf('<meta name="description" content="%s" />' . "\n", esc_attr($description));
-    printf('<link rel="canonical" href="%s" />' . "\n", esc_url($canonical));
+    // A page that is not there has no canonical address.
+    if (!is_404()) {
+        printf('<link rel="canonical" href="%s" />' . "\n", esc_url($canonical));
+    }
 
     $alternates = array_values(array_filter(frascella_alternates(), static fn (array $link): bool => $link['translated']));
     if (!frascella_is_noindex() && count($alternates) > 1) {
@@ -248,7 +251,9 @@ add_action('wp_head', static function (): void {
     printf('<meta property="og:title" content="%s" />' . "\n", esc_attr($title));
     printf('<meta property="og:description" content="%s" />' . "\n", esc_attr($description));
     printf('<meta property="og:type" content="%s" />' . "\n", is_singular('post') ? 'article' : 'website');
-    printf('<meta property="og:url" content="%s" />' . "\n", esc_url($canonical));
+    if (!is_404()) {
+        printf('<meta property="og:url" content="%s" />' . "\n", esc_url($canonical));
+    }
     printf('<meta property="og:site_name" content="%s" />' . "\n", esc_attr(frascella_who()['name']));
     printf('<meta property="og:locale" content="%s" />' . "\n", esc_attr((string) (frascella_tree()['ogLocale'] ?? 'it_IT')));
     foreach ($alternates as $link) {
@@ -483,6 +488,8 @@ add_action('wp_head', static function (): void {
     printf('<link rel="icon" href="%s" sizes="48x48" />' . "\n", esc_url($dir . 'favicon.ico'));
     printf('<link rel="icon" href="%s" type="image/svg+xml" />' . "\n", esc_url($dir . 'favicon.svg'));
     printf('<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url($dir . 'apple-touch-icon.png'));
-    printf('<link rel="manifest" href="%s" />' . "\n", esc_url($dir . 'site.webmanifest'));
+    // .json, not .webmanifest: a server that does not know the newer extension sends it as
+    // application/octet-stream; every server knows .json.
+    printf('<link rel="manifest" href="%s" />' . "\n", esc_url($dir . 'manifest.json'));
     echo '<meta name="theme-color" content="' . esc_attr(frascella_color('bone')) . '" />' . "\n";
 }, 3);

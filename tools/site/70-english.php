@@ -354,6 +354,12 @@ if (post_type_exists('progetto')) {
         }
         $where = 'project ' . $project->post_name;
         $existing = (int) (pll_get_post($project->ID, 'en') ?: 0);
+        // Read before the translation exists: linking a new, empty translation makes Polylang
+        // copy its (empty) synced fields onto the original.
+        $values = [];
+        foreach (array_keys($fields) as $name) {
+            $values[$name] = (string) get_post_meta($project->ID, '_frascella_' . $name, true);
+        }
         $id = $translate($project->ID, [
             // A project's name is its name in every language.
             'post_title' => $project->post_title,
@@ -366,10 +372,13 @@ if (post_type_exists('progetto')) {
             continue;
         }
         $fresh = $existing <= 0;
-        foreach (array_keys($fields) as $name) {
-            $value = (string) get_post_meta($project->ID, '_frascella_' . $name, true);
+        foreach ($values as $name => $value) {
             if ($fresh || $rebuild || get_post_meta($id, '_frascella_' . $name, true) === '') {
                 update_post_meta($id, '_frascella_' . $name, !empty($fields[$name]['sync']) ? $value : $en($value, "$where $name"));
+            }
+            // And the original keeps what it had.
+            if ($value !== '' && (string) get_post_meta($project->ID, '_frascella_' . $name, true) !== $value) {
+                update_post_meta($project->ID, '_frascella_' . $name, $value);
             }
         }
         $terms = array_values(array_filter(array_map(static fn (int $t): int => (int) ($kinds[$t] ?? 0), wp_get_object_terms($project->ID, 'tipologia', ['fields' => 'ids']) ?: [])));
