@@ -74,14 +74,20 @@ export function spline(pts, n = 16) {
 }
 
 // Catmull-Rom through control points that close on themselves → dense closed loop (the
-// first point not repeated): an outline with no seam, for a fill and for lap().
+// first point not repeated): an outline with no seam, for a fill and for lap(). Centripetal
+// (alpha 0.5): with control points unevenly spaced, a tight concave corner (between two
+// fingers) neither overshoots nor loops on itself, which would leave a hole in the fill.
 export function loop(pts, n = 10) {
   const N = pts.length, g = (i) => pts[((i % N) + N) % N], out = [];
+  const knot = (a, b) => Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])) || 1e-4;
+  const lerp = (a, b, ta, tb, t) => [0, 1].map((j) => ((tb - t) * a[j] + (t - ta) * b[j]) / (tb - ta));
   for (let i = 0; i < N; i++) {
     const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+    const t1 = knot(p0, p1), t2 = t1 + knot(p1, p2), t3 = t2 + knot(p2, p3);
     for (let k = 0; k < n; k++) {
-      const t = k / n, t2 = t * t, t3 = t2 * t;
-      out.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+      const t = t1 + ((t2 - t1) * k) / n;
+      const a1 = lerp(p0, p1, 0, t1, t), a2 = lerp(p1, p2, t1, t2, t), a3 = lerp(p2, p3, t2, t3, t);
+      out.push(lerp(lerp(a1, a2, 0, t2, t), lerp(a2, a3, t1, t3, t), t1, t2, t));
     }
   }
   return out;

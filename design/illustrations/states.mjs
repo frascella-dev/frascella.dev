@@ -106,30 +106,50 @@ export function forbidden(K = 0.7, { hand = true } = {}) {
     return s.svg('0 0 520 400', 'frascella.dev · a page with a password: a closed door behind a velvet rope. Generated, marker with pressure.');
   }
 
-  // the hand: one finger up, it wags (.fd-ill-wag). A right hand, palm to us: the index
-  // tapers to a round tip with two joint creases; middle, ring and little finger curl into
-  // the fist, three knuckles that bulge on its right; the thumb folds across them, its nail
-  // showing; the wrist goes into the sweater's cuff, drawn last, so the arm wags with it.
+  // the hand: one finger up, it wags (.fd-ill-wag). A left hand, palm to us, drawn from
+  // life: the index finger as long as the palm and a quarter of its width, creased at its
+  // joints; middle, ring and little finger curled, side by side, their knuckles along the
+  // top of the fist and their nails where the tips press into the palm; the thumb folded
+  // across the middle finger, its nail showing; the palm's creases; the wrist, narrower
+  // than the palm, into the sweater's cuff (drawn last, inside the group, so the arm wags).
   s.group('fd-ill-wag', () => {
+    const line = (pts, w, d, t, prof = { s: 0.6, e: 0.4 }) => s.stroke(pts, { c: 'ink', w, wob: 0.15, d: T(d), t: T(t), prof });
     const hand = loop([
-      [415, 138], [427, 141], [431, 156], [432, 200], [433, 232],
-      [444, 229], [465, 229], [479, 236], [481, 250], [471, 262],
-      [482, 270], [483, 284], [472, 291], [478, 299], [474, 311], [462, 318],
-      [460, 334], [410, 336], [403, 318],
-      [392, 298], [391, 274], [395, 252], [398, 234], [397, 200], [398, 156], [403, 142],
+      [406, 143], [416, 147], [419, 160], [420, 198], [420.8, 214], [422.8, 219.3],
+      [425.8, 216.2], [433, 213.5], [441, 217], [443.5, 221.5], [446, 221.8],
+      [449, 218.5], [456, 217], [462.5, 221], [465, 226], [467.5, 226.8],
+      [471, 228.3], [476, 231], [480, 239], [481, 252],
+      [482, 272], [478, 293], [467, 315], [463, 334], [409, 336], [402, 316],
+      [391, 297], [388, 272], [391, 250], [395, 230], [395, 198], [396, 160], [398, 148],
     ]);
-    s.shape(hand.filter((_, i) => i % 2 === 0), { c: 'bone', d: T(2420) });
-    // the curled fingers parted, then the index finger's joints
-    [[[473, 262], [459, 263.5], [445, 262]], [[474, 291], [462, 292.5], [450, 291]]].forEach((pts, i) =>
-      s.stroke(pts, { c: 'ink', w: 3, wob: 0.2, d: T(2900 + i * 80), t: T(160), prof: { s: 0.9, e: 0.4 } }));
-    [[[401, 200], [408, 202], [416, 200.5]], [[401, 168], [407, 169.5], [414, 168.5]]].forEach((pts, i) =>
-      s.stroke(pts, { c: 'ink', w: 2.4, wob: 0, d: T(3060 + i * 80), t: T(120), prof: { s: 0.7, e: 0.5 } }));
-    // the thumb, folded across the fist from the heel of the hand
-    const thumb = [[407, 281], [425, 266], [443, 255], [456, 250], [465, 257], [461, 269], [447, 278], [431, 290], [417, 299]];
-    s.shape(loop([...thumb, [402, 298]]).filter((_, i) => i % 2 === 0), { c: 'bone', d: T(3150) });
-    s.stroke(lap(hand, { start: 0.62, over: 0.04, drift: 1 }), { dense: true, c: 'ink', w: 4.6, d: T(2480), t: T(760), res: 5, prof: { a: 0.04, b: 0.08 } });
-    s.stroke(thumb, { c: 'ink', w: 4, wob: 0.3, d: T(3180), t: T(380), prof: { s: 0.3, e: 0.5, a: 0.12, b: 0.12 } });
-    s.stroke(rrect(446, 253, 13, 10, 4, { over: 0.08, drift: 1, start: 0.6, rot: -28, rr }), { dense: true, c: 'ink', w: 2.2, d: T(3420), t: T(160), res: 4, prof: { s: 0.7, e: 0.6 } });
+    s.shape(hand, { c: 'bone', d: T(2420) });
+    // the crease around the heel of the thumb
+    line([[414, 282], [411, 296], [413, 308], [418, 318]], 2, 2920, 220);
+    // the curled fingers: parted above the thumb, their tips pressed into the palm below
+    // it (the middle one's under the thumb), wrinkles over the knuckles
+    // each curled finger closed: the line that parts it from the next runs down into the
+    // round of its tip (ring, then little finger; the middle one's tip shows under the thumb)
+    line([[444.8, 223], [445, 238], [446, 250], [450, 259], [455, 262], [460, 258], [463, 250], [465.5, 240], [466.2, 228]], 2.6, 2900, 300, { s: 0.6, e: 0.6 });
+    line([[465, 247], [468, 256], [473, 260], [477, 256], [480, 249]], 2.6, 3060, 150, { s: 0.6, e: 0.5 });
+    line([[424, 258], [432, 264], [441, 259]], 2.6, 3000, 150, { s: 0.6, e: 0.5 });
+    [[[450, 256], [454, 257.5], [458, 256]], [[470, 254], [473, 255.2], [476, 254]]].forEach((pts, i) =>
+      line(pts, 1.5, 3180 + i * 50, 80, { s: 0.7, e: 0.7 }));
+    [[[428, 224], [432, 222.5], [436, 224]], [[450, 227], [454, 225.5], [458, 227]], [[468, 236], [471, 234.8], [474, 236]]].forEach((pts, i) =>
+      line(pts, 1.6, 3080 + i * 50, 90, { s: 0.6, e: 0.6 }));
+    // the index finger's creases: at its base, at the middle joint (double), at the last
+    line([[397, 229], [408, 231], [419, 229]], 2.2, 3040, 130);
+    line([[397, 195], [405, 197.5], [413, 196]], 2, 3100, 110);
+    line([[399, 200.5], [406, 202.5], [414, 201]], 1.6, 3140, 100);
+    line([[399, 168], [405, 169.5], [411, 168.5]], 1.8, 3180, 100);
+    // the thumb, folded across the middle finger from the heel of the hand
+    const thumb = [[401, 257], [418, 245], [435, 237], [448, 234], [458, 239], [458, 251], [446, 259], [428, 267], [413, 280]];
+    s.shape(loop([...thumb, [398, 272]]).filter((_, i) => i % 2 === 0), { c: 'bone', d: T(3150) });
+    s.stroke(lap(hand, { start: 0.66, over: 0.04, drift: 1 }), { dense: true, c: 'ink', w: 4.2, d: T(2480), t: T(820), res: 5, prof: { a: 0.04, b: 0.08 } });
+    s.stroke(thumb, { c: 'ink', w: 3.8, wob: 0.3, d: T(3200), t: T(380), prof: { s: 0.3, e: 0.5, a: 0.12, b: 0.12 } });
+    // its nail, the cuticle's arc, and the wrinkles over its joint
+    line([[454, 236.5], [445, 237.5], [440.5, 242], [443, 247], [455, 247.8]], 2.1, 3440, 180, { s: 0.7, e: 0.6 });
+    line([[425, 243], [427, 250], [426, 258]], 1.6, 3500, 90, { s: 0.6, e: 0.6 });
+    line([[429, 242], [431, 249], [430, 256]], 1.4, 3540, 80, { s: 0.6, e: 0.6 });
     // the cuff over the wrist
     s.shape(rrFill(398, 316, 76, 82, 10, { rot: -3, rr }), { c: 'ink', d: T(2350) });
     s.stroke([[402, 334], [436, 333], [470, 331]], { c: 'sand', w: 2.4, wob: 0.2, d: T(2450), t: T(200), prof: { s: 0.9, e: 0.8 } });
