@@ -21,14 +21,28 @@
 
 defined('ABSPATH') || exit;
 
-/* The categories, in the order of the chips. */
+/*
+ * The categories, in the order of the chips, each with its description: the sentence under
+ * the category page's title and its meta description (120–160 characters). Written once,
+ * when a category has none: the owner's own wording, typed later, is kept.
+ */
 $cats = [];
-foreach (['wordpress' => 'WordPress', 'prestazioni' => 'Prestazioni', 'seo' => 'SEO', 'backend' => 'Backend', 'sviluppo-web' => 'Sviluppo web'] as $slug => $name) {
+$categories = [
+    'wordpress' => ['WordPress', 'WordPress nella pratica: quando conviene sceglierlo, come tenerlo sicuro e aggiornato, cosa fare quando PHP arriva a fine supporto o un plugin ha una falla.'],
+    'prestazioni' => ['Prestazioni', 'Perché un sito è lento e come si rende più veloce: immagini, cache, hosting e Core Web Vitals, con le correzioni che contano per chi lo visita.'],
+    'seo' => ['SEO', "Farsi trovare su Google, soprattutto da chi cerca in zona: SEO locale, Search Console, aggiornamenti di Google e come leggere i dati prima di cambiare qualcosa."],
+    'backend' => ['Backend', "Quello che sta dietro un sito o un'app: server, API, database e container, con le scelte che faccio nei progetti piccoli e il motivo di ciascuna."],
+    'sviluppo-web' => ['Sviluppo web', "Come nasce un sito o un'app su misura: costi, tempi, accessibilità, obblighi di legge e cosa chiedere a chi lo costruisce prima di firmare un preventivo."],
+];
+foreach ($categories as $slug => [$name, $description]) {
     $term = get_term_by('slug', $slug, 'category');
     if ($term instanceof WP_Term) {
         $cats[$slug] = (int) $term->term_id;
+        if (trim($term->description) === '') {
+            wp_update_term($cats[$slug], 'category', ['description' => $description]);
+        }
     } else {
-        $made = wp_insert_term($name, 'category', ['slug' => $slug]);
+        $made = wp_insert_term($name, 'category', ['slug' => $slug, 'description' => $description]);
         $cats[$slug] = is_array($made) ? (int) $made['term_id'] : 0;
     }
     if ($cats[$slug] > 0 && function_exists('pll_set_term_language')) {

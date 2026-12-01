@@ -102,7 +102,7 @@ if (function_exists('chiaro_save_group') && function_exists('chiaro_insert_quest
 if (!empty($pages['servizi'])) {
     frascella_seed_layout((int) $pages['servizi'], [
         ['page-head', [
-            'title' => 'Cosa posso <mark>fare</mark> per te',
+            'title' => 'Siti web, app e backend: cosa posso <mark>fare</mark> per te',
             'lede' => 'Dal sito vetrina alla piattaforma su misura, con un solo interlocutore per design, codice e messa online.',
         ]],
         ['services', ['layout' => 'cards']],

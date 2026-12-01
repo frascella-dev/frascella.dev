@@ -16,7 +16,7 @@ const path = ( type, slug ) => php( `$p = get_page_by_path('${ slug }', OBJECT, 
 const pages = [
 	[ '/', null, [ 'ProfessionalService', 'Person', 'WebSite' ] ],
 	[ '/lavori/', 'Lavori', [ 'CollectionPage', 'BreadcrumbList' ] ],
-	[ '/servizi/', 'Servizi', [ 'BreadcrumbList' ] ],
+	[ '/servizi/', 'Sviluppo siti web e app a Taranto', [ 'BreadcrumbList' ] ],
 	[ '/servizi/siti-web-taranto/', 'Realizzazione siti web a Taranto', [ 'Service', 'BreadcrumbList' ] ],
 	[ '/servizi/wordpress-taranto/', 'Siti WordPress ed e-commerce a Taranto', [ 'Service', 'BreadcrumbList' ] ],
 	[ '/servizi/web-app-puglia/', 'Web app e gestionali su misura in Puglia', [ 'Service', 'BreadcrumbList' ] ],
@@ -33,7 +33,7 @@ const english = ( type, slug ) => php( `$p = get_page_by_path('${ slug }', OBJEC
 pages.push(
 	[ '/en/', null, [ 'ProfessionalService', 'Person', 'WebSite' ] ],
 	[ '/en/work/', 'Work', [ 'CollectionPage', 'BreadcrumbList' ] ],
-	[ '/en/services/', 'Services', [ 'BreadcrumbList' ] ],
+	[ '/en/services/', 'Website and app development in Taranto', [ 'BreadcrumbList' ] ],
 	[ '/en/services/websites-taranto/', 'Custom websites in Taranto', [ 'Service', 'BreadcrumbList' ] ],
 	[ '/en/services/wordpress-taranto/', 'WordPress websites and e-commerce in Taranto', [ 'Service', 'BreadcrumbList' ] ],
 	[ '/en/services/web-apps-puglia/', 'Web apps and management software in Puglia', [ 'Service', 'BreadcrumbList' ] ],
@@ -213,17 +213,32 @@ try {
 		wp_delete_attachment(${ pictures.cover }, true); wp_delete_attachment(${ pictures.inner }, true);` );
 }
 
-// A category with no description of its own says what it holds, in its language.
+// A category's description is the sentence under its title and its meta description; one
+// with none says what it holds, in its language, instead of repeating the Home's.
 const categories = JSON.parse( php( `$out = [];
 	foreach (['it', 'en'] as $lang) {
 		foreach (get_terms(['taxonomy' => 'category', 'lang' => $lang, 'hide_empty' => true]) as $t) {
-			if (trim($t->description) === '') { $out[] = [$lang, wp_make_link_relative(get_term_link($t)), $t->name]; break; }
+			$out[] = ['lang' => $lang, 'id' => $t->term_id, 'url' => wp_make_link_relative(get_term_link($t)), 'name' => $t->name, 'description' => $t->description];
+			break;
 		}
 	}
 	echo json_encode($out);` ) );
-for ( const [ lang, url, name ] of categories ) {
-	const description = ( ( await text( url ) ).match( /<meta name="description" content="([^"]*)"/ ) || [] )[ 1 ] || '';
-	check( `${ url }: a description of its own, in its language`, description.startsWith( lang === 'en' ? 'Articles on ' : 'Gli articoli su ' ) && description.includes( name ), description );
+for ( const c of categories ) {
+	try {
+		if ( c.description.trim() !== '' ) {
+			const html = await text( c.url );
+			const meta = ( html.match( /<meta name="description" content="([^"]*)"/ ) || [] )[ 1 ] || '';
+			const lede = ( html.match( /<p class="fd-lede">([^<]*)</ ) || [] )[ 1 ] || '';
+			// The same words; WordPress curls the meta's apostrophes (wptexturize), the lede keeps them.
+			const flat = ( t ) => t.replace( /&#8217;|&#039;|’/g, "'" ).replace( /&amp;/g, '&' ).trim();
+			check( `${ c.url }: its description under the title and in the meta`, flat( meta ) === flat( c.description ) && flat( lede ) === flat( c.description ), `${ meta.slice( 0, 60 ) } · ${ lede.slice( 0, 60 ) }` );
+		}
+		php( `wp_update_term(${ c.id }, 'category', ['description' => '']);` );
+		const description = ( ( await text( c.url ) ).match( /<meta name="description" content="([^"]*)"/ ) || [] )[ 1 ] || '';
+		check( `${ c.url }: with no description, one in its language`, description.startsWith( c.lang === 'en' ? 'Articles on ' : 'Gli articoli su ' ) && description.includes( c.name ), description );
+	} finally {
+		php( `wp_update_term(${ c.id }, 'category', ['description' => wp_slash(${ phpValue( c.description ) })]);` );
+	}
 }
 
 // The English page of an article shows the English alt of a picture the Italian text described.
@@ -252,6 +267,7 @@ for ( const url of [ '/', '/en/', '/blog/' ] ) {
 	const head = html.slice( 0, html.indexOf( '</head>' ) );
 	check( `${ url }: no Polylang stylesheet`, ! /id='pll-[a-z-]+-css'/.test( head ) );
 	check( `${ url }: jQuery not in the head`, ! /jquery(\.min)?\.js/.test( head ) );
+	check( `${ url }: no Elementor script (the preview keeps them)`, ! /id="(elementor-frontend|elementor-pro-frontend|pro-elements-handlers)-js"/.test( html ), ( html.match( /id="[a-z-]*elementor[a-z-]*-js"/g ) || [] ).join( ' ' ) );
 	check( `${ url }: Elementor's small stylesheets in the page`, ! /id='(frascella-elementor|elementor-post-\d+)-css'/.test( head ) && head.includes( 'id="frascella-elementor-inline-css"' ) );
 	check( `${ url }: the text's font preloaded`, /<link rel="preload" href="[^"]*\/Archivo-Variable-[^"]*\.woff2" as="font" type="font\/woff2" crossorigin \/>/.test( head ) );
 	const ids = new Set( [ ...html.matchAll( /<path id="(fd-p-[0-9a-f]{8})"/g ) ].map( ( m ) => m[ 1 ] ) );

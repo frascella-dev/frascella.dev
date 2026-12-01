@@ -21,22 +21,45 @@ export function initKinetic(root: ParentNode = document): void {
         kin.dataset.ready = "true";
         const letters: Letter[] = [...word.querySelectorAll<HTMLElement>(":scope > span")].map((el) => ({ el, f: 0, last: -1 }));
 
+        // The size that fills 96.5% of the column. The letters are measured on a hidden copy
+        // of the word at 100px, outside the column: the word's own letters, inside a size
+        // container, can report the widths of an earlier size after the size changes (seen
+        // under reduced motion, where nothing else touches them), and a fit read from them
+        // overflows the column by 20% and more.
         const fit = () => {
-            if (!kin.isConnected) {
-                window.removeEventListener("resize", fit);
-                return;
-            }
-            word.style.fontSize = "";
             const cs = getComputedStyle(kin);
             const avail = kin.clientWidth - parseFloat(cs.paddingLeft || "0") - parseFloat(cs.paddingRight || "0");
+            const copy = word.cloneNode(true) as HTMLElement;
+            copy.removeAttribute("id");
+            copy.setAttribute("aria-hidden", "true");
+            copy.style.cssText = "position:absolute;left:-10000px;top:0;visibility:hidden;font-size:100px;width:auto";
+            for (const el of copy.querySelectorAll<HTMLElement>(":scope > span")) el.removeAttribute("style");
+            document.body.append(copy);
             let sum = 0;
-            for (const l of letters) sum += l.el.getBoundingClientRect().width;
-            const fs = parseFloat(getComputedStyle(word).fontSize);
-            if (sum > 0 && avail > 0 && fs > 0) word.style.fontSize = ((fs * avail * 0.965) / sum).toFixed(2) + "px";
+            for (const el of copy.querySelectorAll<HTMLElement>(":scope > span")) sum += el.getBoundingClientRect().width;
+            copy.remove();
+            if (sum > 0 && avail > 0) word.style.fontSize = ((100 * avail * 0.965) / sum).toFixed(2) + "px";
+        };
+        let frame = 0;
+        const refit = () => {
+            if (!kin.isConnected) {
+                window.removeEventListener("resize", refit);
+                document.fonts?.removeEventListener("loadingdone", refit);
+                return;
+            }
+            if (!frame) {
+                frame = requestAnimationFrame(() => {
+                    frame = 0;
+                    fit();
+                });
+            }
         };
         fit();
-        document.fonts?.ready.then(fit);
-        window.addEventListener("resize", fit);
+        // `ready` can settle before the preloaded face is applied to the word: fit again
+        // whenever a font finishes loading, too.
+        document.fonts?.ready.then(refit);
+        document.fonts?.addEventListener("loadingdone", refit);
+        window.addEventListener("resize", refit);
 
         if (reducedMotion() || letters.length === 0) continue;
         let lens: { x: number; y: number } | null = null;

@@ -67,6 +67,28 @@ add_action('wp_enqueue_scripts', static function (): void {
  */
 add_filter('pre_option_elementor_css_print_method', static fn (): string => 'internal');
 
+/*
+ * Elementor's and Elementor Pro's scripts stay out of a public page. They run the widgets
+ * that need a script (tabs, carousels, popups, sticky and motion effects, entrance
+ * animations, Pro's forms), and this site uses none of them: its pages are containers,
+ * Headings and Text Editors with the theme's classes, and this plugin's widgets, whose
+ * motion is the theme's own script. About 90 KB of JavaScript, and jQuery with it, that
+ * no public page runs. Elementor's editor preview keeps them all: the editor drives the
+ * page through them. A page that one day uses such a widget: return true from
+ * `frascella_elementor_scripts`.
+ */
+add_action('wp_print_footer_scripts', static function (): void {
+    $elementor = class_exists('\Elementor\Plugin') ? \Elementor\Plugin::$instance : null;
+    $preview = isset($_GET['elementor-preview']) // phpcs:ignore WordPress.Security.NonceVerification
+        || (isset($elementor->preview) && $elementor->preview->is_preview_mode());
+    if ($preview || is_admin() || apply_filters('frascella_elementor_scripts', false)) {
+        return;
+    }
+    foreach (['elementor-frontend', 'elementor-pro-frontend', 'pro-elements-handlers'] as $handle) {
+        wp_dequeue_script($handle);
+    }
+}, 1);
+
 add_action('elementor/editor/after_enqueue_styles', static function (): void {
     wp_enqueue_style('frascella-elementor-editor', FRASCELLA_URL . 'assets/elementor.css', [], FRASCELLA_VERSION);
 });

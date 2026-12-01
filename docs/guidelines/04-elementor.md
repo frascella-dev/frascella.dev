@@ -28,6 +28,10 @@ controls answer "which content"; the look is the stylesheet's.
   - It is printed in the page, not linked, and Elementor's «CSS print method» is always
     «internal» (`inc/elementor.php`): small stylesheets are not worth a request each
     before the first paint.
+- **Elementor's scripts stay out of public pages** (`inc/elementor.php`): they run widgets
+  this site does not use (tabs, carousels, popups, sticky and motion effects, entrance
+  animations). The editor preview keeps them. Before using such a widget, return true from
+  `frascella_elementor_scripts` (for that page, or everywhere).
 - **A native Heading inherits** its font, size, colour and spacing from its wrapper, so
   `display` on the widget is enough. Without that rule the `<h2>` inside is the browser's
   default size.

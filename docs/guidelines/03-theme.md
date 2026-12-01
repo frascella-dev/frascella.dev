@@ -60,7 +60,8 @@ Every word the theme says lives in `inc/content/{lang}.php`. See
 - three stylesheets: Elementor's frontend, the theme's bundle, Elementor's base for desktop;
 - Polylang's switcher styles are dequeued (`inc/cleanup.php`): the header draws its own;
 - jQuery waits at the end of the page (`inc/cleanup.php`); WordPress brings it back to the
-  head by itself if a head script ever depends on it;
+  head by itself if a head script ever depends on it. On a public page nothing loads it at
+  all: Elementor's scripts stay out (the plugin, [04 · Elementor](04-elementor.md));
 - the text's font is preloaded (`inc/assets.php`), found in Vite's manifest.
 
 **The doodles' paths are written once per page**, in a sprite printed at `wp_footer`

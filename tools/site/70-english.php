@@ -71,7 +71,7 @@ $frascella_en = array_merge($frascella_en, [
     "~Ogni progetto parte da due domande:\nchi deve trovarti,\n~e cosa deve fare <u>quando ti trova</u>?" => "~Every project starts from two questions:\nwho needs to find you,\n~and what should they do <u>when they find you</u>?",
 
     // Servizi → Services, and the landing page (30-services.php)
-    'Cosa posso <mark>fare</mark> per te' => 'What I can <mark>do</mark> for you',
+    'Siti web, app e backend: cosa posso <mark>fare</mark> per te' => 'Websites, apps and backends: what I can <mark>do</mark> for you',
     'Dal sito vetrina alla piattaforma su misura, con un solo interlocutore per design, codice e messa online.' => 'From a showcase website to a custom platform, with one person for design, code and going live.',
     'Quattro passaggi, sempre gli stessi. Sai in ogni momento cosa sto facendo e cosa serve da te.' => 'Four steps, always the same. At any moment you know what I’m doing and what I need from you.',
     'Siti web su misura a <mark>Taranto</mark>' => 'Custom websites in <mark>Taranto</mark>',
@@ -121,6 +121,12 @@ $frascella_en = array_merge($frascella_en, [
     'App' => 'Apps',
     'Prestazioni' => 'Performance',
     'Sviluppo web' => 'Web development',
+    // Their descriptions (50-blog.php).
+    'WordPress nella pratica: quando conviene sceglierlo, come tenerlo sicuro e aggiornato, cosa fare quando PHP arriva a fine supporto o un plugin ha una falla.' => 'WordPress in practice: when it is the right choice, how to keep it secure and up to date, and what to do when PHP reaches end of life or a plugin has a flaw.',
+    'Perché un sito è lento e come si rende più veloce: immagini, cache, hosting e Core Web Vitals, con le correzioni che contano per chi lo visita.' => 'Why a website is slow and how to make it faster: images, caching, hosting and Core Web Vitals, with the fixes that matter to the people visiting it.',
+    "Farsi trovare su Google, soprattutto da chi cerca in zona: SEO locale, Search Console, aggiornamenti di Google e come leggere i dati prima di cambiare qualcosa." => 'Getting found on Google, especially by people searching nearby: local SEO, Search Console, Google updates and how to read the data before changing anything.',
+    "Quello che sta dietro un sito o un'app: server, API, database e container, con le scelte che faccio nei progetti piccoli e il motivo di ciascuna." => 'What sits behind a website or an app: servers, APIs, databases and containers, with the choices I make on small projects and the reason for each one.',
+    "Come nasce un sito o un'app su misura: costi, tempi, accessibilità, obblighi di legge e cosa chiedere a chi lo costruisce prima di firmare un preventivo." => 'How a custom website or app comes together: costs, timelines, accessibility, legal duties and what to ask whoever builds it before you sign a quote.',
 
     // The footer's Servizi menu (10-basics.php).
     'Siti web a Taranto' => 'Websites in Taranto',
@@ -298,7 +304,7 @@ $copy_layout = static function (int $from, int $to, bool $rebuild) use ($en, $en
 $frascella_en_pages = [
     'home' => ['Home', 'home', '', 'Custom websites and apps in Taranto, Puglia: I design and build fast websites and apps that are easy to find on Google and easy to update.', ''],
     'lavori' => ['Work', 'work', '', 'Websites for local businesses, software products, apps in development: for each one, the problem to solve, the choices made and what changed afterwards.', 'Work — websites and apps I’ve built'],
-    'servizi' => ['Services', 'services', '', 'Custom websites, WordPress, web apps and backends: from a showcase website to a custom platform, with one person for design, code and going live.', 'Services — websites, WordPress, web apps and backends in Taranto'],
+    'servizi' => ['Services', 'services', '', 'Custom websites, WordPress, web apps and backends: from a showcase website to a custom platform, with one person for design, code and going live.', 'Website and app development in Taranto'],
     'taranto' => ['Custom websites in Taranto', 'websites-taranto', 'servizi', 'Custom websites for businesses and professionals in the province of Taranto, Puglia: fast, easy to update and built to show up on Google.', 'Custom websites in Taranto, Puglia'],
     'blog' => ['Blog', 'blog', '', 'Practical guides on websites, WordPress, speed and local SEO. Written for the people who have to decide, not only for those who code.', 'Blog — websites, WordPress and local SEO'],
     'chi' => ['About', 'about', '', 'Emanuele Frascella, software engineer in Taranto: who I am, how I work and which tools I use.', 'About — Emanuele Frascella, software engineer in Taranto'],
@@ -420,6 +426,14 @@ foreach (get_terms(['taxonomy' => 'category', 'hide_empty' => false, 'lang' => '
     $name = $en($term->name, 'category');
     $slug = sanitize_title($name);
     $cats_en[$term->slug] = $translate_term($term->term_id, 'category', $name, get_term_by('slug', $slug, 'category') ? $slug . '-en' : $slug);
+    // Its description, translated, when the English one has none yet.
+    $english_term = $cats_en[$term->slug] > 0 ? get_term($cats_en[$term->slug], 'category') : null;
+    if ($english_term instanceof WP_Term && trim($english_term->description) === '' && trim($term->description) !== '') {
+        $description = $en($term->description, 'category description');
+        if ($description !== '') {
+            wp_update_term($english_term->term_id, 'category', ['description' => $description]);
+        }
+    }
 }
 
 $main = get_page_by_path('wordpress-o-sito-su-misura', OBJECT, 'post');

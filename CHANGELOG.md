@@ -3,6 +3,25 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.4.0] — 2026-12-01
+
+- **No Elementor script on a public page.** Elementor's and Elementor Pro's frontend scripts
+  (about 90 KB, and jQuery with them) run widgets this site does not use: tabs, carousels,
+  popups, sticky and motion effects. A public page now loads only the theme's script;
+  Elementor's editor preview keeps them all. A page that one day needs them: return true
+  from `frascella_elementor_scripts`.
+- **The name under the Home's hero fits its column at load.** It was fitted from letters
+  that could still report the widths of an earlier size, and came out up to 20% wider than
+  its column (clipped) until the window was resized; Elementor's script had hidden it by
+  firing a resize. The letters are now measured on a hidden copy of the word.
+- **Categories introduce themselves.** Each category has a description, in Italian and in
+  English: the sentence under its title and its meta description (tools/site/; written only
+  where a category has none).
+- **The Servizi page names what it offers.** Its H1 is «Siti web, app e backend: cosa posso
+  fare per te» («Websites, apps and backends: what I can do for you») and its search title
+  «Sviluppo siti web e app a Taranto» («Website and app development in Taranto»), 49 and 54
+  characters with the brand, instead of 74 and 79.
+
 ## [3.3.0] — 2026-12-01
 
 - **A lighter `<head>`.** Before the first paint a page now waits for three stylesheets

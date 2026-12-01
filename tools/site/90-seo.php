@@ -15,7 +15,7 @@ defined('ABSPATH') || exit;
 $seo = [
     // path => [title phrase, service, area, description]
     'lavori' => ['Lavori — siti web e app realizzati'],
-    'servizi' => ['Servizi — siti web, WordPress, web app e backend a Taranto'],
+    'servizi' => ['Sviluppo siti web e app a Taranto'],
     'servizi/siti-web-taranto' => ['Realizzazione siti web a Taranto', 'Realizzazione di siti web su misura', 'Taranto', 'Realizzazione di siti web su misura per attività, professionisti e studi della provincia di Taranto: veloci, facili da aggiornare e pensati per Google.'],
     'blog' => ['Blog — siti web, WordPress e SEO locale'],
     'chi-sono' => ['Chi sono — Emanuele Frascella, software engineer a Taranto'],
