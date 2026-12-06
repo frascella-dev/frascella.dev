@@ -29,7 +29,7 @@ function frascella_admin_views(): array
 add_action('admin_menu', static function (): void {
     $render = static function (): void {
         $page = sanitize_key(wp_unslash((string) ($_GET['page'] ?? ''))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which menu page is open; nothing is changed.
-        printf('<div class="wrap frs-wrap"><div id="frs-app" data-view="%s"></div></div>', esc_attr(frascella_admin_views()[$page][0] ?? 'lavori'));
+        printf('<div class="wrap banco-wrap frs-wrap"><div id="frs-app" data-view="%s"></div></div>', esc_attr(frascella_admin_views()[$page][0] ?? 'lavori'));
     };
     $svg = (string) file_get_contents(FRASCELLA_DIR . 'assets/menu-icon.svg'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- our own icon.
     $hooks = [add_menu_page(__('frascella.dev', 'frascella'), __('frascella.dev', 'frascella'), 'edit_posts', 'frascella', $render, 'data:image/svg+xml;base64,' . base64_encode($svg), 3)];
@@ -96,5 +96,5 @@ function frascella_admin_assets(): void
             'concierge' => defined('CONCIERGE_VERSION') || class_exists('Concierge\\Plugin'),
         ]) . ';', 'before');
     });
-    add_filter('admin_body_class', static fn (string $classes): string => "$classes frs-screen");
+    add_filter('admin_body_class', static fn (string $classes): string => "$classes banco-screen frs-screen");
 }

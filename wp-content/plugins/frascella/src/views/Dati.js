@@ -54,7 +54,7 @@ export default function Dati() {
 
 	if ( ! draft ) {
 		return (
-			<div className="frs-app">
+			<div className="banco-app">
 				<Header view="dati" title="Dati" />
 				{ notice ? <Notice status="error" isDismissible={ false }>{ notice.text }</Notice> : <Loading /> }
 			</div>
@@ -62,11 +62,11 @@ export default function Dati() {
 	}
 
 	return (
-		<div className="frs-app">
+		<div className="banco-app">
 			<Header view="dati" title="Dati" actions={ <Button variant="primary" onClick={ save } isBusy={ busy } disabled={ busy || ! dirty }>{ dirty ? 'Salva le modifiche' : 'Salvato' }</Button> } />
-			{ notice && <Notice status={ notice.status } onRemove={ () => setNotice( null ) } className="frs-notice">{ notice.text }</Notice> }
+			{ notice && <Notice status={ notice.status } onRemove={ () => setNotice( null ) } className="banco-notice">{ notice.text }</Notice> }
 			<Card title="Chi c’è dietro il sito" subtitle="Quello che il sito dice dell’attività, in un posto solo: il piè di pagina, la scheda dei contatti, i tag dinamici e i dati strutturati lo leggono da qui. Meglio un campo vuoto che un dato inventato: vuoto, il sito lascia fuori quella riga.">
-				<div className="frs-fields frs-fields--grid">
+				<div className="banco-fields banco-fields--grid">
 					{ FIELDS.map( ( [ key, label, help, type ] ) => (
 						<TextControl key={ key } { ...common } type={ type } label={ label } help={ help || undefined } value={ draft[ key ] || '' } placeholder={ key === 'name' ? data.site : '' } onChange={ ( value ) => setDraft( { ...draft, [ key ]: value } ) } />
 					) ) }

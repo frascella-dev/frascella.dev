@@ -22,5 +22,8 @@
         "@wordpress/scripts": "^30.27.0",
         "axe-core": "^4.10.0",
         "playwright": "^1.55.0"
+    },
+    "dependencies": {
+        "@frascella-dev/banco-wp-ui-kit": "github:frascella-dev/banco-wp-ui-kit#v0.2.0"
     }
 }

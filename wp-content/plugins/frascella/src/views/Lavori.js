@@ -85,9 +85,9 @@ function List( { onOpen } ) {
 	const sortable = ! search;
 
 	return (
-		<div className="frs-app">
+		<div className="banco-app">
 			<Header view="lavori" title="Lavori" actions={ <Button variant="primary" onClick={ () => setCreating( true ) }>Nuovo progetto</Button> } />
-			{ error && <Notice status="error" onRemove={ () => setError( '' ) } className="frs-notice">{ error }</Notice> }
+			{ error && <Notice status="error" onRemove={ () => setError( '' ) } className="banco-notice">{ error }</Notice> }
 			{ ! list ? (
 				<Loading />
 			) : (
@@ -139,7 +139,7 @@ function List( { onOpen } ) {
 							{ list.pages > 1 && <div className="frs-pad"><Pager page={ list.page } pages={ list.pages } onChange={ setPage } /></div> }
 						</Card>
 					) }
-					<p className="frs-hint">
+					<p className="banco-hint">
 						Un progetto con il testo è un caso studio, con la sua pagina; senza, è una card che porta al sito.
 						{ config.concierge && ' Gli stessi campi li può scrivere un assistente collegato con Concierge.' }
 					</p>
@@ -154,9 +154,9 @@ function List( { onOpen } ) {
 function Leads( { project: p } ) {
 	return (
 		<span className="frs-chips">
-			{ p.status !== 'publish' && <span className="frs-badge is-draft">Bozza</span> }
-			{ p.case ? <span className="frs-badge is-sent">Caso studio</span> : p.site ? <span className="frs-badge">Porta al sito</span> : <span className="frs-badge is-cancelled">Senza link</span> }
-			{ p.live === 'wip' && <span className="frs-badge is-sending">In sviluppo</span> }
+			{ p.status !== 'publish' && <span className="banco-badge is-draft">Bozza</span> }
+			{ p.case ? <span className="banco-badge is-sent">Caso studio</span> : p.site ? <span className="banco-badge">Porta al sito</span> : <span className="banco-badge is-cancelled">Senza link</span> }
+			{ p.live === 'wip' && <span className="banco-badge is-sending">In sviluppo</span> }
 		</span>
 	);
 }
@@ -177,11 +177,11 @@ function Create( { onClose, onDone } ) {
 	return (
 		<Modal title="Nuovo progetto" onRequestClose={ onClose } size="medium">
 			{ error && <Notice status="error" onRemove={ () => setError( '' ) }>{ error }</Notice> }
-			<div className="frs-fields">
+			<div className="banco-fields">
 				<TextControl { ...common } label="Nome del progetto" value={ title } onChange={ setTitle } />
-				<p className="frs-hint">Nasce come bozza in italiano, in fondo alla lista: lo pubblichi quando ha le sue parole e la sua immagine.</p>
+				<p className="banco-hint">Nasce come bozza in italiano, in fondo alla lista: lo pubblichi quando ha le sue parole e la sua immagine.</p>
 			</div>
-			<div className="frs-modal-actions">
+			<div className="banco-modal-actions">
 				<Button variant="tertiary" onClick={ onClose }>Annulla</Button>
 				<Button variant="primary" isBusy={ busy } disabled={ busy || ! title.trim() } onClick={ create }>Crea</Button>
 			</div>
@@ -298,9 +298,9 @@ function Project( { id, onBack } ) {
 
 	if ( ! draft ) {
 		return (
-			<div className="frs-app">
+			<div className="banco-app">
 				<Header view="lavori" title="Lavori" />
-				<p className="frs-back"><Button variant="link" onClick={ onBack }>← Tutti i lavori</Button></p>
+				<p className="banco-back"><Button variant="link" onClick={ onBack }>← Tutti i lavori</Button></p>
 				{ notice ? <Notice status="error" isDismissible={ false }>{ notice.text }</Notice> : <Loading /> }
 			</div>
 		);
@@ -353,11 +353,11 @@ function Project( { id, onBack } ) {
 	const live = project.languages[ main ]?.status === 'publish' ? project.languages[ main ].link : '';
 
 	const langTabs = languages.length > 1 && (
-		<div className="frs-filters" role="tablist" aria-label="Lingua">
+		<div className="banco-filters" role="tablist" aria-label="Lingua">
 			{ languages.map( ( l ) => (
-				<button key={ l } type="button" role="tab" aria-selected={ lang === l } className={ 'frs-filter' + ( lang === l ? ' is-active' : '' ) } onClick={ () => setLang( l ) }>
+				<button key={ l } type="button" role="tab" aria-selected={ lang === l } className={ 'banco-filter' + ( lang === l ? ' is-active' : '' ) } onClick={ () => setLang( l ) }>
 					{ l.toUpperCase() }
-					{ ! has( l ) && <span className="frs-filter__count">da tradurre</span> }
+					{ ! has( l ) && <span className="banco-filter__count">da tradurre</span> }
 				</button>
 			) ) }
 		</div>
@@ -369,27 +369,27 @@ function Project( { id, onBack } ) {
 	);
 
 	return (
-		<div className="frs-app">
+		<div className="banco-app">
 			<Header
 				view="lavori"
 				title={ before.languages[ main ].title || 'Progetto' }
 				actions={ <Button variant="primary" onClick={ save } isBusy={ busy } disabled={ busy || ! dirty }>{ dirty ? 'Salva le modifiche' : 'Salvato' }</Button> }
 			/>
-			{ notice && <Notice status={ notice.status } onRemove={ () => setNotice( null ) } className="frs-notice">{ notice.text }</Notice> }
-			<p className="frs-back">
+			{ notice && <Notice status={ notice.status } onRemove={ () => setNotice( null ) } className="banco-notice">{ notice.text }</Notice> }
+			<p className="banco-back">
 				<Button variant="link" onClick={ back }>← Tutti i lavori</Button>
 				<span className="frs-muted">{ `${ project.position }° di ${ project.total } nella lista` }</span>
 			</p>
-			<div className="frs-settings">
-				<nav className="frs-side" aria-label="Sezioni del progetto">
+			<div className="banco-settings">
+				<nav className="banco-side" aria-label="Sezioni del progetto">
 					{ SECTIONS.map( ( [ key, label ] ) => (
-						<button key={ key } type="button" className={ 'frs-side__item' + ( section === key ? ' is-active' : '' ) } aria-current={ section === key ? 'true' : undefined } onClick={ () => setSection( key ) }>{ label }</button>
+						<button key={ key } type="button" className={ 'banco-side__item' + ( section === key ? ' is-active' : '' ) } aria-current={ section === key ? 'true' : undefined } onClick={ () => setSection( key ) }>{ label }</button>
 					) ) }
 				</nav>
-				<div className="frs-settings__main">
+				<div className="banco-settings__main">
 					{ section === 'progetto' && (
 						<Card title="Uguale in ogni lingua" subtitle="Lo stato, l’indirizzo, l’anno, lo stack e le tipologie valgono per tutte le versioni del progetto: si cambiano qui una volta.">
-							<div className="frs-fields frs-fields--grid">
+							<div className="banco-fields banco-fields--grid">
 								<ToggleControl __nextHasNoMarginBottom label="Pubblicato" checked={ draft.status === 'publish' } onChange={ ( on ) => set( { status: on ? 'publish' : 'draft' } ) } help="In bozza non compare sul sito, in nessuna lingua." />
 								<SelectControl { ...common } label="Stato del progetto" value={ draft.shared.status || 'online' } onChange={ setShared( 'status' ) } options={ [ { value: 'online', label: 'Online (il punto che pulsa)' }, { value: 'wip', label: 'In sviluppo (il punto vuoto)' } ] } />
 								<TextControl { ...common } type="url" label="Indirizzo del sito o del prodotto" value={ draft.shared.url || '' } placeholder="https://" onChange={ setShared( 'url' ) } help="Dove porta la card quando non c’è un caso studio." />
@@ -397,12 +397,12 @@ function Project( { id, onBack } ) {
 								<TextControl { ...common } label="Stack" value={ draft.shared.stack || '' } placeholder="WordPress · Elementor" onChange={ setShared( 'stack' ) } />
 								<SelectControl { ...common } label="Fondo della card in Home" value={ draft.shared.ground || '' } onChange={ setShared( 'ground' ) } options={ [ { value: '', label: 'A turno (Sand, Ink, Ultramarine)' }, { value: 'sand', label: 'Sand' }, { value: 'ink', label: 'Ink' }, { value: 'ultra', label: 'Ultramarine' } ] } />
 							</div>
-							<fieldset className="frs-checklist">
+							<fieldset className="banco-checklist">
 								<legend>Tipologie</legend>
 								{ kinds.map( ( k ) => (
 									<CheckboxControl key={ k.id } __nextHasNoMarginBottom label={ k.names[ main ] + ( languages.length > 1 ? ` · ${ languages.slice( 1 ).map( ( l ) => k.names[ l ] || '—' ).join( ' · ' ) }` : '' ) } checked={ draft.kinds.includes( k.id ) } onChange={ ( on ) => set( { kinds: on ? [ ...draft.kinds, k.id ] : draft.kinds.filter( ( x ) => x !== k.id ) } ) } />
 								) ) }
-								<p className="frs-hint">Sono i filtri della pagina Lavori. <a href={ res.kindsUrl }>Aggiungi o rinomina una tipologia</a>.</p>
+								<p className="banco-hint">Sono i filtri della pagina Lavori. <a href={ res.kindsUrl }>Aggiungi o rinomina una tipologia</a>.</p>
 							</fieldset>
 						</Card>
 					) }
@@ -410,11 +410,11 @@ function Project( { id, onBack } ) {
 					{ section === 'testi' && (
 						<Card title="Le parole della card e della testata" subtitle={ lang === main ? 'Cosa dice il progetto, nella lingua scelta.' : 'Vuoto, un campo mostra in grigio il testo italiano: scrivi la traduzione.' } actions={ langTabs }>
 							{ missing }
-							<div className="frs-fields">
+							<div className="banco-fields">
 								<TextControl { ...common } label="Nome" value={ words.title } placeholder={ lang !== main ? draft.languages[ main ].title : '' } onChange={ ( title ) => setWords( { title } ) } />
 								<TextareaControl __nextHasNoMarginBottom label="La frase sotto il nome" rows={ 2 } value={ words.excerpt } placeholder={ lang !== main ? draft.languages[ main ].excerpt : '' } onChange={ ( excerpt ) => setWords( { excerpt } ) } help="<u>una parola</u> la sottolinea, disegnata a mano." />
 								<TextControl { ...common } label="Una riga sotto il nome" value={ words.fields.kind } placeholder={ hint( 'kind' ) || 'Sito web e SEO locale — Studio, Taranto' } onChange={ setField( 'kind' ) } />
-								<div className="frs-fields frs-fields--grid">
+								<div className="banco-fields banco-fields--grid">
 									<TextControl { ...common } label="Tag" value={ words.fields.tags } placeholder={ hint( 'tags' ) || 'Design, Sviluppo, SEO locale' } onChange={ setField( 'tags' ) } help="Separati da virgole." />
 									<TextControl { ...common } label="Lo stato, come si legge" value={ words.fields.status_label } placeholder={ hint( 'status_label' ) || ( draft.shared.status === 'wip' ? 'In sviluppo' : 'Online' ) } onChange={ setField( 'status_label' ) } help="Vuoto: la parola del sito per lo stato." />
 									<TextControl { ...common } label="Indirizzo nella barra dello screenshot" value={ words.fields.bar } placeholder={ hint( 'bar' ) || 'il dominio del sito' } onChange={ setField( 'bar' ) } />
@@ -432,7 +432,7 @@ function Project( { id, onBack } ) {
 								{ missing }
 								{ has( lang ) && (
 									<div className="frs-case">
-										{ project.languages[ lang ].case ? <span className="frs-badge is-sent">Caso studio · { project.languages[ lang ].words } parole</span> : <span className="frs-badge is-cancelled">Nessun testo: solo la card</span> }
+										{ project.languages[ lang ].case ? <span className="banco-badge is-sent">Caso studio · { project.languages[ lang ].words } parole</span> : <span className="banco-badge is-cancelled">Nessun testo: solo la card</span> }
 										<Button variant="secondary" href={ project.languages[ lang ].edit }>{ project.languages[ lang ].case ? 'Modifica il testo' : 'Scrivi il testo' }</Button>
 									</div>
 								) }
@@ -440,8 +440,8 @@ function Project( { id, onBack } ) {
 							<Card title="I fatti del caso studio" subtitle={ lang === main ? 'Nella testata e nelle sezioni del caso studio. Un risultato ancora da misurare resta tra [parentesi quadre]: la pagina dice che il dato arriverà.' : 'Vuoto, un campo mostra in grigio il testo italiano.' } actions={ lang !== main && has( lang ) && ! words.fields.done.length && ! words.fields.results.length && ! words.fields.gallery.length && (
 								<Button variant="secondary" size="small" onClick={ () => setWords( { fields: { ...words.fields, done: [ ...draft.languages[ main ].fields.done ], results: draft.languages[ main ].fields.results.map( ( r ) => ( { ...r } ) ), gallery: draft.languages[ main ].fields.gallery.map( ( g ) => ( { ...g } ) ) } } ) }>Parti dall’italiano</Button>
 							) }>
-								<div className="frs-fields">
-									<div className="frs-fields frs-fields--grid">
+								<div className="banco-fields">
+									<div className="banco-fields banco-fields--grid">
 										<TextControl { ...common } label="Cliente" value={ words.fields.client } placeholder={ hint( 'client' ) } onChange={ setField( 'client' ) } />
 										<TextControl { ...common } label="Ruolo" value={ words.fields.role } placeholder={ hint( 'role' ) || 'Design, sviluppo, SEO tecnico' } onChange={ setField( 'role' ) } />
 									</div>
@@ -468,7 +468,7 @@ function Project( { id, onBack } ) {
 						<Card title="Nei risultati di ricerca" subtitle="Vale solo per un caso studio: senza testo la pagina del progetto resta fuori dai motori di ricerca." actions={ langTabs }>
 							{ missing }
 							{ has( lang ) && (
-								<div className="frs-fields">
+								<div className="banco-fields">
 									<TextControl { ...common } label="Titolo" value={ words.seo.title } placeholder={ words.title } onChange={ ( title ) => setWords( { seo: { ...words.seo, title } } ) } help={ `Si legge: «${ words.seo.title || words.title } | frascella.dev». Vuoto: il nome del progetto.` } />
 									<TextareaControl __nextHasNoMarginBottom label="Descrizione" rows={ 3 } value={ words.seo.description } placeholder={ words.excerpt.replace( /<\/?u>/g, '' ) } onChange={ ( description ) => setWords( { seo: { ...words.seo, description } } ) } help={ `${ words.seo.description.length } caratteri: tra 120 e 160 è la misura giusta. Vuota: la frase sotto il nome.` } />
 								</div>
@@ -476,7 +476,7 @@ function Project( { id, onBack } ) {
 						</Card>
 					) }
 
-					<div className="frs-modal-actions frs-modal-actions--wrap">
+					<div className="banco-modal-actions frs-modal-actions--wrap">
 						<span className="frs-stack is-row">
 							{ live && <Button variant="link" href={ live } target="_blank">Vedi sul sito</Button> }
 							{ has( main ) && <Button variant="link" href={ project.languages[ main ].edit }>Apri nell’editor di WordPress</Button> }
@@ -504,7 +504,7 @@ function Results( { values, onChange } ) {
 				</div>
 			) ) }
 			<Button variant="secondary" size="small" icon="plus" onClick={ () => onChange( [ ...list, { value: '', label: '' } ] ) }>Aggiungi un risultato</Button>
-			<p className="frs-hint">Un valore e cosa misura. Mai un numero inventato: finché non c’è, resta tra [parentesi quadre].</p>
+			<p className="banco-hint">Un valore e cosa misura. Mai un numero inventato: finché non c’è, resta tra [parentesi quadre].</p>
 		</fieldset>
 	);
 }
@@ -529,7 +529,7 @@ function Gallery( { values, onChange, lang, altFor, onAlt } ) {
 						{ g.image ? <span className="frs-muted">{ g.image.name }</span> : <TextControl { ...common } label={ `Immagine ${ i + 1 }: segnaposto` } value={ g.placeholder } placeholder="[ Screenshot della pagina Opere ]" onChange={ ( placeholder ) => setRow( i, { placeholder } ) } /> }
 						{ g.image && ( altFor( g.image ) ? (
 							<TextControl { ...common } label={ `Immagine ${ i + 1 }: testo alternativo (${ lang.toUpperCase() })` } value={ altFor( g.image )[ lang ] || '' } onChange={ ( text ) => onAlt( g.image.id, lang, text ) } />
-						) : <span className="frs-hint">Salva, poi scrivi il suo testo alternativo.</span> ) }
+						) : <span className="banco-hint">Salva, poi scrivi il suo testo alternativo.</span> ) }
 						<TextControl { ...common } label={ `Immagine ${ i + 1 }: indirizzo nella barra` } value={ g.bar } placeholder="vuoto: senza barra (un telefono)" onChange={ ( bar ) => setRow( i, { bar } ) } />
 					</div>
 					<span className="frs-order">
@@ -544,7 +544,7 @@ function Gallery( { values, onChange, lang, altFor, onAlt } ) {
 				<Button variant="secondary" size="small" icon="plus" onClick={ add }>Aggiungi immagini</Button>
 				<Button variant="tertiary" size="small" onClick={ () => onChange( [ ...list, { bar: '', image: null, placeholder: '[ ]' } ] ) }>Aggiungi un segnaposto</Button>
 			</span>
-			<p className="frs-hint">Con un indirizzo, l’immagine è in una finestra del browser; senza, è uno schermo di telefono.</p>
+			<p className="banco-hint">Con un indirizzo, l’immagine è in una finestra del browser; senza, è uno schermo di telefono.</p>
 		</fieldset>
 	);
 }
@@ -560,10 +560,10 @@ function MediaSlot( { label, help, value, onChange, languages, alts, onAlt } ) {
 				{ value && <Button variant="tertiary" size="small" isDestructive onClick={ () => onChange( null ) }>Togli</Button> }
 			</span>
 			{ value && <span className="frs-muted">{ `${ value.name } · ${ value.width } × ${ value.height } px` }</span> }
-			<p className="frs-hint">{ help }</p>
+			<p className="banco-hint">{ help }</p>
 			{ value && ( alts ? languages.map( ( l ) => (
 				<TextControl key={ l } { ...common } label={ `Testo alternativo (${ l.toUpperCase() })` } value={ alts[ l ] || '' } onChange={ ( text ) => onAlt( value.id, l, text ) } />
-			) ) : <p className="frs-hint">Salva, poi scrivi il suo testo alternativo.</p> ) }
+			) ) : <p className="banco-hint">Salva, poi scrivi il suo testo alternativo.</p> ) }
 		</div>
 	);
 }
@@ -589,7 +589,7 @@ function Videos( { values, onChange } ) {
 				</div>
 			) ) }
 			<Button variant="secondary" size="small" icon="plus" onClick={ add }>Aggiungi un video</Button>
-			<p className="frs-hint">Muto, pochi secondi, della forma della copertina: WebM e, per Safari, MP4. Gira solo quando è sullo schermo, mai con il movimento ridotto o il risparmio dati.</p>
+			<p className="banco-hint">Muto, pochi secondi, della forma della copertina: WebM e, per Safari, MP4. Gira solo quando è sullo schermo, mai con il movimento ridotto o il risparmio dati.</p>
 		</fieldset>
 	);
 }

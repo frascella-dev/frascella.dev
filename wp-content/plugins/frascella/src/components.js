@@ -17,23 +17,23 @@ export function Header( { view, title, actions } ) {
 	const tabs = tabList.filter( ( [ key ] ) => config.pages?.[ key ] );
 
 	return (
-		<header className="frs-header">
-			<div className="frs-header__top">
-				<div className="frs-brand">
+		<header className="banco-header">
+			<div className="banco-header__top">
+				<div className="banco-brand">
 					<img src={ config.icon } alt="" width="44" height="44" />
 					<div>
-						<span className="frs-brand__kicker">{ `Pannello · ${ config.site || 'frascella.dev' }` }</span>
-						<h1 className="frs-brand__title">{ title }</h1>
+						<span className="banco-brand__kicker">{ `Pannello · ${ config.site || 'frascella.dev' }` }</span>
+						<h1 className="banco-brand__title">{ title }</h1>
 					</div>
 				</div>
-				{ actions && <div className="frs-header__actions">{ actions }</div> }
+				{ actions && <div className="banco-header__actions">{ actions }</div> }
 			</div>
-			<nav className="frs-tabs" aria-label="Sezioni di frascella.dev">
+			<nav className="banco-tabs" aria-label="Sezioni di frascella.dev">
 				{ tabs.map( ( [ key, label ] ) => (
 					<a
 						key={ key }
 						href={ pageUrl( key ) }
-						className={ 'frs-tab' + ( key === view ? ' is-active' : '' ) }
+						className={ 'banco-tab' + ( key === view ? ' is-active' : '' ) }
 						aria-current={ key === view ? 'page' : undefined }
 					>
 						{ label }
@@ -46,24 +46,24 @@ export function Header( { view, title, actions } ) {
 
 export function Card( { title, subtitle, actions, children, className = '', flush = false } ) {
 	return (
-		<section className={ `frs-card ${ className }` }>
+		<section className={ `banco-card ${ className }` }>
 			{ ( title || actions ) && (
-				<div className="frs-card__head">
+				<div className="banco-card__head">
 					<div>
-						{ title && <h2 className="frs-card__title">{ title }</h2> }
-						{ subtitle && <p className="frs-card__subtitle">{ subtitle }</p> }
+						{ title && <h2 className="banco-card__title">{ title }</h2> }
+						{ subtitle && <p className="banco-card__subtitle">{ subtitle }</p> }
 					</div>
-					{ actions && <div className="frs-card__actions">{ actions }</div> }
+					{ actions && <div className="banco-card__actions">{ actions }</div> }
 				</div>
 			) }
-			<div className={ flush ? 'frs-card__body is-flush' : 'frs-card__body' }>{ children }</div>
+			<div className={ flush ? 'banco-card__body is-flush' : 'banco-card__body' }>{ children }</div>
 		</section>
 	);
 }
 
 export function Loading( { label = 'Caricamento…' } ) {
 	return (
-		<div className="frs-loading">
+		<div className="banco-loading">
 			<Spinner />
 			<span>{ label }</span>
 		</div>
@@ -72,9 +72,9 @@ export function Loading( { label = 'Caricamento…' } ) {
 
 export function Empty( { title, children, action } ) {
 	return (
-		<div className="frs-empty">
-			<p className="frs-empty__title">{ title }</p>
-			{ children && <p className="frs-empty__text">{ children }</p> }
+		<div className="banco-empty">
+			<p className="banco-empty__title">{ title }</p>
+			{ children && <p className="banco-empty__text">{ children }</p> }
 			{ action }
 		</div>
 	);
@@ -105,7 +105,7 @@ export function Pager( { page, pages, onChange } ) {
 		return null;
 	}
 	return (
-		<div className="frs-pager">
+		<div className="banco-pager">
 			<span>{ `Pagina ${ page } di ${ pages }` }</span>
 			<div>
 				<Button variant="secondary" size="small" disabled={ page <= 1 } onClick={ () => onChange( page - 1 ) }>Indietro</Button>
@@ -128,7 +128,7 @@ export function ListField( { label, help, values, onChange, placeholder, add = '
 				</div>
 			) ) }
 			<Button variant="secondary" size="small" icon="plus" onClick={ () => onChange( [ ...list, '' ] ) }>{ add }</Button>
-			{ help && <p className="frs-hint">{ help }</p> }
+			{ help && <p className="banco-hint">{ help }</p> }
 		</fieldset>
 	);
 }

@@ -51,7 +51,7 @@ const axe = async ( page, name ) => {
 };
 const save = async ( page ) => {
 	await page.getByRole( 'button', { name: 'Salva le modifiche' } ).click();
-	await page.waitForSelector( '.frs-notice:has-text("Salvato")' );
+	await page.waitForSelector( '.banco-notice:has-text("Salvato")' );
 };
 
 check( 'the projects are there', sevenink > 0 && english > 0 && sevenink !== english, `${ sevenink } / ${ english }` );
@@ -72,13 +72,13 @@ try {
 
 	// A project: a shared field goes to every language, a language's word to that one only.
 	await page.click( 'text=Sevenink Tattoo Taranto' );
-	await page.waitForSelector( '.frs-side' );
+	await page.waitForSelector( '.banco-side' );
 	check( 'a project opens on its own address', page.url().endsWith( `#progetto-${ sevenink }` ), page.url() );
 	await page.getByLabel( 'Anno', { exact: true } ).fill( '2031' );
 	await save( page );
 	check( 'the year, saved once, is the same in both languages', meta( sevenink, '_frascella_year' ) === '2031' && meta( english, '_frascella_year' ) === '2031' );
-	await page.click( '.frs-side__item:has-text("Caso studio")' );
-	await page.click( '.frs-filter:has-text("EN")' );
+	await page.click( '.banco-side__item:has-text("Caso studio")' );
+	await page.click( '.banco-filter:has-text("EN")' );
 	const clientIt = meta( sevenink, '_frascella_client' );
 	await page.getByLabel( 'Cliente', { exact: true } ).fill( 'Client e2e' );
 	await save( page );
@@ -105,9 +105,9 @@ try {
 	await page.getByRole( 'button', { name: 'Nuovo progetto' } ).click();
 	await page.getByLabel( 'Nome del progetto' ).fill( 'Progetto e2e' );
 	await page.getByRole( 'button', { name: 'Crea', exact: true } ).click();
-	await page.waitForSelector( '.frs-side' );
-	await page.click( '.frs-side__item:has-text("Testi")' );
-	await page.click( '.frs-filter:has-text("EN")' );
+	await page.waitForSelector( '.banco-side' );
+	await page.click( '.banco-side__item:has-text("Testi")' );
+	await page.click( '.banco-filter:has-text("EN")' );
 	await page.getByLabel( 'Nome', { exact: true } ).fill( 'E2E project' );
 	await save( page );
 	const created = JSON.parse( php( "$p = get_posts(['post_type' => 'progetto', 'lang' => 'it', 'post_status' => 'any', 'title' => 'Progetto e2e', 'numberposts' => 1]); $id = $p ? $p[0]->ID : 0; $en = $id && function_exists('pll_get_post') ? (int) pll_get_post($id, 'en') : 0; echo json_encode(['it' => $id, 'en' => $en, 'enTitle' => $en ? get_the_title($en) : '', 'status' => $id ? get_post_status($id) : '', 'enStatus' => $en ? get_post_status($en) : '']);" ) );
@@ -118,15 +118,15 @@ try {
 
 	// Dati.
 	await page.goto( `${ BASE }/wp-admin/admin.php?page=frascella-dati`, { waitUntil: 'networkidle' } );
-	await page.waitForSelector( '.frs-fields' );
+	await page.waitForSelector( '.banco-fields' );
 	await axe( page, 'Dati' );
 	await page.getByLabel( 'Ruolo' ).fill( 'Ruolo e2e' );
 	await page.getByLabel( 'Email' ).fill( 'non-una-email' );
 	await page.getByRole( 'button', { name: 'Salva le modifiche' } ).click();
-	await page.waitForSelector( '.frs-notice' );
+	await page.waitForSelector( '.banco-notice' );
 	const saved = JSON.parse( php( "echo json_encode(get_option('frascella_facts'));" ) );
 	check( 'Dati saves the facts, and an email that is not one is saved empty', saved.role === 'Ruolo e2e' && saved.email === '', JSON.stringify( { role: saved.role, email: saved.email } ) );
-	check( '… and says so', ( await page.textContent( '.frs-notice' ) ).includes( 'Email' ) );
+	check( '… and says so', ( await page.textContent( '.banco-notice' ) ).includes( 'Email' ) );
 
 	// The old addresses.
 	await page.goto( `${ BASE }/wp-admin/options-general.php?page=frascella` );

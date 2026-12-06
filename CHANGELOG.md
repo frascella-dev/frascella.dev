@@ -3,6 +3,17 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.5.0] — 2026-12-06
+
+- **The panel on Banco.** frascella.dev → Lavori and Dati are drawn by Banco, the UI kit the
+  workspace's plugins share (`@frascella-dev/banco-wp-ui-kit` 0.2.0), instead of a copy of it
+  kept in the plugin: the same screens, with the kit's fixes (WordPress's menu stays in place
+  on long pages, clearer field borders, the main button in the site's colour).
+- **The plugins it runs with, on Banco too:** Agenda 1.3.0, Chiaro 1.2.0, Concierge 1.2.0,
+  Postino 0.6.0, Firma 1.2.0; QR Redirect 1.0.0 from its pull request's branch. Nothing changes
+  in what visitors see.
+- The theme only changes its version: theme and plugin share one number.
+
 ## [3.4.0] — 2026-12-01
 
 - **No Elementor script on a public page.** Elementor's and Elementor Pro's frontend scripts
