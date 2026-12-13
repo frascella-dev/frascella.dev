@@ -3,6 +3,14 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.5.2] — 2026-12-14
+
+- **The panel's fields on Banco 0.3.0**: Lavori's menus («Stato del progetto», «Fondo della
+  card in Home») open Banco's own list instead of the browser's, by mouse and by keyboard;
+  «Nuovo progetto» is Banco's dialog; an empty list says so in one line, aligned with the table.
+- **With it**: Agenda 1.3.4, Chiaro 1.3.1, Concierge 1.2.3, Postino 0.6.2, Firma 1.2.3, Visite
+  0.1.1; QR Redirect from its pull request's branch.
+
 ## [3.5.1] — 2026-12-06
 
 - **Phones**: the panel (Lavori, Dati) and the plugins' admin pages no longer get wider than the

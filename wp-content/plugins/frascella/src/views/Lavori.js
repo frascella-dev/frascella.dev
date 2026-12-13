@@ -11,7 +11,8 @@
  * site. The same fields are what an assistant writes through Concierge (inc/concierge.php).
  */
 import { useEffect, useState } from '@wordpress/element';
-import { Button, CheckboxControl, Modal, Notice, SearchControl, SelectControl, TextControl, TextareaControl, ToggleControl } from '@wordpress/components';
+import { Button, CheckboxControl, Notice, SearchControl, TextControl, TextareaControl, ToggleControl } from '@wordpress/components';
+import { Modal, SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import { api, config, errorMessage } from '../api';
 import { Card, Empty, Header, LangPills, ListField, Loading, Pager } from '../components';
@@ -391,11 +392,11 @@ function Project( { id, onBack } ) {
 						<Card title="Uguale in ogni lingua" subtitle="Lo stato, l’indirizzo, l’anno, lo stack e le tipologie valgono per tutte le versioni del progetto: si cambiano qui una volta.">
 							<div className="banco-fields banco-fields--grid">
 								<ToggleControl __nextHasNoMarginBottom label="Pubblicato" checked={ draft.status === 'publish' } onChange={ ( on ) => set( { status: on ? 'publish' : 'draft' } ) } help="In bozza non compare sul sito, in nessuna lingua." />
-								<SelectControl { ...common } label="Stato del progetto" value={ draft.shared.status || 'online' } onChange={ setShared( 'status' ) } options={ [ { value: 'online', label: 'Online (il punto che pulsa)' }, { value: 'wip', label: 'In sviluppo (il punto vuoto)' } ] } />
+								<SelectField { ...common } label="Stato del progetto" value={ draft.shared.status || 'online' } onChange={ setShared( 'status' ) } options={ [ { value: 'online', label: 'Online (il punto che pulsa)' }, { value: 'wip', label: 'In sviluppo (il punto vuoto)' } ] } />
 								<TextControl { ...common } type="url" label="Indirizzo del sito o del prodotto" value={ draft.shared.url || '' } placeholder="https://" onChange={ setShared( 'url' ) } help="Dove porta la card quando non c’è un caso studio." />
 								<TextControl { ...common } label="Anno" value={ draft.shared.year || '' } onChange={ setShared( 'year' ) } />
 								<TextControl { ...common } label="Stack" value={ draft.shared.stack || '' } placeholder="WordPress · Elementor" onChange={ setShared( 'stack' ) } />
-								<SelectControl { ...common } label="Fondo della card in Home" value={ draft.shared.ground || '' } onChange={ setShared( 'ground' ) } options={ [ { value: '', label: 'A turno (Sand, Ink, Ultramarine)' }, { value: 'sand', label: 'Sand' }, { value: 'ink', label: 'Ink' }, { value: 'ultra', label: 'Ultramarine' } ] } />
+								<SelectField { ...common } label="Fondo della card in Home" value={ draft.shared.ground || '' } onChange={ setShared( 'ground' ) } options={ [ { value: '', label: 'A turno (Sand, Ink, Ultramarine)' }, { value: 'sand', label: 'Sand' }, { value: 'ink', label: 'Ink' }, { value: 'ultra', label: 'Ultramarine' } ] } />
 							</div>
 							<fieldset className="banco-checklist">
 								<legend>Tipologie</legend>
