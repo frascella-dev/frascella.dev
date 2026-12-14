@@ -3,6 +3,20 @@
 What changed for the people who run frascella.dev. Up to 1.1.0 the site was a WordPress
 theme and plugin released together; from 2.0.0 it is a static Astro site on GitHub Pages.
 
+## [3.5.3] — 2026-12-14
+
+- **The contact form stops the bots that wrote to it** (the same name asking the price in a
+  different language every time): with Agenda 1.4.0 a message sent without anyone typing,
+  clicking or touching the form waits in Agenda → Requests → Spam and no email arrives. A
+  person without JavaScript still sees «Messaggio ricevuto»; the message is in Spam.
+- **The form, a little stricter**: at least 5 seconds to fill it in (was 2), 15 minutes before
+  the same address can write again (was 2), and a page left open for more than 48 hours asks
+  to press «Invia il messaggio» again, with the answers kept.
+- **The privacy notice** (Italian and English) says what the script on the form does and what
+  is kept among the spam. On production: `tools/site.php` writes the form and the notice again.
+- **With it**: Agenda 1.4.0; the other plugins as in 3.5.2. The theme and the plugin only
+  change their version.
+
 ## [3.5.2] — 2026-12-14
 
 - **The panel's fields on Banco 0.3.0**: Lavori's menus («Stato del progetto», «Fondo della

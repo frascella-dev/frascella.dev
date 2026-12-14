@@ -20,8 +20,8 @@
   },
   "spam": {
     "honeypot": "website",
-    "min_seconds": 2,
-    "contact_cooldown_minutes": 2
+    "min_seconds": 5,
+    "contact_cooldown_minutes": 15
   },
   "retention": {
     "days": 365
@@ -47,8 +47,12 @@
         "en": "Too many messages have been sent from this connection. Try again in an hour, or write to me on LinkedIn."
       },
       "cooldown": {
-        "it": "Il tuo messaggio di poco fa è arrivato. Se vuoi aggiungere qualcosa, riprova tra un paio di minuti.",
-        "en": "Your message from a moment ago has arrived. If you’d like to add something, try again in a couple of minutes."
+        "it": "Il tuo messaggio di poco fa è arrivato. Se vuoi aggiungere qualcosa, riprova tra un quarto d’ora.",
+        "en": "Your message from a moment ago has arrived. If you’d like to add something, try again in a quarter of an hour."
+      },
+      "expired": {
+        "it": "Questa pagina è rimasta aperta a lungo. Controlla i campi e premi di nuovo «Invia il messaggio».",
+        "en": "This page has been open for a long time. Check the fields and press ‘Send the message’ again."
       }
     },
     "rules": {

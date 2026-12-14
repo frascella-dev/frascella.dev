@@ -25,8 +25,14 @@
     consents, activity and outbox; customer cards with no requests left and no activity
     for the retention period go too.
   - new requests are emailed to the facts' address (plugin inc/agenda.php); no webhook.
-  - anti-spam: honeypot, signed time trap, rate limit on a daily-salted IP hash kept in a
-    transient (≤ 1 hour), cooldown on a hash of the email address.
+  - anti-spam: honeypot, signed time trap (expires after 48 hours), rate limit on a
+    daily-salted IP hash kept in a transient (≤ 1 hour), cooldown on a hash of the email
+    address. Agenda's assets/human.js (first party, nothing stored in the browser) writes a
+    proof into the submission once someone types, clicks or touches the form; a request
+    without it, without Origin/Referer, with a link in the name, three or more links or
+    another alphabet is stored with status Spam and not notified (same retention). Agenda
+    counts refusals per reason and day (option agenda_spam_log, no personal data, 30 days).
+    (Checked on 14 Dec 2026, Agenda 1.4.0.)
   - cookies for visitors: agenda_draft (set on sending, removed by the confirmation page),
     pll_language (Polylang, 1 year). No local storage. No analytics.
   - fonts, scripts and images from this domain only (assets/src/css/fonts.css); LinkedIn
@@ -52,6 +58,7 @@
 <!--if:!copy--><li>Il sito non invia email automatiche a chi scrive: la risposta la scrive il titolare.</li><!--/if--><!--if:copy--><li>Dopo l’invio il sito ti manda per email una conferma, attraverso lo stesso server di posta.</li><!--/if-->
 </ul>
 <p>Per proteggere il modulo dagli invii automatici il sito usa un campo nascosto, un controllo sul tempo di compilazione e un limite di {{per_hour}} invii all’ora per connessione. Il limite si basa sull’indirizzo IP, che non viene mai salvato: è trasformato in un codice (un hash con una chiave che cambia ogni giorno), conservato al massimo per un’ora. Per evitare i doppi invii, un secondo messaggio dallo stesso indirizzo email nei {{cooldown}} minuti successivi non viene accettato; per saperlo il sito conserva, per quei minuti, solo un’impronta (hash) dell’indirizzo.</p>
+<p>Sulla pagina del modulo un piccolo script del sito nota se qualcuno ci ha scritto, cliccato o toccato, e aggiunge all’invio un codice di controllo; non salva nulla nel browser. Un messaggio che arriva senza quel codice, o con i segni tipici degli invii automatici (un link nel nome, tre o più link, un alfabeto diverso da quello della pagina, nessuna indicazione della pagina da cui parte), è conservato tra lo spam invece di essere segnalato: il titolare può comunque leggerlo, ed è cancellato con gli stessi tempi degli altri messaggi.</p>
 
 <h2 id="cookie">Cookie</h2>
 <p>Il sito usa soltanto cookie tecnici, propri (di <code>frascella.dev</code>), nessuno di terze parti; per questo non chiede consensi e non mostra un banner (art. 122 Codice Privacy; Garante, linee guida cookie del 10 giugno 2021).</p>

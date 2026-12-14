@@ -2,7 +2,9 @@
  * The contact form (Agenda, drawn by the theme), as a visitor uses it: sent empty, it
  * says what is missing; filled in, it shows «Messaggio ricevuto» and exactly one email
  * leaves — to the inbox typed in Agenda's settings, caught by Mailpit — and none to the
- * visitor. With JavaScript off too: the form is a form. An email to someone who wrote never
+ * visitor. With JavaScript off the form still works and shows the same confirmation, but
+ * nobody proved to be a person (Agenda's human check): the request waits in Spam and no
+ * email leaves — which is what the bots that post the form do. An email to someone who wrote never
  * answers to that inbox, only to the public address (inc/agenda.php). Only @example.com
  * addresses, unique per run (Agenda keeps one request per address every few minutes).
  *
@@ -26,8 +28,8 @@ try {
 		const page = await ( await browser.newContext( { javaScriptEnabled, viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' } ) ).newPage();
 		await page.goto( `${ BASE }/contatti/`, { waitUntil: 'networkidle' } );
 
-		// Agenda refuses a form sent faster than a person can fill it in.
-		await page.waitForTimeout( 2500 );
+		// Agenda refuses a form sent faster than a person can fill it in (spam.min_seconds: 5).
+		await page.waitForTimeout( 5500 );
 		await page.getByRole( 'button', { name: /Invia il messaggio/ } ).click();
 		await page.waitForLoadState( 'networkidle' );
 		check( `${ label }: sent empty, it says what is missing`, ( await page.locator( '[aria-invalid="true"], .fd-field-error, [role="alert"]' ).count() ) > 0 );
@@ -42,7 +44,7 @@ try {
 		// The box itself: the label also holds the link to the notice, and a click on the
 		// label's middle can land on the link.
 		await page.locator( '.fd-check input[type="checkbox"]' ).first().check( { force: true } );
-		await page.waitForTimeout( 2500 );
+		await page.waitForTimeout( 5500 );
 		await page.getByRole( 'button', { name: /Invia il messaggio/ } ).click();
 		await page.waitForLoadState( 'networkidle' );
 		check( `${ label }: «Messaggio ricevuto»`, await page.locator( '.fd-sent' ).isVisible() );
@@ -50,8 +52,15 @@ try {
 		await page.waitForTimeout( 1500 );
 		const after = await messages();
 		const fresh = after.filter( ( m ) => ! before.some( ( b ) => b.ID === m.ID ) );
-		check( `${ label }: one email to the site`, fresh.length === 1, fresh.map( ( m ) => m.Subject ).join( ' | ' ) );
-		check( `${ label }: to the inbox in Agenda's settings`, fresh.length === 1 && ( fresh[ 0 ].To ?? [] ).some( ( t ) => t.Address === INBOX ), fresh.map( ( m ) => ( m.To ?? [] ).map( ( t ) => t.Address ).join( ',' ) ).join( ' | ' ) );
+		const status = php( `global $wpdb; echo (string) $wpdb->get_var($wpdb->prepare('SELECT status FROM ' . agenda_table('requests') . ' WHERE email = %s', ${ phpValue( email ) }));` );
+		if ( javaScriptEnabled ) {
+			check( `${ label }: a new request`, status === 'new', status );
+			check( `${ label }: one email to the site`, fresh.length === 1, fresh.map( ( m ) => m.Subject ).join( ' | ' ) );
+			check( `${ label }: to the inbox in Agenda's settings`, fresh.length === 1 && ( fresh[ 0 ].To ?? [] ).some( ( t ) => t.Address === INBOX ), fresh.map( ( m ) => ( m.To ?? [] ).map( ( t ) => t.Address ).join( ',' ) ).join( ' | ' ) );
+		} else {
+			check( `${ label }: kept in Spam`, status === 'spam', status );
+			check( `${ label }: no email`, fresh.length === 0, fresh.map( ( m ) => m.Subject ).join( ' | ' ) );
+		}
 		check( `${ label }: none to the visitor`, ! fresh.some( ( m ) => ( m.To ?? [] ).some( ( t ) => t.Address === email ) ) );
 	}
 	// What the people who write see: an email to them answering to the inbox answers to the

@@ -26,8 +26,14 @@
     consents, activity and outbox; customer cards with no requests left and no activity
     for the retention period go too.
   - new requests are emailed to the facts' address (plugin inc/agenda.php); no webhook.
-  - anti-spam: honeypot, signed time trap, rate limit on a daily-salted IP hash kept in a
-    transient (≤ 1 hour), cooldown on a hash of the email address.
+  - anti-spam: honeypot, signed time trap (expires after 48 hours), rate limit on a
+    daily-salted IP hash kept in a transient (≤ 1 hour), cooldown on a hash of the email
+    address. Agenda's assets/human.js (first party, nothing stored in the browser) writes a
+    proof into the submission once someone types, clicks or touches the form; a request
+    without it, without Origin/Referer, with a link in the name, three or more links or
+    another alphabet is stored with status Spam and not notified (same retention). Agenda
+    counts refusals per reason and day (option agenda_spam_log, no personal data, 30 days).
+    (Checked on 14 Dec 2026, Agenda 1.4.0.)
   - cookies for visitors: agenda_draft (set on sending, removed by the confirmation page),
     pll_language (Polylang, 1 year). No local storage. No analytics.
   - fonts, scripts and images from this domain only (assets/src/css/fonts.css); LinkedIn
@@ -53,6 +59,7 @@
 <!--if:!copy--><li>The site does not send automatic emails to the people who write: the reply is written by the controller.</li><!--/if--><!--if:copy--><li>After you send the form, the site emails you a confirmation, through the same mail server.</li><!--/if-->
 </ul>
 <p>To protect the form from automated submissions, the site uses a hidden field, a check on the time taken to fill it in, and a limit of {{per_hour}} submissions per hour per connection. The limit is based on the IP address, which is never saved: it is turned into a code (a hash with a key that changes every day), kept for one hour at most. To prevent duplicate submissions, a second message from the same email address within the following {{cooldown}} minutes is not accepted; to know this, the site keeps, for those minutes, only a fingerprint (hash) of the address.</p>
+<p>On the form’s page a small script of the site notes whether someone has typed, clicked or touched it, and adds a check code to the submission; it saves nothing in the browser. A message that arrives without that code, or with the usual signs of automated submissions (a link in the name, three or more links, an alphabet other than the page’s, no sign of the page it was sent from), is kept among the spam instead of being announced: the controller can still read it, and it is deleted on the same schedule as the other messages.</p>
 
 <h2 id="cookie">Cookies</h2>
 <p>The site uses only technical cookies of its own (from <code>frascella.dev</code>), none from third parties; that is why it does not ask for consent and does not show a banner (art. 122 of the Codice Privacy, the Italian Privacy Code; Garante, the Italian data protection authority: cookie guidelines of 10 June 2021).</p>
