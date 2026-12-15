@@ -16,6 +16,9 @@ import { BASE, check, finish, php, phpValue } from './_harness.mjs';
 const MAILPIT = process.env.MAILPIT || 'http://localhost:8145';
 const messages = async () => ( await ( await fetch( `${ MAILPIT }/api/v1/messages?limit=200` ) ).json() ).messages ?? [];
 
+// Agenda takes 5 requests an hour from one address: a few runs in a row would reach it.
+php( "global $wpdb; $wpdb->query(\"DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient%agenda_rl_%'\");" );
+
 // The inbox, as the owner types it in Agenda → Settings; put back afterwards.
 const INBOX = 'inbox-test@example.com';
 const saved = php( "echo wp_json_encode(get_option(AGENDA_OPTION, []));" );
